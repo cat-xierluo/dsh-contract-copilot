@@ -2,7 +2,7 @@
 
 import { defineConfig } from 'tsdown'
 
-const PACKAGE_ID = '@yangweixin/dsh-contract-copilot'
+const PACKAGE_ID = '@cat-xierluo/dsh-contract-copilot'
 
 /** Frozen module-table baseline provided by the DSH Web shell. */
 const CLIENT_EXTERNALS = new Set([

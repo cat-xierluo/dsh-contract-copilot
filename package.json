@@ -1,6 +1,6 @@
 {
-  "name": "@yangweixin/dsh-contract-copilot",
-  "version": "0.4.0",
+  "name": "@cat-xierluo/dsh-contract-copilot",
+  "version": "0.4.1",
   "description": "Contract Copilot —— 合同审查四步流程的 DeepSeek Harness 插件（Python CLI 外壳，不改动原 skill 脚本）",
   "type": "module",
   "main": "lib/index.js",
@@ -13,10 +13,12 @@
     "./client": {
       "default": "./lib/client.js"
     },
+    "./locale/*": "./locale/*",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
+    "locale",
     "cordis.patch.yml",
     "README.md"
   ],
@@ -32,6 +34,10 @@
   },
   "author": "杨卫薪律师（微信 ywxlaw）",
   "license": "CC-BY-NC-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cat-xierluo/dsh-contract-copilot.git"
+  },
   "publishConfig": {
     "access": "public"
   },

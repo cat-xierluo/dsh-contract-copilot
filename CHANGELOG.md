@@ -1,5 +1,14 @@
 # 变更日志
 
+## [0.4.1] — 2026-10-03 DSH 插件列表显示名修正
+
+### Changed
+
+- 包名 `@yangweixin/dsh-contract-copilot` → `@cat-xierluo/dsh-contract-copilot`（与 GitHub 主仓/镜像仓地址 `cat-xierluo/dsh-contract-copilot` 对齐）。DSH 插件详情页的包名 code 行显示的就是包名（也是安装 spec），改 scope 后该行即显示为仓库地址形式。npm 上新旧两名此前均无发布（404），无占用冲突；旧名安装（tarball/git）需卸载后按新名重装。
+- 新增 `locale/en.json`（`meta.title: "dsh-contract-copilot"`，经 `exports["./locale/*"]` 对外解析）：DSH 插件详情页/列表的标题此前回退到 package.json `name`（含 scope 全名），现显示无前缀的真实名 `dsh-contract-copilot`。描述行仍回退 package.json `description`，不变。
+- `cordis.patch.yml` row `name`、`tsdown.client.config.ts` client 工件 banner `PACKAGE_ID`、`docs/ARCHITECTURE.md` 同步改为新包名（lint §2 要求 patch row name 与 package.json name 一致，否则 Loader 解析不到；banner id 须与模块名一致，否则浏览器端模块注册表加载不到 client 工件）。
+- package.json 补 `repository` 字段指向 `github.com/cat-xierluo/dsh-contract-copilot`（subtree 派发镜像仓）；`files` 增加 `locale` 目录随包分发。
+
 ## 2026-09-30 Maintenance（镜像仓卫生与 README 重写）
 
 - 镜像仓 `cat-xierluo/dsh-contract-copilot` 清理（用户确认）：关闭旧开发线 PR #4/#11（评论指向 dsh-plugins 侧 CC-DSH-002 接续线）；删除 5 个旧开发线远端分支（`ci/diagnose-force-edit-oom`、`codex-cc-agent-progress-isolation-0908`、`contract-copilot-v301-assets`、`feat-v5-quality-hardening`、`fix-cc-v5-async-docx-extraction`），各头端 SHA 均由导入 bundle（dsh-plugins `docs/evidence/contract-import-20260929/source-history.bundle`）保全，镜像仅存 main 与标签 `v0.1.0`；GitHub About 文案重写为面向读者的功能 + 主从说明，Projects 关闭、Issues 保留。
