@@ -20,6 +20,15 @@
 - 隔离：显式实验 sessionsDir 与合成 skillRoot/config/archive，不用实际业务默认路径；不改 Python、不读取生产客户材料。遵守原资源/OOM 验证限制。
 - 后续验证状态：静态/模拟级已通过（2026-09-29）；真实 Desktop 装载（Host apply、client 注入、cordis.patch、dedupe、自定义 source kind 的宿主 fall-through）与真实 Web 业务验收仍 NOT_VERIFIED，沿本卡验收清单续接。
 
+## CC-DSH-003 — SuitAgent 跨插件消费接口缺口（G1-G7 转登）
+
+- 状态：TODO（2026-10-05 由 SuitAgent PM 转登；非本插件会话开工）。
+- 来源：[SuitAgent 013a 接口核验](../../../../docs/research/2026-10-04-suitagent-owner-interface-contract-copilot.md)（PR #137，30 输入哈希锚定基线 6d145b8）+ [跨插件通道实验](../../../../docs/evidence/suitagent-cross-plugin-channel-20261004/)（PR #144——通道机制宿主级已实证：ctx.get 可选消费/降级翻译/依赖门在 dsh-pdf-organizer 上三腿全 PASS）。
+- 缺口清单：G1 无确定性提交入口（handleWorkbenchRpc 已导出、签名不依赖宿主 ctx，可低成本包装为 provide 服务）；G2 七工具在同宿主其他插件 Agent 会话的可见性未验；G3 无事件；G4 无 bizlink owner；G5 无服务面（全 src 零 provide）；G6 plan 双 sha256 门禁不绑合同字节（合同外部改写后 apply 不拒——语义边界事实）；G7 真实装载未验（归 CC-DSH-002）。
+- 范围建议：最小闭环=G1+G5（provide 一个消费服务面，方法语义对齐工具面），G6 作为已知边界记录（SuitAgent 侧以自算合同字节 sha256 入 run inputHash 补偿，已在其 013a 草案 §5 处理）；G2/G3/G4 视 SuitAgent 013b 实际需要再定。
+- 验收：暴露的服务面方法清单+入出参契约落本卡或其 evidence；SuitAgent 013b 经该面完成一次合成材料交接回案（届时双方各自回写）。
+- 非目标：不改变批准门（approve 仍仅工作台 RPC、decidedBy=workbench-user）；不吸收另一套账本；不迁移 storage（私有文件域维持）。
+
 
 ## WAVE-2026-09-08：GLM 审计整改与独立验收
 
