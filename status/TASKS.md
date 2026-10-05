@@ -22,7 +22,7 @@
 
 ## CC-DSH-003 — SuitAgent 跨插件消费接口缺口（G1-G7 转登）
 
-- 状态：TODO（2026-10-05 由 SuitAgent PM 转登；非本插件会话开工）。
+- 状态：**部分完成（静态+单元层，2026-10-06 上游裁定回写）**——G1+G5 桥已实施（PR #179：src/suitagent-bridge.ts+index.ts 接线+vitest 20 用例+docs/suitagent-bridge.md）；文件归属：桥四文件本次由 SuitAgent PM（跨插件实施，上游裁定 4 确认方向合理不返工），后续桥变更归本插件 owner；完成层级：静态 typecheck+单元 vitest 通过，**真实跨插件往返/宿主装载 NOT_VERIFIED**（归 CC-DSH-002 与 SuitAgent 013b Host 轮验收）；G2-G4/G6-G7 未动。原登记（2026-10-05 SuitAgent PM 转登）如下。
 - 来源：[SuitAgent 013a 接口核验](../../../../docs/research/2026-10-04-suitagent-owner-interface-contract-copilot.md)（PR #137，30 输入哈希锚定基线 6d145b8）+ [跨插件通道实验](../../../../docs/evidence/suitagent-cross-plugin-channel-20261004/)（PR #144——通道机制宿主级已实证：ctx.get 可选消费/降级翻译/依赖门在 dsh-pdf-organizer 上三腿全 PASS）。
 - 缺口清单：G1 无确定性提交入口（handleWorkbenchRpc 已导出、签名不依赖宿主 ctx，可低成本包装为 provide 服务）；G2 七工具在同宿主其他插件 Agent 会话的可见性未验；G3 无事件；G4 无 bizlink owner；G5 无服务面（全 src 零 provide）；G6 plan 双 sha256 门禁不绑合同字节（合同外部改写后 apply 不拒——语义边界事实）；G7 真实装载未验（归 CC-DSH-002）。
 - 范围建议：最小闭环=G1+G5（provide 一个消费服务面，方法语义对齐工具面），G6 作为已知边界记录（SuitAgent 侧以自算合同字节 sha256 入 run inputHash 补偿，已在其 013a 草案 §5 处理）；G2/G3/G4 视 SuitAgent 013b 实际需要再定。
