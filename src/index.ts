@@ -11,7 +11,7 @@ import type {} from '@deepseek-ai/dsh-agent-default-model'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { Config, resolveConfig } from './config.ts'
 import type { PluginConfig } from './config.ts'
-import { registerHostApi } from './host-api.ts'
+import { handleWorkbenchRpc, registerHostApi } from './host-api.ts'
 import { ContractAgentCoordinator } from './agent-coordinator.ts'
 import type {} from './message-source.ts'
 import { formatProgressMsg, progressChangedSinceLastInjection } from './progress.ts'
@@ -23,10 +23,13 @@ import { registerIntakeTool } from './tools/intake.ts'
 import { registerListFindingsTool } from './tools/list-findings.ts'
 import { registerResumeTool } from './tools/resume.ts'
 import { SessionStore } from './session.ts'
+import { createSuitagentBridge, SUITAGENT_BRIDGE_SERVICE } from './suitagent-bridge.ts'
 
 export const name = 'contract-copilot'
 export const inject = ['tools', 'agents', 'agentDefaultModel']
 export { Config }
+/** 跨插件消费服务面的类型出口（消费方 import type 后可对 ctx.get 结果做类型标注）。 */
+export type { SuitagentBridge } from './suitagent-bridge.ts'
 
 export function apply(ctx: Context, raw: PluginConfig): void {
   const config = resolveConfig(raw)
@@ -48,6 +51,12 @@ export function apply(ctx: Context, raw: PluginConfig): void {
   // Web profile 通过 Connection 提供鉴权 RPC、SSE 与下载；headless profile
   // 没有 Connection 时只运行工具链（见 docs/DECISIONS.md Q35）。
   registerHostApi(ctx, config, store, coordinator)
+
+  // CC-DSH-003（G1+G5）：向其他插件提供具名消费服务面（只读 + 提交流程）。
+  // 批准门、七工具注册与工作台注册都不变；approve 根本不在桥面端点类型内。
+  ctx.provide(SUITAGENT_BRIDGE_SERVICE, createSuitagentBridge({
+    handleRpc: (endpoint, payload) => handleWorkbenchRpc(config, store, endpoint, payload, coordinator),
+  }))
 
   // DSH 的 lossless JSON 校验（packages/core/session/src/json.ts）拒绝任何值为
   // undefined 的属性（递归）。本插件返回的对象里有大量可选字段（reviewer.department
