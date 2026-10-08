@@ -4,19 +4,19 @@
 
 > **仓库主从关系（2026-09-29 起固定）**：本插件的**唯一权威增值源**是 [dsh-plugins](https://github.com/cat-xierluo/dsh-plugins) 仓库的 `plugins/dsh-contract-copilot` 目录；本独立仓库 `cat-xierluo/dsh-contract-copilot` 只是经 `git subtree push` 单向同步的**派发镜像**——请勿在此直接修改、提交或发 PR，改动一律回 dsh-plugins 进行后再同步。接入与同步细则见 [dsh-plugins 的接入说明](https://github.com/cat-xierluo/dsh-plugins/blob/main/docs/CONTRACT-COPILOT.md)；当前任务见 [status/TASKS.md](status/TASKS.md)。
 >
-> **当前验证状态（v0.4.0，2026-09-29）**：依赖与 API 已对齐 DSH Desktop 2.0.15 内嵌运行时 0.1.7-rc.2——静态 typecheck/build、vitest 267/267、版本匹配 lint 0 FAIL；**真实桌面装载与业务 Web 验收 NOT_VERIFIED**，未修改生产安装。续接清单见[验收记录](docs/acceptance/2026-09-29-runtime-0.1.7-rc.2-alignment.md)。
+> **当前验证状态（v0.4.2 候选，2026-10-08）**：匹配 DSH Desktop 2.0.15 / 内嵌运行时 0.1.7-rc.2；打开工作台失败已复现并修复，安装版真实 Cordis/Connection/WebServer 的隔离 HTTP 消费验证通过。**尚未部署到实际 Desktop，修复后 GUI 与完整业务链 NOT_VERIFIED**；旧安装目录与本仓候选不会自动同步。详见[本轮记录](docs/acceptance/2026-10-08-workbench-host.md)及[原适配记录](docs/acceptance/2026-09-29-runtime-0.1.7-rc.2-alignment.md)。
 
 ## 功能一览
 
 - 7 个合同领域 Agent tool 与 Python CLI 原样保留；Python 审查 skill 是**外部依赖**，`skillRoot` 必须显式配置指向本机的 `legal-skills/skills/contract-copilot`（不在本仓库内）。
-- 合同业务 SessionStore 与 Agent 协调器：案件按 Agent/session 归属隔离，支持取消、重试与重启恢复。
+- 合同业务 SessionStore 与 Agent 协调器：持久案件与专属 Agent/session 关联，提供取消、重试与恢复入口；并发进度注入和命令生命周期的待验缺口见 CC-DSH-002，不能视为完整隔离已验收。
 - 三栏工作台：左侧审查队列，中间 Word 修订视图，右侧「前置信息 → 风险分析 → 律师决策 → 修订交付 → 完成」五阶段进度。
 - 律师决策门：修订前逐 finding 批准——按建议处理 / 仅批注 / 仅意见书 / 忽略，可调整风险等级、填写内部备注，决定落入可审计历史；批准后由同一 Agent 继续交付。
 - 明暗主题、窄屏操作、Word/简版批注双向定位（v0.3.1 工作台体验已通过独立验收与真实 DSH Web 浏览器验收）。
 
 ## 快速开始
 
-> 以下安装用法来自 v0.3.1 时代经真实浏览器验收的流程；v0.4.0（运行时 0.1.7-rc.2 对齐版）尚未在真实桌面复验装载，先阅读顶部验证状态。
+> 以下安装用法来自 v0.3.1 时代经真实浏览器验收的流程；当前 v0.4.2 候选尚未在真实桌面复验装载，先阅读顶部验证状态。已有安装须先核对实际加载目录，不能只更新本仓源码。
 
 安装（在律师 profile 中）：
 
@@ -35,7 +35,7 @@ profile 的 `cordis.patch.yml` 配置 skill 根目录（必填）：
       analysisContractTextMaxChars: 40000
 ```
 
-启动 DSH Web 后，侧栏底部的“合同审查”入口会打开三栏工作台。工作台专属 Agent 不要求 Web profile 开放通用文件或 skill 工具：Host 在分析派发前提取本地 DOCX 正文，并把有界正文和最小审查指导作为数据注入分析回合（`analysisContractTextMaxChars` 默认 40000，可在 1000–200000 之间配置）。工作台所有 RPC、实时事件和 DOCX 下载都复用 DSH 的浏览器会话认证；headless profile 不加载界面，但 7 个工具及批准门仍照常工作。
+启动 DSH Web 后，侧栏“全局面板”中的“合同审查”入口（与插件、常驻任务同区）会在主区域打开工作台；窄主区使用任务/文档/操作标签，关闭回当前聊天，不切换 Session 或停止审查。该入口候选已在合成导航外壳消费真实 client 工件验证，实际 Desktop 部署仍待复验，见[入口验收](docs/acceptance/2026-10-08-global-panel.md)。工作台专属 Agent 不要求 Web profile 开放通用文件或 skill 工具：Host 在分析派发前提取本地 DOCX 正文，并把有界正文和最小审查指导作为数据注入分析回合（`analysisContractTextMaxChars` 默认 40000，可在 1000–200000 之间配置）。工作台所有 RPC、实时事件和 DOCX 下载都复用 DSH 的浏览器会话认证；headless profile 不加载界面，但 7 个工具及批准门仍照常工作。
 
 ## 为什么选择 DSH 工作台
 

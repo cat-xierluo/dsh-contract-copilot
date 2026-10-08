@@ -1,0 +1,82 @@
+{
+  "version": "0.4.2",
+  "baseOid": "aa2b7245363dcced74824bc654f032b48d3b1869",
+  "scopedTests": {
+    "passed": 70,
+    "exit": 0
+  },
+  "hostProbe": {
+    "mode": "fixed",
+    "sources": [
+      {
+        "name": "@deepseek-ai/cordis",
+        "version": "4.0.4",
+        "sha256": "6a9394c0877ff45218818c6e815edd038f8057e1a1deb390a8d43ec81c57691e"
+      },
+      {
+        "name": "@deepseek-ai/dsh-client-connection",
+        "version": "0.1.7-rc.2",
+        "sha256": "3950f524aed44e28240140a254cd928ea40eba8e2d04cc8fd04f92a687f5c91d"
+      },
+      {
+        "name": "@deepseek-ai/dsh-host-webserver",
+        "version": "0.1.7-rc.2",
+        "sha256": "6efea1375eadeff62d5cfb6d1f515ff75a939d40405a62e5d138e8e7a6b18df5"
+      }
+    ],
+    "hostApiSha256": "9396c4c75bbb1c7884f7377373940f7afa9b40521a042746444d541c87c552f4",
+    "checks": [
+      "waits_without_connection",
+      "connection_only_has_no_workbench_routes",
+      "connection_only_has_no_activation_errors",
+      "official_cookie_exchange",
+      "rpc_rejects_unauthenticated",
+      "rpc_rejects_cross_origin",
+      "rpc_state_over_real_http",
+      "download_returns_exact_synthetic_bytes",
+      "download_rejects_unauthenticated",
+      "sse_over_real_http",
+      "sse_initial_snapshot",
+      "sse_session_update",
+      "webserver_withdrawal_cleans_fetch_routes",
+      "dependency_reprovide_registers_without_duplicates",
+      "workbench_unload_cleans_rpc",
+      "workbench_unload_cleans_fetch",
+      "no_activation_or_cleanup_errors"
+    ],
+    "auth": "official signed cookie; synthetic memory-only credential provider",
+    "gui": "NOT_VERIFIED",
+    "model": "N/A"
+  },
+  "buildExit": 0,
+  "lint": {
+    "fails": 0,
+    "warns": 3,
+    "notVerifiedMechanical": 0,
+    "exit": 0
+  },
+  "browser": {
+    "carrier": "synthetic-shell-real-client",
+    "mainWidths": [
+      1200,
+      600
+    ],
+    "scrollWidths": [
+      1200,
+      600
+    ],
+    "jsErrors": 0,
+    "realDesktop": "NOT_VERIFIED"
+  },
+  "sha256": {
+    "src/client/index.tsx": "86f59f44eac355521a2c072650405520f185bc4ffc0c942de0788b24a2dac0e6",
+    "src/client/Workbench.tsx": "85ec879e770d06a212992b08288772a4fae15d3c5baf28797a9431822303b488",
+    "src/client/api.ts": "e123ae675b0da6842b510ca8e57fd2b43defc46ac41735328efd9d72b65e40bb",
+    "src/host-api.ts": "a77930cbdaf394d1c2806fe38fbb000cee42535da5f9b57d7dd8ca8289b30add",
+    "package.json": "4739169db074315c63e9e0fd13753ebf6dfb8c5fcffd7108222389b7c8411d82",
+    "pnpm-lock.yaml": "412b69fec542199f138062f89c0d784b2dcff951df113fb22afe1a940e82b162",
+    "scripts/serve-workbench-preview.mjs": "4edc96ea2f6cc214a1641461639de9fbe91232a6f561edca2cc633cd6abf5e66",
+    "lib/client.js": "d84eb7dd4b010f5dce303e18c9269b8940fff1f8cc979ff1afdd0effe1d5a134",
+    "lib/host-api.js": "9396c4c75bbb1c7884f7377373940f7afa9b40521a042746444d541c87c552f4"
+  }
+}

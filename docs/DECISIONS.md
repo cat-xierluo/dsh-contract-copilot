@@ -214,9 +214,30 @@
 
 ---
 
+## Q49：0.1.7-rc.2 工作台改用 Connection 精确 Fetch RPC（2026-10-08）
+
+| 字段 | 内容 |
+|---|---|
+| **结论** | 十个工作台 RPC 通过官方 `connection.fetch.register` 注册 `/api/contract-copilot.<endpoint>` 精确 POST 路由；继续使用官方请求 schema、RPC 信封与签名 Cookie，显式将返回 disposer 绑定调用方的 effect。Connection 与 WebServer 同时提供后才注册。 |
+| **理由** | 当前 Desktop Host 直接报 `cannot get property "webServer" without inject`，页面返回 HTTP405。原 `rpc.handle` 及仅补 caller webServer 依赖的尝试在安装版真实 Cordis/Connection 上均报同一错误；源码显示 generic register 读取带 service shadow 的 owner.webServer。精确 Fetch 路由不进入该 generic 分支，真实 HTTP 正向和鉴权反向验证已通过。 |
+| **影响** | Host 和 Client 必须同步构建与部署；旧 `/contract-copilot` Client 不能连接新数据面。只认领十条自有路径，不占用单席 `/api` interceptor，不新建 HTTP Server，不降低鉴权；七工具、桥服务、业务存储及律师批准门不变。证据与未验边界见[本轮记录](acceptance/2026-10-08-workbench-host.md)。 |
+| **何时重新评估** | Desktop 内嵌运行时升级或官方修复 generic channel owner 行为时，在新版本实际复验依赖撤回/重提供与鉴权后再决定是否恢复 generic RPC；不得仅因类型检查通过切回。 |
+
+---
+
+## Q50：合同审查与全局业务面板共用导航（2026-10-08）
+
+用户反馈合同入口与常驻任务位置不一致。采用官方 `sidebar.panellist`（order 40）+ 同 ID `main`（contract-copilot），将业务入口放在常驻任务之后；宿主拥有按钮与选中态，插件只提供图标和同一工作台。移除 footer 注册，不嵌套按钮或替换侧栏。页面不遮罩侧栏，不锁 Tab；关闭以 `layout.selectPanel(null)` 返回当前 Conversation，不选择其他 Session、取消或重派业务。按真实主区宽度（1100px 边界）切换任务/文档/操作标签；旧 dialog 模式保留用于组件既有消费者。合成浏览器验证与实际装载边界见[入口记录](acceptance/2026-10-08-global-panel.md)。
+
+重新评估条件：官方 panellist/main 契约、排序规则或用户导航要求变化时，重新核对入口位置与关闭行为。
+
+---
+
 ## 决策索引（按主题）
 
+
 **产品形态**
+- Q50 — 合同审查全局入口、主区域页面与导航/业务生命周期边界
 - Q22 / Q23 / Q25 — 范围边界（起草排除、复核组合覆盖、ask 交互首选 userQuestions）
 - Q30 / Q31 / Q35 — localhost 错路径 → DSH 原生 UI → DSH 0.1.2 官方 slot 与认证连接层
 - Q36 / Q37 / Q39 / Q40 / Q41 / Q42 / Q43 — 案件与运行状态分层、律师决策门、finding 决策词汇、工作台交互粒度、批注交付分层、分析上下文和真实批注 DOM
@@ -227,6 +248,7 @@
 - Q29 — compactUndefinedDeep 适配 lossless JSON
 - Q34 / Q35 / Q38 / Q40 / Q42 — DSH 会话接线、HMR 边界、0.1.2 工作台迁移、专属 Agent 驱动、可观察运行面与分析上下文注入
 - Q48 — 0.1.7-rc.2 对齐：插件自有消息 source kind 与 fetch requestBody 显式化
+- Q49 — 0.1.7-rc.2 工作台精确 Fetch RPC、调用方 disposer 与部署原子性
 
 **作用域与命名**
 - Q1 / Q5 / Q6 / Q7 / Q9 / Q10 / Q11 — 用户、仓库、scope、GitHub 用户名

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot
+
+ ✓ tests/plan-review.spec.ts (5 tests) 11ms
+ ✓ tests/workbench-client.spec.ts (52 tests) 11ms
+ ✓ tests/host-api.spec.ts (13 tests) 572ms
+   ✓ handleWorkbenchRpc > document RPC 返回稳定锚点批注、正文标记与可解释降级  542ms
+
+ Test Files  3 passed (3)
+      Tests  70 passed (70)
+   Start at  16:07:33
+   Duration  1.12s (transform 209ms, setup 0ms, collect 425ms, tests 594ms, environment 0ms, prepare 269ms)

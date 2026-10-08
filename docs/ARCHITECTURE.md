@@ -23,7 +23,7 @@
                               ↓
                       finalize → delivered
 
-DSH sidebar.footer.action → ContractCopilotClient
+DSH sidebar.panellist + main(contract-copilot) → ContractCopilotClient
                               ├─ Connection RPC → SessionStore / 文档渲染
                               ├─ /api 精确 Fetch → SSE 状态事件
                               └─ /api 精确 Fetch → DOCX 流式下载
@@ -67,7 +67,7 @@ src/
 ├── paths.ts                 # ~ 展开 + 合同 key 归一化（与 Python 一致）
 ├── json.ts                  # 收窄 + compactUndefinedDeep（lossless JSON 合规）
 ├── client/
-│   ├── index.tsx            # 官方 sidebar.footer.action 注册
+│   ├── index.tsx            # 官方 sidebar.panellist + main 注册
 │   ├── api.ts               # 浏览器侧认证传输适配器
 │   ├── decision-model.ts    # 五阶段与律师决定请求的纯浏览器投影
 │   ├── locale.ts            # 类型完整的中英文工作台词典与逐键参数 API
@@ -132,18 +132,19 @@ tests/                       # Vitest 单元与真实 Python spawn 集成测试
 双面插件：**host half**（Node）+ **client half**（浏览器）。
 
 ```
-sidebar.footer.action
+sidebar.panellist + main(contract-copilot)
         │
         ▼
 ContractCopilotClient
-   ├─ /contract-copilot/<endpoint> ── Connection RPC ── SessionStore
+   ├─ /api/contract-copilot.<endpoint> ── Connection exact Fetch RPC ── SessionStore
    ├─ /api/contract-copilot.events ── authenticated Fetch/SSE
    └─ /api/contract-copilot.download ── authenticated Fetch/stream
 ```
 
 - 声明：`package.json` `dsh.client` 注入 connection、ui-renderer、ui-sidebar，并导出 `./client`
 - 构建：`tsdown.client.config.ts` 复刻 closure-factory 工件契约（见 `docs/DSH-PLUGIN-REFERENCE.md` §4）
-- 生命周期：Host 用 `ctx.inject(['connection'], …)` 延迟注册；没有 Connection 的 headless profile 不产生 Web 数据面
+- 生命周期：Host 用 `ctx.inject(['connection', 'webServer'], …)` 延迟注册，显式持有每条路由的返回 disposer；缺任一服务时不产生 Web 数据面，依赖撤回或插件卸载时释放路由。
+- RPC：使用 Connection 官方 `clientRequestSchema` 校验信封，在十条命名空间内的精确 POST 路由保持 `rpcId` 与 `server-response` 协议；method 必须匹配路由，不据任意信封选择写入动作。0.1.7-rc.2 的 generic `rpc.handle` 在真实服务上触发 Cordis shadow 的 webServer 注入错误，取舍与版本重核条件见 Q49。
 - 安全：RPC、SSE、GET/HEAD 下载在处理前经过 Connection 的 Host/Origin fence 与签名 Cookie 认证
 - 渲染安全：文档 HTML 由 host 侧 `renderDocumentHtml` 生成（文本已 escape），client 直接注入
 - 主题与响应式：工作台消费 DSH 官方主题变量；窄屏使用任务、文档、操作三栏切换，不隐藏业务区域

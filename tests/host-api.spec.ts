@@ -15,10 +15,11 @@ import {
   registerHostApi,
   workbenchDownloadResponse,
   workbenchEventsResponse,
+  workbenchRpcResponse,
 } from '../src/host-api.ts'
 import { SessionStore } from '../src/session.ts'
 import type { DocumentView } from '../src/workbench-protocol.ts'
-import { WORKBENCH_DOWNLOAD_PATH, WORKBENCH_EVENTS_PATH, WORKBENCH_RPC_CHANNEL } from '../src/workbench-protocol.ts'
+import { WORKBENCH_DOWNLOAD_PATH, WORKBENCH_EVENTS_PATH, WORKBENCH_RPC_CHANNEL, WORKBENCH_RPC_ENDPOINTS, WORKBENCH_RPC_PREFIX } from '../src/workbench-protocol.ts'
 
 let root: string
 let store: SessionStore
@@ -177,20 +178,21 @@ describe('handleWorkbenchRpc', () => {
 })
 
 describe('Connection registration', () => {
-  it('注册一个鉴权 RPC channel 和两个 /api 精确 Fetch 路由', () => {
-    const handle = vi.fn(() => async () => {})
+  it('通过官方鉴权 /api 精确路由注册 RPC、事件与下载，并持有 disposer', () => {
     const register = vi.fn(() => async () => {})
-    const ctx = {
-      inject: (_services: readonly string[], callback: (child: unknown) => void) => {
-        callback({ connection: { rpc: { handle }, fetch: { register } } })
-      },
-    } as unknown as Context
+    const effect = vi.fn((setup: () => unknown) => setup())
+    const inject = vi.fn((_services: readonly string[], callback: (child: unknown) => void) => {
+      callback({ effect, connection: { fetch: { register } } })
+    })
+    const ctx = { inject } as unknown as Context
 
     registerHostApi(ctx, config, store, {} as ContractAgentCoordinator)
 
-    expect(handle).toHaveBeenCalledWith(WORKBENCH_RPC_CHANNEL, expect.any(Function))
-    expect(register).toHaveBeenCalledTimes(2)
+    expect(inject).toHaveBeenCalledWith(['connection', 'webServer'], expect.any(Function))
+    expect(register).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 2)
+    expect(effect).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 2)
     expect(register.mock.calls.map(([route]) => route.path)).toEqual([
+      ...WORKBENCH_RPC_ENDPOINTS.map(endpoint => `${WORKBENCH_RPC_CHANNEL}/${WORKBENCH_RPC_PREFIX}${endpoint}`),
       WORKBENCH_EVENTS_PATH,
       WORKBENCH_DOWNLOAD_PATH,
     ])
@@ -200,6 +202,34 @@ describe('Connection registration', () => {
     const inject = vi.fn()
     registerHostApi({ inject } as unknown as Context, { ...config, workbench: { enabled: false } }, store)
     expect(inject).not.toHaveBeenCalled()
+  })
+})
+
+describe('RPC exact Fetch envelope', () => {
+  const request = (body: unknown) => new Request(`http://dsh.test/api/contract-copilot.state`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  })
+
+  it('沿用官方 request schema 与 rpcId 往返', async () => {
+    const response = await workbenchRpcResponse(request({ type: 'client-request', rpcId: 'state-1', method: 'contract-copilot.state', payload: {} }), 'state', config, store)
+    expect(await response.json()).toMatchObject({ type: 'server-response', rpcId: 'state-1', result: { ok: true, value: { sessions: [] } } })
+  })
+
+  it('拒绝畸形信封与错误 content-type', async () => {
+    const malformed = await workbenchRpcResponse(request({ method: 'state' }), 'state', config, store)
+    expect(malformed.status).toBe(200)
+    expect(await malformed.json()).toMatchObject({ type: 'server-response', rpcId: 'invalid-request', result: { ok: false, error: { code: 'gateway/bad-request' } } })
+    const invalid = new Request('http://dsh.test/api/contract-copilot.state', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{' })
+    expect((await workbenchRpcResponse(invalid, 'state', config, store)).status).toBe(400)
+    expect((await workbenchRpcResponse(new Request('http://dsh.test/api/contract-copilot.state'), 'state', config, store)).status).toBe(415)
+  })
+
+  it('不能借 state 路由分派伪造的写入方法', async () => {
+    const contract = path.join(root, 'synthetic.docx')
+    writeFileSync(contract, 'fixture')
+    const response = await workbenchRpcResponse(request({ type: 'client-request', rpcId: 'forged-write', method: 'contract-copilot.start', payload: { contractPath: contract } }), 'state', config, store)
+    expect(await response.json()).toMatchObject({ rpcId: 'forged-write', result: { ok: false, error: { code: 'gateway/bad-request' } } })
+    expect(store.listRecent()).toEqual([])
   })
 })
 

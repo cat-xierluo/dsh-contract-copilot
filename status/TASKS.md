@@ -1,5 +1,26 @@
 # 当前任务
 
+## CC-DSH-005 — 合同审查入口与全局业务面板统一（2026-10-08）
+
+- 状态：CANDIDATE_VERIFIED_PENDING_DEPLOYMENT；owner：本次 Codex 主会话；来源：用户反馈合同按钮位置与“插件/常驻任务”不同，希望调整。
+- 现场：实际 Desktop AX 的“全局面板”含插件、常驻任务；合同入口是侧栏底部 footer action。官方 0.1.7-rc.2 的 sidebar.panellist id 与 main key 共同负责业务导航，宿主拥有按钮/选中态。
+- 范围：一个合同审查全局入口（排在常驻任务后），复用同一工作台作为 main 页面，移除 footer 注册；page 模式不遮挡宿主侧栏，不锁 Tab，关闭回当前聊天且不更换 Session/停止业务；按可用容器宽度切窄屏。
+- 验收：Host/Client build、相关 scoped 回归、实际合成浏览器点击/切换/关闭/窄容器/键盘、固定候选独审。生产安装/修复后 Desktop 装载尚未获授权，保留 NOT_VERIFIED；不增加业务 RPC/模型调用。
+- 当前证据：[入口验收](../docs/acceptance/2026-10-08-global-panel.md)：70/70、build、lint 0 FAIL、安装版隔离 Host 17/17；合成浏览器已消费真实 Client，1200/600px 无主区溢出、点击/切换/关闭/Escape/ShiftTab与匹配暗色主题通过，预览 JS 错误 0。独立 reviewer 在 `9e1c27ca9355b7be065caeee4752d5cd2bbd9a08` 核 9 项源/工件、3 项安装版哈希及完整提交范围 ACCEPT_WITH_LIMITS；后续仅文档纠正，产品字节未变。`2f5346bc67e643a3fbaf637eb369dfd7f809f95c` 真实 pre-push 全套首跑通过；网络 503 后重推 `33ee18e027abed8e62b0b340965c0de8d9d6dd27` 同样全量首跑通过且退出 0。独审绑定 33ee18e ACCEPT_WITH_LIMITS，远端 ref 与[草稿 PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210) readback 同候选/base；入口与 RPC 切片已发表，待部署，卡不标产品 DONE。
+
+
+## CC-DSH-004 — 打开工作台失败的宿主适配（2026-10-08）
+
+- 状态：CANDIDATE_VERIFIED_PENDING_DEPLOYMENT；来源：用户反馈「合同审查插件运行有问题」，补充为打开插件或页面时报错。代码切片与隔离宿主验收完成，实际部署/修复后 GUI 仍 NOT_VERIFIED，本卡不标 DONE。
+- owner：本次 Codex 主会话；开发树 `contract-page-repair`，基准 `aa2b7245363dcced74824bc654f032b48d3b1869`（已刷新 origin/main）。仅改本插件，不接续旧 Orca 波次。
+- 现场：Desktop 2.0.15 / 内嵌 0.1.7-rc.2；2026-10-08 15:24:48 Host 日志直接报 `[contract-copilot] cannot get property "webServer" without inject`。栈为 Connection.register → caller owner.webServer → registerHostApi。当前加载旧独立目录工件（package 0.3.0），不是本仓 0.4.1 源码。
+- 范围：工作台注册补齐实际 Cordis 依赖；避开实际版本存在依赖作用域故障的通用 rpc.handle，改用官方 Connection Fetch 的 `/api/contract-copilot.<endpoint>` 精确路由，保留官方信封与鉴权；用真实安装版 Cordis/Connection/WebServer 验证延迟注册、HTTP 请求和卸载释放；保留七工具、律师批准门与 Python。核对安装入口差异并给出部署步骤。
+- 验收：旧代码在真实服务上可复现同错误；修复后 RPC/state 和 SSE/下载注册正常，缺 WebServer 的 headless 不注册 Web 数据面，依赖撤回清理且重新提供无重复路由；相关 scoped 测试、Host/Client typecheck、build、版本匹配 lint 与独审通过。
+- 非目标：不改生产 profile、不替换旧目录、不重启用户实例，不修改其他社区插件，不发模型请求或读取真实合同；生产部署、Desktop 页面交互和完整业务链缺证据时保留 NOT_VERIFIED。原 CC-DSH-002 的跨 Agent 进度/命令生命周期缺口仍未关闭。
+- 证据：[本轮验收记录](../docs/acceptance/2026-10-08-workbench-host.md)。基线真实服务复现同错误；最终 scoped 70/70、Host/Client typecheck + build 退出 0、真实安装版隔离 Host probe 17/17、匹配源码 lint 0 FAIL / 3 WARN / 0 NOT_VERIFIED。独立 reviewer `contract_review` 完整差异审查及最终 17 项复跑 ACCEPT_WITH_LIMITS，零阻断项，绑定 Host 工件 SHA-256 `9396c4c75bbb1c7884f7377373940f7afa9b40521a042746444d541c87c552f4`。lint 的 NOT_VERIFIED 数量只代表机械项，不代表 GUI 或业务验收。
+- 发表：用户授权推送，RPC 与全局入口共同纳入[草稿 PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210)。完整范围身份通过；隐私门禁仅原 3 处已入库开发路径删除行，经用户精确授权及独立复核，无新增发现。未合并、未部署、未同步镜像。
+- 进度：[x] 定位现场与版本/入口；[x] 复现及适配；[x] 验证与独审；[x] 本任务提交内冻结候选；[ ] 授权后的实际部署/页面复验。
+
 ## CC-DSH-001 — 纳入 dsh-plugins 并保留历史（2026-09-29）
 
 - 状态：DONE（仓库接入与历史保全；产品兼容性未验收）。
@@ -125,7 +146,7 @@ dsh-contract-copilot 是公有仓库但仓库内 0 个 `.github/` 文件：PR �
 - **scoped 验证复跑**：`grep -q 'max-old-space-size=2048' .github/workflows/ci.yml` 等全部 PASS
 - **safe-push OID 全链核验**：IDENTITY_GATE_COMMIT_OK / base=291c57c / head=e8a7c73 / commits=1 / expected name+email match
 - **PM 接管 audit ambiguous**（同卡 03）：与 INFRA-FOLLOWUPS #1 同根因，PM 在 PR #10 留 comment 标内容等价证明
-- **资源收口**：worker worktree /Users/maoking/orca/workspaces/dsh-contract-copilot/chore-governance-phase1 已 `git worktree remove --force`，CLEANED
+- **资源收口**：worker worktree $HOME/orca/workspaces/dsh-contract-copilot/chore-governance-phase1 已 `git worktree remove --force`，CLEANED
 
 ### 风险与边界
 
@@ -213,7 +234,7 @@ dsh 是合同审查业务规则工具——bug 类型高度结构化（合同主
 - **三门全过**：dispatch-value-gate（v2 spec ok）→ worker-value-postflight（ok:true，2 evidence，零越界）→ review-acceptance-gate（ACCEPT，ordinary_delivery:true）
 - **独立 reviewer**：7/7 PASS（字段、边界、YAML、CHANGELOG、内容质量、commit 风格）；4 条非阻断观察：label 仓库预建、rule_version 示例口径、node_modules 工作区残留（已清）、docs 入库状态（误报，6a48422 已含）
 - **PM 接管 audit ambiguous**：multi-agent-orchestration skill INFRA-FOLLOWUPS #1 已知 bug（pr-audit hunk-header 指纹边界导致 diff 内容等价被判 ambiguous→suspected）；safe-push OID 全链核验替代审计 exact：IDENTITY_GATE_COMMIT_OK / base=291c57c / head=e9ec7c9；PM 在 PR #9 留 comment 标内容等价证明
-- **资源收口**：worker worktree /Users/maoking/orca/workspaces/dsh-contract-copilot/chore-issue-templates 已 `git worktree remove --force`，provider-lease 文件保留（脚本不管）
+- **资源收口**：worker worktree $HOME/orca/workspaces/dsh-contract-copilot/chore-issue-templates 已 `git worktree remove --force`，provider-lease 文件保留（脚本不管）
 
 ### 风险与边界
 

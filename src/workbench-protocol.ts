@@ -11,8 +11,13 @@ import type {
   SessionState,
 } from './session-types.ts'
 
-/** Authenticated JSON RPC channel owned by this plugin. */
-export const WORKBENCH_RPC_CHANNEL = '/contract-copilot'
+/** Connection's authenticated shared channel, with plugin-owned exact endpoints. */
+export const WORKBENCH_RPC_CHANNEL = '/api'
+export const WORKBENCH_RPC_PREFIX = 'contract-copilot.'
+export const WORKBENCH_RPC_ENDPOINTS = [
+  'state', 'detail', 'document', 'answers', 'approve', 'run-analysis',
+  'run-delivery', 'cancel', 'start', 'recheck',
+] as const
 
 /** Authenticated exact Fetch route for SessionStore change events. */
 export const WORKBENCH_EVENTS_PATH = '/api/contract-copilot.events'
@@ -21,17 +26,7 @@ export const WORKBENCH_EVENTS_PATH = '/api/contract-copilot.events'
 export const WORKBENCH_DOWNLOAD_PATH = '/api/contract-copilot.download'
 
 /** JSON operations exposed to the browser workbench. */
-export type WorkbenchRpcEndpoint =
-  | 'state'
-  | 'detail'
-  | 'document'
-  | 'answers'
-  | 'approve'
-  | 'run-analysis'
-  | 'run-delivery'
-  | 'cancel'
-  | 'start'
-  | 'recheck'
+export type WorkbenchRpcEndpoint = (typeof WORKBENCH_RPC_ENDPOINTS)[number]
 
 /** Session row rendered in the workbench queue. */
 export interface SessionBrief {

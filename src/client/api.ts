@@ -5,6 +5,7 @@ import {
   WORKBENCH_DOWNLOAD_PATH,
   WORKBENCH_EVENTS_PATH,
   WORKBENCH_RPC_CHANNEL,
+  WORKBENCH_RPC_PREFIX,
   type DocumentView,
   type ApprovePlanResult,
   type FindingDecisionRequest,
@@ -104,7 +105,7 @@ export class ContractCopilotClient {
     payload: WorkbenchRpcMap[Endpoint]['input'],
     signal?: AbortSignal,
   ): Promise<WorkbenchRpcMap[Endpoint]['output']> {
-    const result = await this.connection.rpc.call(WORKBENCH_RPC_CHANNEL, endpoint, payload, signal)
+    const result = await this.connection.rpc.call(WORKBENCH_RPC_CHANNEL, `${WORKBENCH_RPC_PREFIX}${endpoint}`, payload, signal)
     if (!result.ok) throw rpcError(endpoint, result)
     return result.value as WorkbenchRpcMap[Endpoint]['output']
   }

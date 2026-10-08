@@ -1,5 +1,15 @@
 # 变更日志
 
+## [0.4.2] — 2026-10-08 工作台连接修复候选（未部署）
+
+- 合同审查入口移至官方全局面板，与插件/常驻任务同区；在主区域复用工作台，不再注册底部入口。页面模式保留侧栏导航，Tab 不受弹窗约束，关闭回当前聊天；按主区宽度切换窄屏。合成浏览器验证见[入口验收](docs/acceptance/2026-10-08-global-panel.md)，真实 Desktop 部署仍待验。
+
+### Fixed
+
+- 修复安装版 DSH 0.1.7-rc.2 中工作台 generic RPC 注册触发 `webServer without inject`、页面查询返回 HTTP405 的问题：通过官方 `/api/contract-copilot.<endpoint>` 精确 Fetch 路由承载 RPC，保持官方信封、请求 schema、Cookie 与 Host/Origin 鉴权。
+- 工作台等待 Connection/WebServer 双依赖；显式持有路由 disposer，依赖撤回、重新提供和插件卸载时释放/恢复自有路由。
+- Host/Client 需一起重建部署；本轮仅独立树候选，不改变仍加载旧独立目录 0.3.0 的实际 Desktop。真实部署与修复后 GUI/模型/完整业务链仍 NOT_VERIFIED。新增可复跑的安装版 Host 消费验证与信封/命名空间回归，详见[本轮记录](docs/acceptance/2026-10-08-workbench-host.md)。
+
 ## [0.4.1] — 2026-10-03 DSH 插件列表显示名修正
 
 ### Changed
@@ -272,7 +282,7 @@
 - `test`：测试
 - `refactor`：内部重构
 - **Verified** 区块：用户/agent 实测过的功能，不依赖静态检查
-- 2026-09-10 上午第 5 次 worker OOM（09:21/09:33，主动复现触发）定界与永久修复：诊断报告确认 2.11GB 全在 old space（长期对象累积而非巨型字符串）、爆点为 PR4 候选测试的 vitest worker、`/Users/maoking/.hermes` node；`src/python-bridge.ts` 的 `runApplyCli` 输出收集改为每流独立 8MiB `OUTPUT_CAP_BYTES` 保尾模式（消除无上限 `+= chunk`，并保留输出末端判类与 summary）；`AGENTS.md` 新增「重负载验证与 ORCA 进程树解耦」——全量/acceptance/DSH 启动类验证只走 GitHub Actions 或独立 Terminal.app（进程树与 ORCA 无父子关系），ORCA 内只跑 scoped 单 spec；PR4 候选 acceptance 脚本的同族缺口已由 `c086b47` 返修并完成专项验收。隔离定界跑（独立 Terminal.app）进行中。
+- 2026-09-10 上午第 5 次 worker OOM（09:21/09:33，主动复现触发）定界与永久修复：诊断报告确认 2.11GB 全在 old space（长期对象累积而非巨型字符串）、爆点为 PR4 候选测试的 vitest worker、`$HOME/.hermes` node；`src/python-bridge.ts` 的 `runApplyCli` 输出收集改为每流独立 8MiB `OUTPUT_CAP_BYTES` 保尾模式（消除无上限 `+= chunk`，并保留输出末端判类与 summary）；`AGENTS.md` 新增「重负载验证与 ORCA 进程树解耦」——全量/acceptance/DSH 启动类验证只走 GitHub Actions 或独立 Terminal.app（进程树与 ORCA 无父子关系），ORCA 内只跑 scoped 单 spec；PR4 候选 acceptance 脚本的同族缺口已由 `c086b47` 返修并完成专项验收。隔离定界跑（独立 Terminal.app）进行中。
 - ORCA 上游反馈与修复 PR：事故完整证据链已提交 issue [stablyai/orca#19828](https://github.com/stablyai/orca/issues/19828)（子进程 OOM 后 daemon 跟随重启 + 恢复在高压窗口重投重负载命令形成死循环；daemon.log 时间线、崩溃指纹、2.11GB 堆诊断为证据，关联 #12588/#16084/#13653）；基于用户 fork 提交修复 PR [stablyai/orca#19830](https://github.com/stablyai/orca/pull/19830)——startup-command 投递前的 opt-in 负载门（`ORCA_STARTUP_COMMAND_MAX_LOAD_PER_CPU`，默认关闭零行为变化；负载超限时延迟投递、PTY 留提示、`startup-command-deferred-load` 事件记录），断开"恢复→重跑→再崩"的放大环。PR 含 7 项新测试、现有 8/8 无回归、typecheck 干净。另修正一处归因：09:21 的崩溃报告实为本会话验证 `--report-directory` 缺陷的测试进程，非事故（真正事故链为昨晚 4 次 + 09:33 共 5 次）。
 - 2026-09-10 generation 13 独立 GLM 验收完成：main 保尾修复 `b4a126a` 与 PR #4 cap 堆叠 `058ce80..c086b47` 均获 `ACCEPT_WITH_FINDINGS`、零 blocker；对应 scoped specs 分别 21/21 与 35/35，Host noEmit、diff-check 及 PM value-postflight 通过，所有 reviewer terminal、provider lease 与 Delivery 已结算。main 候选已本地集成并在最终树复跑 21/21、Host noEmit 与双 diff-check；PR #4 仅完成 cap 专项验收，完整源码门和真实工作台路径仍未验证。
 - 2026-09-10 generation 14 已派出新的独立 GLM 5.3 Flash reviewer，对 PR #4 完整源码候选 `35527c2..c086b47` 恢复冻结门；新鲜价值、41% 额度、5 个 3GiB 内存槽、负载、角色、输入接收和 provider lease 七门通过且无 override。reviewer 只读业务树并执行 7 个 scoped specs、Host/Client noEmit 和 diff-check；当前仅为运行态，尚无 verdict、合并或真实工作台验收结论。

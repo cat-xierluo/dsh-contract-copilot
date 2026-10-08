@@ -2,7 +2,7 @@
 
 import { renderAsync } from 'docx-preview'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import type { SidebarFooterActionOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
+import type { SidebarFooterActionOwnerProps, SidebarPanelIconOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type { AutomationStatus, FindingDisposition, SessionState } from '../session-types.ts'
 import type {
   DocComment,
@@ -696,6 +696,16 @@ export interface WorkbenchFace {
   readonly client: ContractCopilotClient
 }
 
+/** The host owns the global panel button and its selected state. */
+export function ContractPanelIcon({ size }: SidebarPanelIconOwnerProps): React.JSX.Element {
+  return <span aria-hidden="true" style={{ fontSize: size }}>📋</span>
+}
+
+/** Same workbench in the official main column, without a modal mask. */
+export function WorkbenchPage({ client, onClose }: WorkbenchFace & { readonly onClose: () => void }): React.JSX.Element {
+  return <Workbench client={client} onClose={onClose} presentation="page" />
+}
+
 export type RailEntryButtonProps = SidebarFooterActionOwnerProps & WorkbenchFace
 
 /** Official sidebar footer action opening the Contract Copilot workbench. */
@@ -1010,7 +1020,8 @@ function upsertSession(previous: SessionBrief[], next: SessionBrief): SessionBri
     .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
 }
 
-function Workbench({ client, onClose }: { readonly client: ContractCopilotClient; readonly onClose: () => void }): React.JSX.Element {
+function Workbench({ client, onClose, presentation = 'dialog' }: { readonly client: ContractCopilotClient; readonly onClose: () => void; readonly presentation?: 'dialog' | 'page' }): React.JSX.Element {
+  const isPage = presentation === 'page'
   const [sessions, setSessions] = useState<SessionBrief[]>([])
   const [selected, setSelected] = useState<string | undefined>(undefined)
   const [detail, setDetail] = useState<SessionDetail | undefined>(undefined)
@@ -1064,13 +1075,26 @@ function Workbench({ client, onClose }: { readonly client: ContractCopilotClient
   }
 
   useEffect(() => {
+    if (isPage) {
+      const root = panelRef.current
+      if (root === null) return
+      const measure = (): void => { setNarrow(root.getBoundingClientRect().width <= 1100) }
+      measure()
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(measure)
+        observer.observe(root)
+        return () => { observer.disconnect() }
+      }
+      window.addEventListener('resize', measure)
+      return () => { window.removeEventListener('resize', measure) }
+    }
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
     const list = window.matchMedia(narrowMediaQuery())
     const update = (): void => setNarrow(list.matches)
     update()
     list.addEventListener('change', update)
     return () => { list.removeEventListener('change', update) }
-  }, [])
+  }, [isPage])
 
   useEffect(() => {
     panelRef.current?.focus()
@@ -1084,7 +1108,7 @@ function Workbench({ client, onClose }: { readonly client: ContractCopilotClient
       }
       return
     }
-    if (event.key !== 'Tab') return
+    if (isPage || event.key !== 'Tab') return
     const root = panelRef.current
     if (root === null) return
     const focusables = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
@@ -1429,18 +1453,18 @@ function Workbench({ client, onClose }: { readonly client: ContractCopilotClient
   const activeTab = NARROW_TABS.find(tab => tab.id === narrowPane) ?? NARROW_TABS[0]
 
   return (
-    <div style={S.overlay} onClick={onClose} onKeyDown={onOverlayKeyDown}>
+    <div style={isPage ? { height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column' } : S.overlay} onClick={isPage ? undefined : onClose} onKeyDown={onOverlayKeyDown}>
       <style>{insDelCss}</style>
       <div
         ref={panelRef}
-        role="dialog"
-        aria-modal="true"
+        role={isPage ? 'region' : 'dialog'}
+        aria-modal={isPage ? undefined : true}
         aria-label={label('workbench.dialogAria')}
         tabIndex={-1}
-        style={S.panel}
+        style={isPage ? { ...S.panel, width: '100%', height: '100%', minHeight: 0, minWidth: 0, border: 0, borderRadius: 0, boxShadow: 'none' } : S.panel}
         onClick={event => event.stopPropagation()}
       >
-        <div style={S.head}>
+        <div style={isPage ? { ...S.head, paddingInlineStart: 'max(18px, var(--dsh-frame-leading-clearance, 0px))' } : S.head}>
           <span style={S.title}>{label('workbench.title')}</span>
           <button aria-label={label('workbench.closeAria')} type="button" style={S.close} onClick={onClose}>✕</button>
         </div>

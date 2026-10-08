@@ -66,7 +66,7 @@ import {
   type NavigationEnvironment,
   type NavNode,
 } from '../src/client/comment-navigation.ts'
-import { WORKBENCH_RPC_CHANNEL, type DocComment } from '../src/workbench-protocol.ts'
+import { WORKBENCH_RPC_CHANNEL, WORKBENCH_RPC_PREFIX, type DocComment } from '../src/workbench-protocol.ts'
 
 describe('ContractCopilotClient', () => {
   it('通过插件自有 RPC channel 调用 state', async () => {
@@ -74,7 +74,7 @@ describe('ContractCopilotClient', () => {
     const client = new ContractCopilotClient({ rpc: { call } } as WorkbenchConnection)
 
     await expect(client.state()).resolves.toEqual({ sessions: [] })
-    expect(call).toHaveBeenCalledWith(WORKBENCH_RPC_CHANNEL, 'state', {}, undefined)
+    expect(call).toHaveBeenCalledWith(WORKBENCH_RPC_CHANNEL, `${WORKBENCH_RPC_PREFIX}state`, {}, undefined)
   })
 
   it('保留 Host 失败码与消息', async () => {
@@ -106,7 +106,7 @@ describe('ContractCopilotClient', () => {
 
     await client.approvePlan('case-1', 'source', [{ findingId: 'R001', disposition: 'accept' }])
 
-    expect(call).toHaveBeenCalledWith(WORKBENCH_RPC_CHANNEL, 'approve', {
+    expect(call).toHaveBeenCalledWith(WORKBENCH_RPC_CHANNEL, `${WORKBENCH_RPC_PREFIX}approve`, {
       sessionId: 'case-1',
       sourcePlanHash: 'source',
       decisions: [{ findingId: 'R001', disposition: 'accept' }],
@@ -121,7 +121,7 @@ describe('ContractCopilotClient', () => {
     await client.runDelivery('case-1')
     await client.cancel('case-1')
 
-    expect(call.mock.calls.map(([, endpoint]) => endpoint)).toEqual(['run-analysis', 'run-delivery', 'cancel'])
+    expect(call.mock.calls.map(([, endpoint]) => endpoint)).toEqual(['run-analysis', 'run-delivery', 'cancel'].map(endpoint => `${WORKBENCH_RPC_PREFIX}${endpoint}`))
   })
 })
 

@@ -4,6 +4,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import type { Context } from '@deepseek-ai/cordis'
+import { clientRequestSchema, RpcId } from '@deepseek-ai/dsh-client-connection'
 import type {
   ConnectionRpcFailure,
   ConnectionRpcResult,
@@ -21,6 +22,8 @@ import {
   WORKBENCH_DOWNLOAD_PATH,
   WORKBENCH_EVENTS_PATH,
   WORKBENCH_RPC_CHANNEL,
+  WORKBENCH_RPC_PREFIX,
+  WORKBENCH_RPC_ENDPOINTS,
   type DocumentView,
   type ApprovePlanResult,
   type RecheckResult,
@@ -45,7 +48,7 @@ class WorkbenchRequestError extends Error {
   }
 }
 
-/** Register workbench routes when the Web profile provides Connection. */
+/** Register workbench routes when the Web profile provides both HTTP services. */
 export function registerHostApi(
   ctx: Context,
   config: PluginConfig,
@@ -53,25 +56,62 @@ export function registerHostApi(
   coordinator: ContractAgentCoordinator,
 ): void {
   if (!config.workbench.enabled) return
-  ctx.inject(['connection'], (connectionCtx) => {
+  // 0.1.7-rc.2 generic rpc.handle loses the caller's webServer scope under
+  // Cordis service shadowing. Exact /api routes use the official authenticated
+  // carrier without that path. Own each returned disposer explicitly here.
+  ctx.inject(['connection', 'webServer'], (connectionCtx) => {
     const connection = connectionCtx.connection as HostConnectionHandle
-    connection.rpc.handle(
-      WORKBENCH_RPC_CHANNEL,
-      (endpoint, payload) => handleWorkbenchRpc(config, store, endpoint, payload, coordinator),
-    )
-    connection.fetch.register({
+    for (const endpoint of WORKBENCH_RPC_ENDPOINTS) {
+      connectionCtx.effect(() => connection.fetch.register({
+        path: `${WORKBENCH_RPC_CHANNEL}/${WORKBENCH_RPC_PREFIX}${endpoint}`,
+        methods: ['POST'],
+        requestBody: 'buffered',
+        fetch: request => workbenchRpcResponse(request, endpoint, config, store, coordinator),
+      }))
+    }
+    connectionCtx.effect(() => connection.fetch.register({
       path: WORKBENCH_EVENTS_PATH,
       methods: ['GET'],
       requestBody: 'buffered',
       fetch: request => Promise.resolve(workbenchEventsResponse(request, store)),
-    })
-    connection.fetch.register({
+    }))
+    connectionCtx.effect(() => connection.fetch.register({
       path: WORKBENCH_DOWNLOAD_PATH,
       methods: ['GET', 'HEAD'],
       requestBody: 'buffered',
       fetch: request => Promise.resolve(workbenchDownloadResponse(request, store)),
-    })
+    }))
   })
+}
+
+/** Keep Connection's RPC envelope and schema on the official exact Fetch carrier. */
+export async function workbenchRpcResponse(
+  request: Request,
+  endpoint: WorkbenchRpcEndpoint,
+  config: PluginConfig,
+  store: SessionStore,
+  coordinator?: ContractAgentCoordinator,
+): Promise<Response> {
+  if (request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase() !== 'application/json') {
+    return new Response('content type must be application/json', { status: 415 })
+  }
+  let body: unknown
+  try { body = await request.json() }
+  catch { return new Response('body is not JSON', { status: 400 }) }
+  const parsed = clientRequestSchema.safeParse(body)
+  if (!parsed.success) {
+    const rawId = body !== null && typeof body === 'object' ? (body as { rpcId?: unknown }).rpcId : undefined
+    return Response.json({
+      type: 'server-response',
+      rpcId: RpcId(typeof rawId === 'string' ? rawId : 'invalid-request'),
+      result: { ok: false, error: { code: 'gateway/bad-request', message: 'invalid client-request message', details: { issues: parsed.error.issues } } },
+    })
+  }
+  const message = parsed.data
+  const result = message.method === `${WORKBENCH_RPC_PREFIX}${endpoint}`
+    ? await handleWorkbenchRpc(config, store, endpoint, message.payload, coordinator)
+    : { ok: false, error: { code: 'gateway/bad-request', message: 'method does not match endpoint', details: {} } }
+  return Response.json({ type: 'server-response', rpcId: message.rpcId, result })
 }
 
 /** Dispatch one authenticated workbench JSON request. */

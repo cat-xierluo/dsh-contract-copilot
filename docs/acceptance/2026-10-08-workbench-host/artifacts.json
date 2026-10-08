@@ -1,0 +1,15 @@
+{
+  "baseOid": "aa2b7245363dcced74824bc654f032b48d3b1869",
+  "version": "0.4.2",
+  "sha256": {
+    "package.json": "f64d730f0904eeb26465ad171c4048be97a21b1b47b15ff6eb7895678b2b6d3b",
+    "pnpm-lock.yaml": "c29a9317777226d83bc2df8fb222897873718b63d011cc0260a355d67ece69df",
+    "src/host-api.ts": "a77930cbdaf394d1c2806fe38fbb000cee42535da5f9b57d7dd8ca8289b30add",
+    "src/client/api.ts": "e123ae675b0da6842b510ca8e57fd2b43defc46ac41735328efd9d72b65e40bb",
+    "src/workbench-protocol.ts": "4d53a49bf822a3388913db7f069883237d45b7b768b278721cf3e08d3390060c",
+    "scripts/verify-workbench-host.mjs": "5f4a86eb3fe8e252b5bd3dc2095c94865573dd7987b1893be02b415f8a15beb1",
+    "lib/host-api.js": "9396c4c75bbb1c7884f7377373940f7afa9b40521a042746444d541c87c552f4",
+    "lib/client.js": "9ac40fe40a3c05809351edca7566f030101618f9b161fabef021d60396f335c3",
+    "lib/index.js": "5a6082404120881e446a25466dd2e2c456a916df327a30672e25cf062c614743"
+  }
+}

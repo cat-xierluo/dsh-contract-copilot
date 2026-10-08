@@ -1,0 +1,18 @@
+
+> @cat-xierluo/dsh-contract-copilot@0.4.2 build $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot
+> pnpm run clean && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown -c tsdown.client.config.ts
+
+
+> @cat-xierluo/dsh-contract-copilot@0.4.2 clean $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot
+> node scripts/clean-build.mjs
+
+ℹ tsdown v0.22.14 powered by rolldown v1.2.7
+ℹ config file: $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot/tsdown.client.config.ts
+ℹ [@cat-xierluo/dsh-contract-copilot/client] entry: src/client/index.tsx
+ℹ [@cat-xierluo/dsh-contract-copilot/client] target: es2024
+ℹ [@cat-xierluo/dsh-contract-copilot/client] tsconfig: tsconfig.json
+ℹ Build start
+ℹ [@cat-xierluo/dsh-contract-copilot/client] lib/client.js      535.50 kB │ gzip: 117.27 kB
+ℹ [@cat-xierluo/dsh-contract-copilot/client] lib/client.js.map    1.07 MB
+ℹ [@cat-xierluo/dsh-contract-copilot/client] 2 files, total: 1.60 MB
+✔ [@cat-xierluo/dsh-contract-copilot/client] Build complete in 93ms

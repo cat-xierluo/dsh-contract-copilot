@@ -1,0 +1,50 @@
+dsh-plugin-lint v2 — 目标: $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot
+harness: $HOME/.codex/worktrees/contract-page-repair/dsh-plugins/.runtime/harness-lint（溯源: --harness-root 参数）
+
+§ 0 harness 溯源
+  [PASS] DSH 版本 = 0.1.7-rc.2
+  [PASS] harness git commit = 477b4f420553e8a52c2fbccc464d7561b239c443
+  [PASS] 平台模块表 9 项（packages/client/web/src/platform.ts）
+
+§ 1 package.json
+  [PASS] name = @cat-xierluo/dsh-contract-copilot
+  [PASS] @deepseek-ai/dsh-* 依赖钉定版本与当前 harness 版本一致
+
+§ 2 dsh.bundle
+  [PASS] patch 文件存在: ./cordis.patch.yml
+  [PASS] patch row 引用了 @cat-xierluo/dsh-contract-copilot
+
+§ 3 exports["."]
+  [PASS] node half 入口存在: ./lib/index.js
+
+§ 4 dsh.client（inject/external 对账）
+  [PASS] platform = web
+  [PASS] inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-connection（本地 node_modules）
+  [PASS] inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-ui-renderer（本地 node_modules）
+  [PASS] inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-ui-sidebar（本地 node_modules）
+
+§ 5 client 工件（banner/footer/后缀/bare require）
+  [PASS] client 工件存在: ./lib/client.js
+  [PASS] 工件后缀 .js
+  [PASS] banner 契约完整（load + module/exports 构造）
+  [PASS] footer 契约完整
+  [PASS] bare require 与模块表对账通过 2 项
+  [WARN] 产物含 bare builtin require: stream, buffer, util, events——若位于 inliner 的 try/catch 特征探测内则合法，须人工确认未被顶层依赖
+  [PASS] 构建配置 external 集 ⊆ 平台基线 ∪ dsh.client.external（tsdown.client.config.ts，8 项）
+
+§ 6 主题变量（DSH 声明集对账）
+  [PASS] DSH 主题变量引用对账通过 1 项
+
+§ 7 文案与类型化 locale
+  [WARN] 源码含 CJK 字符串字面量 6 处（若渲染为产品文案需迁入 locale 词典）: src/client/comment-navigation.ts — 例: "批注锚点缺少 commentId"
+
+§ 8 卫生
+  [PASS] scripts.build = pnpm run clean && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown -c tsdown.client.config.ts
+  [PASS] scripts.test = NODE_OPTIONS=--max-old-space-size=2048 vitest run
+
+§ 9 文档版本声明
+  [WARN] 当前态文档存在过期版本声明 2 处（CHANGELOG 与 acceptance 证据不在此列）— 例: docs/DECISIONS.md:95 引用已移除的平台模块 dsh-client-runtime（0.1.2 起移除）（"dsh-client-runtime"）
+
+结论: 0 FAIL / 3 WARN / 0 NOT_VERIFIED — §1 机械层通过
+人工续做: §2 事实溯源 / §3 契约清单 / §4 文档 / §5 候选绑定验收（见 SKILL.md）
+__DSH_LINT_JSON__{"target":"$HOME/.codex/worktrees/contract-page-repair/dsh-plugins/plugins/dsh-contract-copilot","harness":{"root":"$HOME/.codex/worktrees/contract-page-repair/dsh-plugins/.runtime/harness-lint","source":"--harness-root 参数","version":"0.1.7-rc.2","commit":"477b4f420553e8a52c2fbccc464d7561b239c443","dshVersion":"0.1.7-rc.2"},"fails":0,"warns":3,"notVerified":0,"findings":[{"level":"PASS","message":"DSH 版本 = 0.1.7-rc.2"},{"level":"PASS","message":"harness git commit = 477b4f420553e8a52c2fbccc464d7561b239c443"},{"level":"PASS","message":"平台模块表 9 项（packages/client/web/src/platform.ts）"},{"level":"PASS","message":"name = @cat-xierluo/dsh-contract-copilot"},{"level":"PASS","message":"@deepseek-ai/dsh-* 依赖钉定版本与当前 harness 版本一致"},{"level":"PASS","message":"patch 文件存在: ./cordis.patch.yml"},{"level":"PASS","message":"patch row 引用了 @cat-xierluo/dsh-contract-copilot"},{"level":"PASS","message":"node half 入口存在: ./lib/index.js"},{"level":"PASS","message":"platform = web"},{"level":"PASS","message":"inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-connection（本地 node_modules）"},{"level":"PASS","message":"inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-ui-renderer（本地 node_modules）"},{"level":"PASS","message":"inject 目标声明了 dsh.client: @deepseek-ai/dsh-client-ui-sidebar（本地 node_modules）"},{"level":"PASS","message":"client 工件存在: ./lib/client.js"},{"level":"PASS","message":"工件后缀 .js"},{"level":"PASS","message":"banner 契约完整（load + module/exports 构造）"},{"level":"PASS","message":"footer 契约完整"},{"level":"PASS","message":"bare require 与模块表对账通过 2 项"},{"level":"WARN","message":"产物含 bare builtin require: stream, buffer, util, events——若位于 inliner 的 try/catch 特征探测内则合法，须人工确认未被顶层依赖"},{"level":"PASS","message":"构建配置 external 集 ⊆ 平台基线 ∪ dsh.client.external（tsdown.client.config.ts，8 项）"},{"level":"PASS","message":"DSH 主题变量引用对账通过 1 项"},{"level":"WARN","message":"源码含 CJK 字符串字面量 6 处（若渲染为产品文案需迁入 locale 词典）: src/client/comment-navigation.ts — 例: \"批注锚点缺少 commentId\""},{"level":"PASS","message":"scripts.build = pnpm run clean && tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsdown -c tsdown.client.config.ts"},{"level":"PASS","message":"scripts.test = NODE_OPTIONS=--max-old-space-size=2048 vitest run"},{"level":"WARN","message":"当前态文档存在过期版本声明 2 处（CHANGELOG 与 acceptance 证据不在此列）— 例: docs/DECISIONS.md:95 引用已移除的平台模块 dsh-client-runtime（0.1.2 起移除）（\"dsh-client-runtime\"）"}]}
