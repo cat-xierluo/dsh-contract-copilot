@@ -17,6 +17,7 @@ import { hasBlockers, resolveIntakeFields } from './intake-fields.ts'
 import { expandHome, normalizeContractKey } from './paths.ts'
 import { approvePlan, PlanReviewError, type FindingDecisionInput } from './plan-review.ts'
 import type { ContractSession, DecisionAnswers, SessionStore } from './session.ts'
+import { SessionRecordError } from './session.ts'
 import { findContractMemory, readReviewerProfile, readReviewMemory } from './skill-config.ts'
 import {
   WORKBENCH_DOWNLOAD_PATH,
@@ -131,6 +132,17 @@ export async function handleWorkbenchRpc(
         return success(sessionDetail(store, sessionIdFrom(input)))
       case 'document':
         return success(documentView(config, requireSession(store, sessionIdFrom(input))))
+      case 'remove': {
+        const id = sessionIdFrom(input)
+        if (requireCoordinator(coordinator).isBusy(id)) {
+          throw new WorkbenchRequestError('contract-copilot/agent-busy', '记录正在执行，请等待结束或停止 Agent 后再删除。')
+        }
+        store.remove(id, stringField(input, 'expectedUpdatedAt'))
+        return success(workbenchState(store))
+      }
+      case 'restore':
+        store.restore(sessionIdFrom(input))
+        return success(workbenchState(store))
       case 'answers': {
         const session = requireSession(store, sessionIdFrom(input))
         store.save({ ...session, pendingAnswers: answersFrom(input.fields) })
@@ -181,6 +193,9 @@ function success<T>(value: T): ConnectionRpcResult<T> {
 }
 
 function failure(error: unknown): ConnectionRpcResult<never> {
+  if (error instanceof SessionRecordError) {
+    return { ok: false, error: rpcFailure(error.code, error.message) }
+  }
   if (error instanceof AgentCoordinatorError) {
     return { ok: false, error: rpcFailure(error.code, error.message) }
   }
@@ -366,7 +381,16 @@ function sessionDetail(store: SessionStore, sessionId: string): SessionDetail {
 
 function documentView(config: PluginConfig, session: ContractSession): DocumentView {
   const docxPath = session.outputs.reviewedDocx ?? session.contractPath
-  const { documentXml, commentsXml } = extractDocxParts(docxPath, config.pythonExecutable)
+  if (!existsSync(docxPath)) {
+    throw new WorkbenchRequestError('contract-copilot/document-missing', '源文档已移动或不存在。请恢复原文件，或为这条审查记录重新选择 DOCX。')
+  }
+  let parts: ReturnType<typeof extractDocxParts>
+  try { parts = extractDocxParts(docxPath, config.pythonExecutable) }
+  catch {
+    throw new WorkbenchRequestError('contract-copilot/document-unreadable', '无法读取 DOCX。请检查文件是否损坏，以及 Python 是否可用。')
+  }
+  const { documentXml, commentsXml } = parts
+  if (!documentXml.trim()) throw new WorkbenchRequestError('contract-copilot/document-unreadable', 'DOCX 缺少正文内容，请检查文件格式。')
   const comments = parseCommentsXml(commentsXml)
   const rendered = renderDocumentWithAnchors(documentXml, comments)
   return {
@@ -396,8 +420,11 @@ export function workbenchEventsResponse(request: Request, store: SessionStore): 
           state: session.state,
           updatedAt: session.updatedAt,
           automationStatus: session.automation?.status,
+          revision: store.revision,
+          hostId: store.instanceId,
         })
       })
+      const unsubscribeList = store.subscribeList(() => { send('snapshot', workbenchState(store)) })
       const heartbeat = setInterval(() => {
         if (active) controller.enqueue(encoder.encode(': keepalive\n\n'))
       }, 15_000)
@@ -406,6 +433,7 @@ export function workbenchEventsResponse(request: Request, store: SessionStore): 
         active = false
         clearInterval(heartbeat)
         unsubscribe()
+        unsubscribeList()
         request.signal.removeEventListener('abort', abort)
         if (close) controller.close()
       }
@@ -427,7 +455,12 @@ export function workbenchEventsResponse(request: Request, store: SessionStore): 
 }
 
 function workbenchState(store: SessionStore): WorkbenchState {
+  const deleted = store.listDeleted(Number.MAX_SAFE_INTEGER)
   return {
+    revision: store.revision,
+    hostId: store.instanceId,
+    deletedSessions: deleted,
+    deletedSessionIds: deleted.map(row => row.id),
     sessions: store.listRecent(30).map((entry) => ({
       ...entry,
       automationStatus: store.get(entry.id)?.automation?.status,

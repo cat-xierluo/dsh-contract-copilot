@@ -54,7 +54,7 @@ class SyntheticCredentials extends Service {
 }
 
 try {
-  const workbench = ctx.plugin({ name: 'contract-workbench-probe', apply(owner) { registerHostApi(owner, config, store, {}) } })
+  const workbench = ctx.plugin({ name: 'contract-workbench-probe', apply(owner) { registerHostApi(owner, config, store, { isBusy: () => false }) } })
   await settle()
   check('waits_without_connection', ctx.get('connection') === undefined)
   await ctx.plugin(SyntheticCredentials)
@@ -82,9 +82,9 @@ try {
     const login = await fetch(connection.authenticatedUrl(`${base}/`), { redirect: 'manual', signal: AbortSignal.timeout(5000) })
     const cookie = login.headers.get('set-cookie')?.split(';', 1)[0]
     check('official_cookie_exchange', login.status === 303 && typeof cookie === 'string')
-    const rpc = (headers = { cookie }) => fetch(`${base}${WORKBENCH_RPC_CHANNEL}/${rpcEndpoint}`, {
+    const rpc = (headers = { cookie }, endpoint = rpcEndpoint, payload = {}) => fetch(`${base}${WORKBENCH_RPC_CHANNEL}/${endpoint}`, {
       method: 'POST', headers: { 'content-type': 'application/json', ...headers },
-      body: JSON.stringify({ type: 'client-request', rpcId: 'synthetic-state', method: rpcEndpoint, payload: {} }),
+      body: JSON.stringify({ type: 'client-request', rpcId: 'synthetic-state', method: endpoint, payload }),
       signal: AbortSignal.timeout(5000),
     })
     check('rpc_rejects_unauthenticated', (await rpc({})).status === 401)
@@ -101,6 +101,16 @@ try {
     const download = await fetch(`${base}${downloadPath}`, { headers: { cookie }, signal: AbortSignal.timeout(5000) })
     check('download_returns_exact_synthetic_bytes', download.status === 200 && Buffer.from(await download.arrayBuffer()).equals(bytes))
     check('download_rejects_unauthenticated', (await fetch(`${base}${downloadPath}`, { signal: AbortSignal.timeout(5000) })).status === 401)
+    const removeEndpoint = `${WORKBENCH_RPC_PREFIX}remove`
+    const removePayload = { sessionId: session.id, expectedUpdatedAt: session.updatedAt }
+    check('remove_rejects_unauthenticated', (await rpc({}, removeEndpoint, removePayload)).status === 401)
+    check('remove_rejects_cross_origin', (await rpc({ cookie, origin: 'https://foreign.invalid' }, removeEndpoint, removePayload)).status === 403)
+    const removed = await (await rpc({ cookie }, removeEndpoint, removePayload)).json()
+    check('remove_over_authenticated_http', removed.result.ok && removed.result.value.deletedSessionIds.includes(session.id) && store.get(session.id) === undefined)
+    check('removed_record_download_unavailable', (await fetch(`${base}${downloadPath}`, { headers: { cookie }, signal: AbortSignal.timeout(5000) })).status === 404)
+    const restored = await (await rpc({ cookie }, `${WORKBENCH_RPC_PREFIX}restore`, { sessionId: session.id })).json()
+    check('restore_over_authenticated_http', restored.result.ok && !restored.result.value.deletedSessionIds.includes(session.id) && store.get(session.id)?.updatedAt === session.updatedAt)
+    check('remove_restore_preserves_original', Buffer.from(await readFile(contract)).equals(bytes))
     const abort = new AbortController()
     const events = await fetch(`${base}${WORKBENCH_EVENTS_PATH}`, { headers: { cookie }, signal: AbortSignal.any([abort.signal, AbortSignal.timeout(5000)]) })
     check('sse_over_real_http', events.status === 200 && events.headers.get('content-type')?.startsWith('text/event-stream'))
@@ -122,6 +132,8 @@ try {
     const snapshot = await readEvent()
     check('sse_initial_snapshot', snapshot.includes('event: snapshot\n') && snapshot.includes(session.id))
     store.transition(session.id, 'contract_copilot_intake', 'intake_done')
+    const listChanged = await readEvent()
+    check('sse_list_revision_epoch', listChanged.includes('event: snapshot\n') && listChanged.includes(store.instanceId) && listChanged.includes('intake_done'))
     const changed = await readEvent()
     check('sse_session_update', changed.includes('event: session\n') && changed.includes(session.id) && changed.includes('intake_done'))
     abort.abort()

@@ -3,7 +3,7 @@
  * latestByContractKey 索引。文件落盘用 os.tmpdir() 子目录。
  */
 
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -124,5 +124,66 @@ describe('latestByContractKey', () => {
     store.create('/tmp/Sale.docx', 'Sale.docx')
     const result = store.latestByContractKey('purchasecontractdocx')
     expect(result).toBeUndefined()
+  })
+})
+
+describe('reversible record removal', () => {
+  it('keeps source/artifacts/history, clears current and survives restart/restore', () => {
+    const source = path.join(dir, 'source.docx')
+    writeFileSync(source, 'source-bytes')
+    const record = store.create(source, '审查记录')
+    store.transition(record.id, 'intake', 'intake_done')
+    const artifact = path.join(store.artifactsDir(record.id), 'delivery.docx')
+    writeFileSync(artifact, 'delivery-bytes')
+    const saved = readFileSync(store.sessionFile(record.id), 'utf8')
+    const revision = store.revision
+    const changed: number[] = []
+    const stop = store.subscribeList(() => changed.push(store.revision))
+    store.remove(record.id, record.updatedAt)
+    expect(store.current()).toBeUndefined()
+    expect(store.get(record.id)).toBeUndefined()
+    expect(store.listRecent()).toEqual([])
+    expect(store.listDeleted()).toHaveLength(1)
+    expect(readFileSync(source, 'utf8')).toBe('source-bytes')
+    expect(readFileSync(artifact, 'utf8')).toBe('delivery-bytes')
+    expect(() => store.save(record)).toThrow(/已删除/)
+    const restarted = new SessionStore(dir)
+    expect(restarted.get(record.id)).toBeUndefined()
+    restarted.restore(record.id)
+    expect(readFileSync(restarted.sessionFile(record.id), 'utf8')).toBe(saved)
+    expect(restarted.listDeleted()).toEqual([])
+    expect(restarted.get(record.id)?.history).toHaveLength(1)
+    expect(changed).toEqual([revision + 1])
+    stop()
+  })
+  it('rejects running records and a stale delete confirmation without moving files', () => {
+    const record = store.create('/tmp/x.docx', 'x')
+    expect(() => store.remove(record.id, 'old-revision')).toThrow(/已更新/)
+    record.automation = { status: 'running-analysis', dshSessionId: 'fixture-agent', updatedAt: record.updatedAt }
+    store.save(record)
+    expect(() => store.remove(record.id, record.updatedAt)).toThrow(/正在执行/)
+    record.automation = { status: 'idle', dshSessionId: 'fixture-agent', updatedAt: record.updatedAt }
+    store.transition(record.id, 'apply', 'applying')
+    expect(() => store.remove(record.id, record.updatedAt)).toThrow(/正在执行/)
+    expect(existsSync(store.sessionFile(record.id))).toBe(true)
+    expect(store.listDeleted()).toEqual([])
+  })
+  it('a failed move preserves live state and invalid IDs cannot escape', () => {
+    const record = store.create('/tmp/x.docx', 'x')
+    writeFileSync(path.join(dir, '.deleted'), 'not-a-directory')
+    expect(() => store.remove(record.id, record.updatedAt)).toThrow()
+    expect(store.get(record.id)?.id).toBe(record.id)
+    expect(store.current()?.id).toBe(record.id)
+    expect(() => store.restore('../outside')).toThrow(/标识无效/)
+  })
+  it('reserves deleted IDs and does not overwrite a restore collision', () => {
+    const record = store.create('/tmp/x.docx', 'x')
+    store.remove(record.id, record.updatedAt)
+    const newer = store.create('/tmp/x.docx', 'x')
+    expect(newer.id).not.toBe(record.id)
+    writeFileSync(store.sessionFile(record.id), 'existing-record')
+    expect(() => store.restore(record.id)).toThrow(/无法覆盖/)
+    expect(readFileSync(store.sessionFile(record.id), 'utf8')).toBe('existing-record')
+    expect(store.listDeleted()).toHaveLength(1)
   })
 })

@@ -32,10 +32,12 @@ export interface WorkbenchConnection {
 }
 
 /** Convert a Host RPC failure into one stable browser error. */
+export class WorkbenchRpcError extends Error {
+  constructor(readonly code: string, message: string, readonly endpoint: string) { super(`${code}: ${message}`) }
+}
+
 function rpcError(endpoint: string, result: Extract<ConnectionRpcResult<unknown>, { readonly ok: false }>): Error {
-  return new Error(`${result.error.code}: ${result.error.message}`, {
-    cause: { endpoint, details: result.error.details },
-  })
+  return new WorkbenchRpcError(result.error.code, result.error.message, endpoint)
 }
 
 /** Typed client over the Connection-owned authenticated transport. */
@@ -52,6 +54,14 @@ export class ContractCopilotClient {
 
   document(sessionId: string, signal?: AbortSignal): Promise<DocumentView> {
     return this.call('document', { sessionId }, signal)
+  }
+
+  remove(sessionId: string, expectedUpdatedAt: string, signal?: AbortSignal): Promise<WorkbenchState> {
+    return this.call('remove', { sessionId, expectedUpdatedAt }, signal)
+  }
+
+  restore(sessionId: string, signal?: AbortSignal): Promise<WorkbenchState> {
+    return this.call('restore', { sessionId }, signal)
   }
 
   submitAnswers(sessionId: string, fields: Record<string, string>, signal?: AbortSignal): Promise<{ readonly ok: true }> {

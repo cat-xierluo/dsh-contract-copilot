@@ -46,6 +46,7 @@ describe('workbench locale 字典', () => {
     // 表必须与字典中的函数值消息一一对应（railTitleWithState 的 state 参数由调用方先翻译，单独断言）；
     // 参数在编译期由 t() 逐键强制，此处验证运行时输出。
     const cases: Array<{ key: MessageKey; params: Record<string, string | number>; zh: string; en: string }> = [
+      { key: 'list.removePrompt', params: { name: '采购审查' }, zh: '删除“采购审查”这条审查记录？', en: 'Delete the review record “采购审查”?' },
       { key: 'decision.progress', params: { decided: 2, total: 5 }, zh: '已决定 2/5', en: 'Decided 2/5' },
       { key: 'decision.originalText', params: { text: '甲方应在30日内付款' }, zh: '原文：甲方应在30日内付款', en: 'Original: 甲方应在30日内付款' },
       { key: 'decision.suggestion', params: { text: '改为15日内' }, zh: '建议：改为15日内', en: 'Suggestion: 改为15日内' },

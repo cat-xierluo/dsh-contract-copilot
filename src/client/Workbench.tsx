@@ -9,8 +9,9 @@ import type {
   DocumentView,
   SessionBrief,
   SessionDetail,
+  WorkbenchState,
 } from '../workbench-protocol.ts'
-import { ContractCopilotClient } from './api.ts'
+import { ContractCopilotClient, WorkbenchRpcError } from './api.ts'
 import {
   automationNoticeSettled,
   decisionRequests,
@@ -131,20 +132,20 @@ export const S = {
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 18px', borderBottom: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}` },
   title: { fontSize: 14, fontWeight: 650, color: token('--dsw-alias-label-primary', '#1d1d1b') },
   close: { border: 0, background: 'transparent', fontSize: 18, cursor: 'pointer', color: token('--dsw-alias-label-secondary', '#777') },
-  body: { display: 'grid', gridTemplateColumns: '250px minmax(360px, 1fr) 400px', flex: 1, minHeight: 0 },
+  body: { display: 'grid', gridTemplateColumns: '230px minmax(0, 1fr) minmax(280px, 340px)', flex: 1, minHeight: 0, minWidth: 0 },
   bodyNarrow: { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 },
   tabList: { display: 'flex', gap: 4, padding: 8, borderBottom: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}` },
   list: { borderRight: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, overflow: 'auto', padding: 10 },
-  doc: { overflow: 'auto', padding: '20px 26px', background: token('--dsw-alias-bg-layer-1', '#faf9f6') },
+  doc: { overflow: 'auto', minWidth: 0, padding: '16px', background: token('--dsw-alias-bg-layer-1', '#faf9f6') },
   // Paper canvas exception (see PAPER_COLOR_STYLE_KEYS): print-like page stays light in both themes.
-  docFrame: { background: '#fff', color: '#1d1d1b', border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 6, padding: '28px 36px', lineHeight: 1.8, fontSize: 14 },
+  docFrame: { background: '#fff', color: '#1d1d1b', border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 6, padding: 'clamp(12px, 3vw, 28px)', lineHeight: 1.8, fontSize: 14, boxSizing: 'border-box', minWidth: 0, maxWidth: '100%', overflowWrap: 'anywhere' },
   side: { borderLeft: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, overflow: 'auto', padding: 14 },
-  narrowPanel: { flex: 1, minHeight: 0, overflow: 'auto', padding: 14 },
+  narrowPanel: { flex: 1, minHeight: 0, minWidth: 0, overflow: 'auto', padding: 14 },
   row: { padding: '9px 10px', borderRadius: 7, cursor: 'pointer', marginBottom: 2 },
   pill: { display: 'inline-block', padding: '2px 10px', borderRadius: 10, fontSize: 12, background: token('--dsw-alias-interactive-bg-hover', '#eef2fb'), color: token('--dsw-alias-state-business-primary', '#2f5aae') },
   card: { border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 7, padding: '10px 12px', marginBottom: 12, fontSize: 13 },
   intakeCard: { border: `1px solid ${token('--dsw-alias-state-warn-primary', '#f0e0a0')}`, borderRadius: 7, padding: '10px 12px', marginBottom: 12, fontSize: 13, background: token('--dsw-alias-state-warn-secondary', '#fffbf0') },
-  errorStrip: { padding: '7px 18px', background: token('--dsw-alias-state-error-secondary', '#fff0ee'), color: token('--dsw-alias-state-error-primary', '#a53a2d'), fontSize: 12 },
+  errorStrip: { padding: '7px 18px', background: token('--dsw-alias-state-error-secondary', '#fff0ee'), color: token('--dsw-alias-state-error-primary', '#a53a2d'), fontSize: 12, overflowWrap: 'anywhere' },
   noticeStrip: { padding: '8px 18px', borderTop: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, background: token('--dsw-alias-bg-layer-1', '#faf9f6'), color: token('--dsw-alias-label-primary', '#1d1d1b'), fontSize: 12 },
   field: { marginBottom: 10 },
   input: { boxSizing: 'border-box', width: '100%', padding: '7px 8px', border: `1px solid ${token('--dsw-alias-border-l2', '#d9d6cf')}`, borderRadius: 5, background: token('--dsw-alias-bg-layer-1', '#fff'), color: token('--dsw-alias-label-primary', '#1d1d1b'), fontSize: 13 },
@@ -253,6 +254,9 @@ export function downloadLinkStyle(kind: 'reviewed' | 'report'): React.CSSPropert
  * explicit pane control instead.
  */
 export const insDelCss = `
+  .ccp-docx-simple img, .ccp-docx-simple table { max-width:100%; }
+  .ccp-docx-simple table { table-layout:fixed; width:100%; }
+  .ccp-docx-word .docx-wrapper { padding:0; width:max-content; }
   .ccp-doc ins.cc-ins { color:#1d8348; background:#e6f3ec; text-decoration:underline; }
   .ccp-doc del.cc-del { color:#b03a2e; background:#f9e6e3; text-decoration:line-through; }
   .ccp-doc sup.cc-comment { color:#2f5aae; cursor:help; margin:0 1px; }
@@ -785,6 +789,7 @@ function WordPane(props: {
   const [error, setError] = useState<string | undefined>(undefined)
   const [renderVersion, setRenderVersion] = useState(0)
   const [wordReady, setWordReady] = useState(false)
+  const [fitWidth, setFitWidth] = useState(true)
 
   const getEnvironment = (): NavigationEnvironment => {
     if (envRef.current === null) envRef.current = createDomNavigationEnvironment(document)
@@ -811,8 +816,12 @@ function WordPane(props: {
         const blob = await response.blob()
         const container = wordHolder.current
         if (!alive || container === null) return
-        container.innerHTML = ''
-        await renderAsync(blob, container, undefined, wordRenderOptions())
+        // A renderer cannot be aborted. Commit from a detached holder only if
+        // this request still owns the current session; late renders never overwrite B.
+        const staging = document.createElement('div')
+        await renderAsync(blob, staging, undefined, wordRenderOptions())
+        if (!alive || controller.signal.aborted) return
+        container.replaceChildren(...staging.childNodes)
         // Real reviewed DOCXes emit run-style placeholders instead of native
         // reference bubbles; upgrade them into activatable entry points before
         // anything can try to click or tab into them.
@@ -827,6 +836,25 @@ function WordPane(props: {
     void run()
     return () => { alive = false; controller.abort() }
   }, [props.client, props.sessionId, props.reviewedDocx, renderVersion])
+
+  useEffect(() => {
+    const holder = wordHolder.current
+    if (holder === null || !wordReady || mode !== 'word') return
+    const wrapper = holder.querySelector<HTMLElement>('.docx-wrapper')
+    if (wrapper === null) return
+    const measure = (): void => {
+      if (!fitWidth) { wrapper.style.zoom = '1'; return }
+      const width = holder.clientWidth
+      if (width <= 0) return
+      const natural = wrapper.scrollWidth
+      if (natural > 0) wrapper.style.zoom = String(Math.min(1, width / natural))
+    }
+    measure()
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure)
+    observer?.observe(holder)
+    window.addEventListener('resize', measure)
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure) }
+  }, [wordReady, mode, fitWidth, renderVersion])
 
   // Drop the in-flight highlight whenever the rendered DOM may be replaced:
   // session switch, view switch/re-render, and unmount.
@@ -892,9 +920,10 @@ function WordPane(props: {
         <span style={S.muted}>{props.label}</span>
         <button type="button" className="ccp-btn" style={viewButton(mode === 'word')} onClick={() => { setMode('word'); setRenderVersion(value => value + 1) }}>{label('doc.wordView')}</button>
         <button type="button" className="ccp-btn" style={viewButton(mode === 'simple')} onClick={() => setMode('simple')}>{label('doc.simpleView')}</button>
+        {mode === 'word' ? <button type="button" className="ccp-btn" style={viewButton(fitWidth)} aria-pressed={fitWidth} onClick={() => setFitWidth(value => !value)}>{label(fitWidth ? 'doc.fitWidth' : 'doc.actualSize')}</button> : null}
         {error !== undefined ? <span title={error} style={{ ...S.muted, color: token('--dsw-alias-state-error-primary', '#b03a2e') }}>{label('doc.renderFailed')}</span> : null}
       </div>
-      <div ref={wordHolder} className={WORD_VIEW_HOLDER_CLASS} style={{ ...S.docFrame, padding: 0, border: 0, minHeight: 400, display: mode === 'word' ? 'block' : 'none' }} />
+      <div ref={wordHolder} className={WORD_VIEW_HOLDER_CLASS} style={{ ...S.docFrame, padding: 0, border: 0, minHeight: 0, overflowX: 'auto', display: mode === 'word' ? 'block' : 'none' }} />
       {mode === 'simple' ? <div ref={simpleHolder} className={SIMPLE_VIEW_HOLDER_CLASS} style={S.docFrame} dangerouslySetInnerHTML={{ __html: props.fallbackHtml }} /> : null}
     </>
   )
@@ -1020,15 +1049,66 @@ function upsertSession(previous: SessionBrief[], next: SessionBrief): SessionBri
     .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
 }
 
+/** A record-scoped menu; opening it never changes the selected document. */
+function RecordList(props: {
+  rows: SessionBrief[]
+  selected?: string
+  deleted: boolean
+  menuId?: string
+  busy: boolean
+  select: (id: string) => void
+  openMenu: (id: string, launcher: HTMLElement) => void
+  remove: (row: SessionBrief) => void
+  restore: (id: string) => void
+}): React.JSX.Element {
+  return <>{props.rows.map(row => {
+    const running = row.automationStatus === 'running-analysis' || row.automationStatus === 'running-delivery' || row.state === 'applying'
+    return <div key={row.id} style={{ position: 'relative', marginBottom: 4 }} onContextMenu={event => {
+      event.preventDefault()
+      const launcher = event.currentTarget.querySelector<HTMLElement>('[data-record-menu]')
+      if (launcher !== null) props.openMenu(row.id, launcher)
+    }}>
+      <button type="button" style={{ ...sessionRowStyle(!props.deleted && row.id === props.selected), paddingRight: 40, minWidth: 0 }}
+        onClick={() => { if (!props.deleted) props.select(row.id) }}>
+        <div title={row.contractName} style={{ fontSize: 13, fontWeight: 550, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.contractName}</div>
+        <div style={S.muted}>{label(STATE_KEYS[row.state])} · {new Date(row.updatedAt).toLocaleTimeString()}</div>
+      </button>
+      <button data-record-menu type="button" aria-label={label('list.more')} aria-haspopup="menu" aria-expanded={props.menuId === row.id}
+        style={{ ...S.close, position: 'absolute', top: 8, right: 6, padding: 4 }}
+        onClick={event => props.openMenu(row.id, event.currentTarget)}>⋯</button>
+      {props.menuId === row.id ? <div role="menu" aria-label={label('list.more')} style={{ ...S.card, marginBottom: 4, padding: 8 }}>
+        <button type="button" role="menuitem" autoFocus className="ccp-btn" style={{ ...S.secondaryBtn, width: '100%' }} disabled={props.busy || (!props.deleted && running)}
+          onClick={() => props.deleted ? props.restore(row.id) : props.remove(row)}>{label(props.deleted ? 'list.restore' : 'list.remove')}</button>
+        {!props.deleted && running ? <div style={{ ...S.muted, marginTop: 5 }}>{label('list.busy')}</div> : null}
+      </div> : null}
+    </div>
+  })}</>
+}
+
 function Workbench({ client, onClose, presentation = 'dialog' }: { readonly client: ContractCopilotClient; readonly onClose: () => void; readonly presentation?: 'dialog' | 'page' }): React.JSX.Element {
   const isPage = presentation === 'page'
   const [sessions, setSessions] = useState<SessionBrief[]>([])
+  const [deletedSessions, setDeletedSessions] = useState<SessionBrief[]>([])
+  const [showDeleted, setShowDeleted] = useState(false)
+  const [recordMenu, setRecordMenu] = useState<string | undefined>(undefined)
+  const [deleteTarget, setDeleteTarget] = useState<SessionBrief | undefined>(undefined)
+  const [recordBusy, setRecordBusy] = useState(false)
+  const recordLauncher = useRef<HTMLElement | undefined>(undefined)
+  const recordRevision = useRef(-1)
+  const recordHostId = useRef<string | undefined>(undefined)
+  const retiredHosts = useRef(new Set<string>())
+  const listGeneration = useRef(0)
+  const mounted = useRef(true)
   const [selected, setSelected] = useState<string | undefined>(undefined)
   const [detail, setDetail] = useState<SessionDetail | undefined>(undefined)
   const [doc, setDoc] = useState<DocumentView | undefined>(undefined)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [notice, setNotice] = useState<string | undefined>(undefined)
   const [loadError, setLoadError] = useState<string | undefined>(undefined)
+  const [detailError, setDetailError] = useState<string | undefined>(undefined)
+  const [documentError, setDocumentError] = useState<string | undefined>(undefined)
+  const [documentLoading, setDocumentLoading] = useState(false)
+  const [documentRetry, setDocumentRetry] = useState(0)
   const [recheckPath, setRecheckPath] = useState('')
   const [newContractPath, setNewContractPath] = useState('')
   const [decisionDrafts, setDecisionDrafts] = useState<Record<string, FindingDecisionDraft>>({})
@@ -1056,9 +1136,17 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
    * Re-activating the already-selected session is an idempotent no-op
    * (see shouldActivateSession).
    */
-  const activateSession = (id: string): void => {
-    if (!shouldActivateSession(selectedRef.current, id)) return
+  const activateSession = (id: string | undefined): void => {
+    if (selectedRef.current === id) return
+    selectedRef.current = id
     setSelected(id)
+    setDetail(undefined)
+    setDoc(undefined)
+    setDocumentError(undefined)
+    setDetailError(undefined)
+    setAnswers({})
+    setDecisionDrafts({})
+    decisionPlanHash.current = undefined
     const reset = sessionNavigationReset()
     setNavigationRequest(reset.navigationRequest)
     setSelectedCommentId(reset.selectedCommentId)
@@ -1067,12 +1155,26 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   }
 
   /** List/snapshot refresh: adopt the first session only while nothing is selected. */
-  const adoptFirstSession = (briefs: SessionBrief[]): void => {
-    setSessions(briefs)
-    if (selectedRef.current !== undefined) return
-    const first = briefs[0]?.id
-    if (first !== undefined) activateSession(first)
+  const adoptFirstSession = (data: WorkbenchState, snapshot = false): boolean => {
+    if (data.hostId !== undefined && data.hostId !== recordHostId.current) {
+      if (retiredHosts.current.has(data.hostId)) return false
+      if (recordHostId.current !== undefined && !snapshot) return false
+      if (recordHostId.current !== undefined) retiredHosts.current.add(recordHostId.current)
+      recordHostId.current = data.hostId
+      recordRevision.current = -1
+      listGeneration.current += 1
+    }
+    if (data.revision !== undefined && data.revision < recordRevision.current) return false
+    if (data.revision !== undefined) recordRevision.current = data.revision
+    setSessions(data.sessions)
+    setDeletedSessions(data.deletedSessions ?? [])
+    if (selectedRef.current === undefined || data.deletedSessionIds?.includes(selectedRef.current) || data.deletedSessions?.some(row => row.id === selectedRef.current) || data.sessions.length === 0) {
+      activateSession(data.sessions[0]?.id)
+    }
+    return true
   }
+
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
 
   useEffect(() => {
     if (isPage) {
@@ -1102,6 +1204,13 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
 
   const onOverlayKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
     if (event.key === 'Escape') {
+      if (recordMenu !== undefined || deleteTarget !== undefined) {
+        event.stopPropagation()
+        setRecordMenu(undefined)
+        setDeleteTarget(undefined)
+        recordLauncher.current?.focus()
+        return
+      }
       if (escapeClosesDialog(commandBusy)) {
         event.stopPropagation()
         onClose()
@@ -1125,10 +1234,11 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   useEffect(() => {
     let alive = true
     const loadList = async (): Promise<void> => {
+      const generation = listGeneration.current
       try {
         const data = await client.state()
-        if (!alive) return
-        adoptFirstSession(data.sessions)
+        if (!alive || generation !== listGeneration.current) return
+        adoptFirstSession(data)
         setLoadError(undefined)
       } catch (caught) {
         if (alive) setLoadError(label('notice.connectionFailed',{ message: errorMessage(caught) }))
@@ -1137,13 +1247,16 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     void loadList()
     const events = new EventSource(client.eventsUrl())
     events.addEventListener('snapshot', (event) => {
-      const data = JSON.parse((event as MessageEvent<string>).data) as { sessions: SessionBrief[] }
+      const data = JSON.parse((event as MessageEvent<string>).data) as WorkbenchState
       if (!alive) return
-      adoptFirstSession(data.sessions)
+      adoptFirstSession(data, true)
     })
     events.addEventListener('session', (event) => {
-      const session = JSON.parse((event as MessageEvent<string>).data) as SessionBrief
-      if (alive) setSessions(previous => upsertSession(previous, session))
+      const session = JSON.parse((event as MessageEvent<string>).data) as SessionBrief & { revision?: number; hostId?: string }
+      if (alive && (session.hostId === undefined || session.hostId === recordHostId.current) && (session.revision === undefined || session.revision >= recordRevision.current)) {
+        if (session.revision !== undefined) recordRevision.current = session.revision
+        setSessions(previous => upsertSession(previous, session))
+      }
     })
     const timer = setInterval(() => { void loadList() }, 10_000)
     return () => { alive = false; clearInterval(timer); events.close() }
@@ -1155,13 +1268,9 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     const controller = new AbortController()
     const load = async (): Promise<void> => {
       try {
-        const [nextDetail, nextDoc] = await Promise.all([
-          client.detail(selected, controller.signal),
-          client.document(selected, controller.signal),
-        ])
+        const nextDetail = await client.detail(selected, controller.signal)
         if (!alive) return
         setDetail(nextDetail)
-        setDoc(nextDoc)
         setDecisionDrafts(current => {
           const nextHash = nextDetail.session.planReview?.sourcePlanHash
           const persisted = nextDetail.session.planReview?.decisions ?? {}
@@ -1169,15 +1278,66 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
           decisionPlanHash.current = nextHash
           return persisted
         })
-        setLoadError(undefined)
+        setDetailError(undefined)
       } catch (caught) {
-        if (alive && !controller.signal.aborted) setLoadError(label('notice.detailFailed',{ message: errorMessage(caught) }))
+        if (alive && !controller.signal.aborted) { setDetail(undefined); setDetailError(label('notice.detailFailed',{ message: errorMessage(caught) })) }
       }
     }
     void load()
     const timer = setInterval(() => { void load() }, 5_000)
     return () => { alive = false; clearInterval(timer); controller.abort() }
   }, [client, selected])
+
+  const documentPath = detail?.session.outputs.reviewedDocx ?? detail?.session.contractPath
+  const documentUpdatedAt = detail?.session.updatedAt
+  useEffect(() => {
+    if (selected === undefined || detail?.session.id !== selected) return
+    const controller = new AbortController()
+    let alive = true
+    setDoc(undefined)
+    setDocumentLoading(true)
+    setDocumentError(undefined)
+    void client.document(selected, controller.signal).then(next => {
+      if (alive) setDoc(next)
+    }).catch((caught: unknown) => {
+      if (!alive || controller.signal.aborted) return
+      const key = caught instanceof WorkbenchRpcError && caught.code === 'contract-copilot/document-missing'
+        ? 'doc.missing' : caught instanceof WorkbenchRpcError && caught.code === 'contract-copilot/document-unreadable'
+          ? 'doc.unreadable' : 'doc.requestFailed'
+      setDocumentError(label(key))
+    }).finally(() => { if (alive) setDocumentLoading(false) })
+    return () => { alive = false; controller.abort() }
+  }, [client, selected, documentPath, documentUpdatedAt, documentRetry])
+
+  const removeRecord = async (target: SessionBrief): Promise<void> => {
+    setRecordBusy(true)
+    listGeneration.current += 1
+    try {
+      const state = await client.remove(target.id, target.updatedAt)
+      if (!mounted.current) return
+      const adopted = adoptFirstSession(state)
+      setDeleteTarget(undefined)
+      setNotice(label(adopted ? 'list.removed' : 'list.changed'))
+    } catch (caught) {
+      if (mounted.current) setNotice(errorMessage(caught))
+    } finally { if (mounted.current) setRecordBusy(false) }
+  }
+
+  const restoreRecord = async (id: string): Promise<void> => {
+    setRecordBusy(true)
+    listGeneration.current += 1
+    try {
+      const state = await client.restore(id)
+      if (!mounted.current) return
+      const adopted = adoptFirstSession(state)
+      setRecordMenu(undefined)
+      setShowDeleted(false)
+      if (adopted && !state.deletedSessionIds?.includes(id)) activateSession(id)
+      setNotice(label(adopted ? 'list.restored' : 'list.changed'))
+    } catch (caught) {
+      if (mounted.current) setNotice(errorMessage(caught))
+    } finally { if (mounted.current) setRecordBusy(false) }
+  }
 
   useEffect(() => {
     if (automationNoticeSettled(detail?.session.automation?.status)) setNotice(undefined)
@@ -1307,6 +1467,12 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     if (narrow) setNarrowPane('operations')
   }, [doc?.comments, narrow])
 
+  // Keep a selected/restored older record visible beyond the recent-list projection.
+  const activeRows: SessionBrief[] = detail !== undefined && detail.session.id === selected && !sessions.some(row => row.id === selected)
+    ? [{ id: detail.session.id, contractName: detail.session.contractName, state: detail.session.state,
+      updatedAt: detail.session.updatedAt, automationStatus: detail.session.automation?.status }, ...sessions]
+    : sessions
+
   /** Render one workbench section by manifest id; shared by wide columns and narrow tabs. */
   const renderSection = (id: WorkbenchSectionId): React.JSX.Element | null => {
     switch (id) {
@@ -1318,27 +1484,35 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
               <input aria-label={label('newReview.pathAria')} className="ccp-field" style={S.input} placeholder={label('newReview.placeholder')} value={newContractPath} onChange={event => setNewContractPath(event.target.value)} />
               <button type="button" className="ccp-btn" style={{ ...S.btn, marginTop: 6, width: '100%' }} onClick={() => { void startReview() }} disabled={newContractPath.trim() === ''}>{label('newReview.submit')}</button>
             </div>
-            {sessions.length === 0 ? (
-              <div style={S.muted}>{label('list.empty')}</div>
-            ) : sessions.map(session => (
-              <button
-                type="button"
-                key={session.id}
-                style={sessionRowStyle(session.id === selected)}
-                onClick={() => selectSession(session.id)}
-              >
-                <div style={{ fontSize: 13, fontWeight: 550, overflow: 'hidden', textOverflow: 'ellipsis' }}>{session.contractName}</div>
-                <div style={S.muted}>{label(STATE_KEYS[session.state])} · {new Date(session.updatedAt).toLocaleTimeString()}</div>
-              </button>
-            ))}
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
+              <button type="button" style={viewButton(!showDeleted)} aria-pressed={!showDeleted} onClick={() => { setShowDeleted(false); setRecordMenu(undefined); setDeleteTarget(undefined) }}>{label('list.active')}</button>
+              <button type="button" style={viewButton(showDeleted)} aria-pressed={showDeleted} onClick={() => { setShowDeleted(true); setRecordMenu(undefined); setDeleteTarget(undefined) }}>{label('list.deleted')}</button>
+            </div>
+            {deleteTarget !== undefined ? <div role="alertdialog" aria-label={label('list.removePrompt', { name: deleteTarget.contractName })} style={S.card}>
+              <div>{label('list.removePrompt', { name: deleteTarget.contractName })}</div>
+              <div style={{ ...S.muted, marginTop: 6 }}>{label('list.removeHint')}</div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                <button autoFocus type="button" className="ccp-btn" style={S.secondaryBtn} disabled={recordBusy} onClick={() => { setDeleteTarget(undefined); recordLauncher.current?.focus() }}>{label('list.cancel')}</button>
+                <button type="button" className="ccp-btn" style={S.btn} disabled={recordBusy} onClick={() => { void removeRecord(deleteTarget) }}>{label('list.remove')}</button>
+              </div>
+            </div> : null}
+            {(showDeleted ? deletedSessions : activeRows).length === 0 ? <div style={S.muted}>{label(showDeleted ? 'list.deletedEmpty' : 'list.empty')}</div> : null}
+            <RecordList rows={showDeleted ? deletedSessions : activeRows} selected={selected} deleted={showDeleted} menuId={recordMenu} busy={recordBusy}
+              select={id => { setRecordMenu(undefined); selectSession(id); if (narrow) setNarrowPane('document') }}
+              openMenu={(id, launcher) => { recordLauncher.current = launcher; setRecordMenu(current => current === id ? undefined : id); setDeleteTarget(undefined) }}
+              remove={row => { setDeleteTarget(row); setRecordMenu(undefined) }} restore={id => { void restoreRecord(id) }} />
           </div>
         )
       case 'document':
         return (
-          <div key={id}>
+          <div key={id} style={{ minWidth: 0, maxWidth: '100%' }}>
             {doc !== undefined && selected !== undefined ? (
               <WordPane client={client} sessionId={selected} reviewedDocx={doc.reviewedDocx} fallbackHtml={doc.html} label={doc.label} navigationRequest={navigationRequest} onNavigationMiss={setNotice} onCommentRefActivated={handleCommentRefActivated} />
-            ) : <div style={S.muted}>{label('doc.selectPrompt')}</div>}
+            ) : documentError !== undefined ? <div role="alert" style={{ ...S.card, overflowWrap: 'anywhere' }}>
+              <strong>{label('doc.unavailable')}</strong><p>{documentError}</p>
+              <div style={S.muted}>{detail?.session.contractPath}</div>
+              <button type="button" className="ccp-btn" style={{ ...S.secondaryBtn, marginTop: 10 }} onClick={() => setDocumentRetry(value => value + 1)}>{label('doc.retry')}</button>
+            </div> : <div role="status" style={S.muted}>{label(documentLoading ? 'doc.loading' : 'doc.selectPrompt')}</div>}
           </div>
         )
       case 'status':
@@ -1469,6 +1643,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
           <button aria-label={label('workbench.closeAria')} type="button" style={S.close} onClick={onClose}>✕</button>
         </div>
         {loadError !== undefined ? <div role="alert" style={S.errorStrip}>{loadError}</div> : null}
+        {detailError !== undefined ? <div role="alert" style={S.errorStrip}>{detailError}</div> : null}
         {narrow ? (
           <div style={S.bodyNarrow}>
             <div role="tablist" aria-label={label('pane.group')} style={S.tabList}

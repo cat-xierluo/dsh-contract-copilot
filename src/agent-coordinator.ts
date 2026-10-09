@@ -67,6 +67,7 @@ export function sanitizeContractData(text: string): string {
 export class ContractAgentCoordinator {
   private readonly handles = new Map<string, AgentHandle>()
   private readonly active = new Map<string, ActiveCommand>()
+  private readonly admissions = new Map<string, number>()
   private closing = false
   private readonly pythonExecutable: string
   private readonly contractTextMaxChars: number
@@ -86,12 +87,27 @@ export class ContractAgentCoordinator {
 
   /** Start or resume the dedicated Agent and stop after it produces a review plan. */
   runAnalysis(sessionId: string): Promise<AgentDispatchResult> {
-    return this.dispatch(sessionId, 'analysis')
+    return this.admit(sessionId, 'analysis')
   }
 
   /** Resume the dedicated Agent after lawyer approval and generate delivery files. */
   runDelivery(sessionId: string): Promise<AgentDispatchResult> {
-    return this.dispatch(sessionId, 'delivery')
+    return this.admit(sessionId, 'delivery')
+  }
+
+  /** Includes asynchronous Agent acquisition before an active command exists. */
+  isBusy(sessionId: string): boolean {
+    return this.active.has(sessionId) || this.admissions.has(sessionId)
+  }
+
+  private async admit(sessionId: string, phase: AgentPhase): Promise<AgentDispatchResult> {
+    this.admissions.set(sessionId, (this.admissions.get(sessionId) ?? 0) + 1)
+    try { return await this.dispatch(sessionId, phase) }
+    finally {
+      const remaining = (this.admissions.get(sessionId) ?? 1) - 1
+      if (remaining === 0) this.admissions.delete(sessionId)
+      else this.admissions.set(sessionId, remaining)
+    }
   }
 
   /** Cancel one in-flight command and wait for the Agent to become idle. */

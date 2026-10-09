@@ -219,4 +219,24 @@ describe('ContractAgentCoordinator', () => {
     expect(store.get(session.id)?.automation?.status).toBe('idle')
     await coordinator.dispose()
   })
+  it('reports busy during pending Agent acquisition and until command settlement', async () => {
+    const session = store.create(path.join(root, 'contract.docx'), 'contract')
+    const fixture = agentFixture()
+    const runtime = context(fixture)
+    let release!: (handle: AgentHandle) => void
+    runtime.create.mockImplementation(() => new Promise<AgentHandle>(resolve => { release = resolve }))
+    const coordinator = new ContractAgentCoordinator(runtime.ctx, store)
+    const admission = coordinator.runAnalysis(session.id)
+    expect(coordinator.isBusy(session.id)).toBe(true)
+    expect(fixture.followup).not.toHaveBeenCalled()
+    release(fixture.handle)
+    await admission
+    expect(coordinator.isBusy(session.id)).toBe(true)
+    const settled = coordinator.whenSettled(session.id)
+    fixture.settle()
+    await settled
+    expect(coordinator.isBusy(session.id)).toBe(false)
+    await coordinator.dispose()
+  })
+
 })

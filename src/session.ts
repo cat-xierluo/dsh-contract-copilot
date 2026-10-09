@@ -7,9 +7,14 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { normalizeContractKey } from './paths.ts'
 import type { ContractSession, SessionState } from './session-types.ts'
+
+export class SessionRecordError extends Error {
+  constructor(readonly code: string, message: string) { super(message) }
+}
 
 export type {
   ApplyOutputs,
@@ -31,8 +36,11 @@ export type {
 
 /** session 状态跃迁 + 落盘。所有 tool handler 通过它改状态。 */
 export class SessionStore {
+  readonly instanceId = randomUUID()
   private readonly sessions = new Map<string, ContractSession>()
   private readonly listeners = new Set<(session: ContractSession) => void>()
+  private readonly listListeners = new Set<() => void>()
+  private listRevision = 0
   private currentId: string | undefined
 
   constructor(private readonly dir: string) {
@@ -45,7 +53,23 @@ export class SessionStore {
     return () => this.listeners.delete(listener)
   }
 
+  /** Queue mutations include removals, which have no live session to emit. */
+  subscribeList(listener: () => void): () => void {
+    this.listListeners.add(listener)
+    return () => this.listListeners.delete(listener)
+  }
+
+  get revision(): number { return this.listRevision }
+
+  private emitList(): void {
+    this.listRevision += 1
+    for (const listener of this.listListeners) {
+      try { listener() } catch { /* One disconnected consumer cannot block others. */ }
+    }
+  }
+
   private emit(session: ContractSession): void {
+    this.emitList()
     for (const listener of this.listeners) {
       try { listener(session) } catch (error) { /* listener 异常不冒泡；不阻塞他人 */ }
     }
@@ -72,10 +96,12 @@ export class SessionStore {
     this.sessions.set(id, session)
     this.currentId = id
     this.persist(session)
+    this.emit(session)
     return session
   }
 
   get(id: string): ContractSession | undefined {
+    if (existsSync(this.deletedFile(id))) return undefined
     return this.sessions.get(id) ?? this.loadFromDisk(id)
   }
 
@@ -106,6 +132,7 @@ export class SessionStore {
 
   /** 只改数据不动状态（如 lastInjectedCounter 回写）。 */
   save(session: ContractSession): void {
+    this.assertLive(session.id)
     session.updatedAt = new Date().toISOString()
     this.sessions.set(session.id, session)
     this.persist(session)
@@ -114,22 +141,80 @@ export class SessionStore {
 
   /** 产物目录：<sessionsDir>/<id>/（plan、输出 DOCX、报告 DOCX 都在这里）。 */
   artifactsDir(id: string): string {
+    this.assertLive(id)
     const dir = path.join(this.dir, id)
     mkdirSync(dir, { recursive: true })
     return dir
   }
 
   sessionFile(id: string): string {
+    this.assertId(id)
     return path.join(this.dir, `${id}.json`)
+  }
+
+  private assertId(id: string): void {
+    if (!/^[^\u0000-\u001F\u007F/\\]{1,200}$/u.test(id) || id === '.' || id === '..') {
+      throw new SessionRecordError('contract-copilot/bad-request', '审查记录标识无效。')
+    }
+  }
+
+  private deletedFile(id: string): string {
+    this.assertId(id)
+    return path.join(this.dir, '.deleted', `${id}.json`)
+  }
+
+  private assertLive(id: string): void {
+    if (existsSync(this.deletedFile(id))) {
+      throw new SessionRecordError('contract-copilot/record-deleted', '审查记录已删除，请先恢复记录。')
+    }
+  }
+
+  /** Reversible metadata move; source DOCX and all artifacts stay untouched. */
+  remove(id: string, expectedUpdatedAt: string): void {
+    const session = this.get(id)
+    if (session === undefined) throw new SessionRecordError('contract-copilot/not-found', '审查记录不存在。')
+    if (session.updatedAt !== expectedUpdatedAt) {
+      throw new SessionRecordError('contract-copilot/record-changed', '记录已更新，请刷新后再删除。')
+    }
+    if (session.state === 'applying' || session.automation?.status === 'running-analysis' || session.automation?.status === 'running-delivery') {
+      throw new SessionRecordError('contract-copilot/agent-busy', '记录正在执行，请等待结束或停止 Agent 后再删除。')
+    }
+    const deleted = this.deletedFile(id)
+    mkdirSync(path.dirname(deleted), { recursive: true })
+    renameSync(this.sessionFile(id), deleted)
+    this.sessions.delete(id)
+    if (this.currentId === id) this.currentId = undefined
+    this.emitList()
+  }
+
+  restore(id: string): ContractSession {
+    const deleted = this.deletedFile(id)
+    if (!existsSync(deleted)) throw new SessionRecordError('contract-copilot/not-found', '已删除记录不存在。')
+    if (existsSync(this.sessionFile(id))) throw new SessionRecordError('contract-copilot/record-changed', '同标识记录已存在，无法覆盖恢复。')
+    const session = JSON.parse(readFileSync(deleted, 'utf8')) as ContractSession
+    if (session.id !== id || session.version !== 1) throw new SessionRecordError('contract-copilot/bad-request', '已删除记录内容无效。')
+    renameSync(deleted, this.sessionFile(id))
+    this.sessions.set(id, session)
+    this.emit(session)
+    return session
+  }
+
+  listDeleted(limit = 200): ReturnType<SessionStore['listRecent']> {
+    const dir = path.join(this.dir, '.deleted')
+    return existsSync(dir) ? this.listFrom(dir, limit) : []
   }
 
   /** 最近 N 个 session 摘要（inspect 无参时用）。 */
   listRecent(limit = 10): Array<Pick<ContractSession, 'id' | 'contractName' | 'state' | 'updatedAt'>> {
+    return this.listFrom(this.dir, limit)
+  }
+
+  private listFrom(dir: string, limit: number): ReturnType<SessionStore['listRecent']> {
     const entries: Array<Pick<ContractSession, 'id' | 'contractName' | 'state' | 'updatedAt'>> = []
-    for (const name of readdirSync(this.dir)) {
+    for (const name of readdirSync(dir)) {
       if (!name.endsWith('.json')) continue
       try {
-        const raw = JSON.parse(readFileSync(path.join(this.dir, name), 'utf8')) as ContractSession
+        const raw = JSON.parse(readFileSync(path.join(dir, name), 'utf8')) as ContractSession
         if (raw?.id && raw?.contractName && raw?.state) {
           entries.push({ id: raw.id, contractName: raw.contractName, state: raw.state, updatedAt: raw.updatedAt })
         }
@@ -152,7 +237,12 @@ export class SessionStore {
     const stamp = now.replace(/[-:TZ.]/g, '').slice(0, 14)
     const key = normalizeContractKey(contractName).slice(0, 40) || 'contract'
     const id = `${key}-${stamp}`
-    return this.sessions.has(id) || existsSync(this.sessionFile(id)) ? `${id}-2` : id
+    let candidate = id
+    let suffix = 2
+    while (this.sessions.has(candidate) || existsSync(this.sessionFile(candidate)) || existsSync(this.deletedFile(candidate))) {
+      candidate = `${id}-${String(suffix++)}`
+    }
+    return candidate
   }
 
   private loadFromDisk(id: string): ContractSession | undefined {
@@ -179,6 +269,7 @@ export class SessionStore {
 
   /** 原子写：临时文件 + rename，避免半写状态被下一次加载读到。 */
   private persist(session: ContractSession): void {
+    this.assertLive(session.id)
     const file = this.sessionFile(session.id)
     const tmp = `${file}.tmp`
     writeFileSync(tmp, `${JSON.stringify(session, null, 2)}\n`, 'utf8')

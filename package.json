@@ -1,6 +1,6 @@
 {
   "name": "@cat-xierluo/dsh-contract-copilot",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Contract Copilot —— 合同审查四步流程的 DeepSeek Harness 插件（Python CLI 外壳，不改动原 skill 脚本）",
   "type": "module",
   "main": "lib/index.js",

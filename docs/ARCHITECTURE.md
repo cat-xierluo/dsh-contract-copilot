@@ -144,8 +144,11 @@ ContractCopilotClient
 - 声明：`package.json` `dsh.client` 注入 connection、ui-renderer、ui-sidebar，并导出 `./client`
 - 构建：`tsdown.client.config.ts` 复刻 closure-factory 工件契约（见 `docs/DSH-PLUGIN-REFERENCE.md` §4）
 - 生命周期：Host 用 `ctx.inject(['connection', 'webServer'], …)` 延迟注册，显式持有每条路由的返回 disposer；缺任一服务时不产生 Web 数据面，依赖撤回或插件卸载时释放路由。
-- RPC：使用 Connection 官方 `clientRequestSchema` 校验信封，在十条命名空间内的精确 POST 路由保持 `rpcId` 与 `server-response` 协议；method 必须匹配路由，不据任意信封选择写入动作。0.1.7-rc.2 的 generic `rpc.handle` 在真实服务上触发 Cordis shadow 的 webServer 注入错误，取舍与版本重核条件见 Q49。
+- RPC：使用 Connection 官方 `clientRequestSchema` 校验信封，在十二条命名空间内的精确 POST 路由保持 `rpcId` 与 `server-response` 协议；method 必须匹配路由，不据任意信封选择写入动作。0.1.7-rc.2 的 generic `rpc.handle` 在真实服务上触发 Cordis shadow 的 webServer 注入错误，取舍与版本重核条件见 Q49。
 - 安全：RPC、SSE、GET/HEAD 下载在处理前经过 Connection 的 Host/Origin fence 与签名 Cookie 认证
+- 记录生命周期：删除仅原子移动 session JSON 到 sessionsDir/.deleted，恢复移动回原位，不清理源 DOCX、产物目录或历史。删除绑定 id 与确认时 updatedAt，Coordinator 准入计数/active 与持久运行状态共同禁止执行期间删除；墓碑阻止迟到 save 复活。
+- 列表同步：Host 生命周期 id + 单生命周期 revision 隔离重启水位；SSE snapshot 包含完整墓碑 ID 与全部删除记录展示行。Client 拒绝旧快照，恢复仅对已采用结果激活；选中旧记录可由 detail 补入最近列表。
+- 文档读取：详情状态和 DOCX 分开请求；路径/更新时间改变或人工重读时刷新文档；Word 在离屏容器完成后再提交，迟到结果丢弃。ResizeObserver 测量实际文档容器，并按 OOXML 纸张宽度缩放，实际大小允许横向滚动。
 - 渲染安全：文档 HTML 由 host 侧 `renderDocumentHtml` 生成（文本已 escape），client 直接注入
 - 主题与响应式：工作台消费 DSH 官方主题变量；窄屏使用任务、文档、操作三栏切换，不隐藏业务区域
 - 文案：`client/locale.ts` 是工作台产品文案的唯一来源，中文和英文键在类型层保持一致

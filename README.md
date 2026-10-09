@@ -4,7 +4,7 @@
 
 > **仓库主从关系（2026-09-29 起固定）**：本插件的**唯一权威增值源**是 [dsh-plugins](https://github.com/cat-xierluo/dsh-plugins) 仓库的 `plugins/dsh-contract-copilot` 目录；本独立仓库 `cat-xierluo/dsh-contract-copilot` 只是经 `git subtree push` 单向同步的**派发镜像**——请勿在此直接修改、提交或发 PR，改动一律回 dsh-plugins 进行后再同步。接入与同步细则见 [dsh-plugins 的接入说明](https://github.com/cat-xierluo/dsh-plugins/blob/main/docs/CONTRACT-COPILOT.md)；当前任务见 [status/TASKS.md](status/TASKS.md)。
 >
-> **当前验证状态（v0.4.2 候选，2026-10-08）**：匹配 DSH Desktop 2.0.15 / 内嵌运行时 0.1.7-rc.2；打开工作台失败已复现并修复，安装版真实 Cordis/Connection/WebServer 的隔离 HTTP 消费验证通过。**尚未部署到实际 Desktop，修复后 GUI 与完整业务链 NOT_VERIFIED**；旧安装目录与本仓候选不会自动同步。详见[本轮记录](docs/acceptance/2026-10-08-workbench-host.md)及[原适配记录](docs/acceptance/2026-09-29-runtime-0.1.7-rc.2-alignment.md)。
+> **当前验证状态（v0.4.3，2026-10-09）**：匹配 DSH Desktop 2.0.15 / 内嵌运行时 0.1.7-rc.2。0.4.2 已部署并验证主区域页面入口；0.4.3 补审查记录右键删除/恢复、缺失 DOCX 提示及文档自适应。安装版隔离 Host 与合成 DOCX 浏览器验证通过，当前 Desktop 已更新，原生右键菜单、缺失提示、既有合成修订 DOCX 的 Word/简版和大小切换已验证；原生窄窗口与完整模型业务链仍 NOT_VERIFIED。见[本轮验收](docs/acceptance/2026-10-09-record-controls.md)。
 
 ## 功能一览
 
@@ -35,7 +35,7 @@ profile 的 `cordis.patch.yml` 配置 skill 根目录（必填）：
       analysisContractTextMaxChars: 40000
 ```
 
-启动 DSH Web 后，侧栏“全局面板”中的“合同审查”入口（与插件、常驻任务同区）会在主区域打开工作台；窄主区使用任务/文档/操作标签，关闭回当前聊天，不切换 Session 或停止审查。该入口候选已在合成导航外壳消费真实 client 工件验证，实际 Desktop 部署仍待复验，见[入口验收](docs/acceptance/2026-10-08-global-panel.md)。工作台专属 Agent 不要求 Web profile 开放通用文件或 skill 工具：Host 在分析派发前提取本地 DOCX 正文，并把有界正文和最小审查指导作为数据注入分析回合（`analysisContractTextMaxChars` 默认 40000，可在 1000–200000 之间配置）。工作台所有 RPC、实时事件和 DOCX 下载都复用 DSH 的浏览器会话认证；headless profile 不加载界面，但 7 个工具及批准门仍照常工作。
+启动 DSH Web 后，侧栏“全局面板”中的“合同审查”入口（与插件、常驻任务同区）会在主区域打开工作台；窄主区使用任务/文档/操作标签，关闭回当前聊天，不切换 Session 或停止审查。该入口已在实际 Desktop 验证，见[页面验收](docs/acceptance/2026-10-09-page-audit.md)。审查记录支持右键或“⋯”删除，可在“已删除记录”恢复；原合同、交付文件及历史保留，执行中的记录禁止删除。Word 预览默认适合可用宽度，可切换实际大小；缺失或损坏 DOCX 提供重新读取入口。工作台专属 Agent 不要求 Web profile 开放通用文件或 skill 工具：Host 在分析派发前提取本地 DOCX 正文，并把有界正文和最小审查指导作为数据注入分析回合（`analysisContractTextMaxChars` 默认 40000，可在 1000–200000 之间配置）。工作台所有 RPC、实时事件和 DOCX 下载都复用 DSH 的浏览器会话认证；headless profile 不加载界面，但 7 个工具及批准门仍照常工作。
 
 ## 为什么选择 DSH 工作台
 

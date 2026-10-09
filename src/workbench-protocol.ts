@@ -16,7 +16,7 @@ export const WORKBENCH_RPC_CHANNEL = '/api'
 export const WORKBENCH_RPC_PREFIX = 'contract-copilot.'
 export const WORKBENCH_RPC_ENDPOINTS = [
   'state', 'detail', 'document', 'answers', 'approve', 'run-analysis',
-  'run-delivery', 'cancel', 'start', 'recheck',
+  'run-delivery', 'cancel', 'start', 'recheck', 'remove', 'restore',
 ] as const
 
 /** Authenticated exact Fetch route for SessionStore change events. */
@@ -40,6 +40,12 @@ export interface SessionBrief {
 /** Authenticated state response. */
 export interface WorkbenchState {
   readonly sessions: SessionBrief[]
+  readonly deletedSessions?: SessionBrief[]
+  /** Complete tombstone identities; display rows may be capped. */
+  readonly deletedSessionIds?: string[]
+  /** Monotonic within one Host lifetime; prevents late list reads from undoing removal. */
+  readonly revision?: number
+  readonly hostId?: string
 }
 
 /** Session fields the workbench may display. */
@@ -161,6 +167,14 @@ export interface AgentDispatchResult {
 
 /** Endpoint payload and result pairs used by both Host and Client adapters. */
 export interface WorkbenchRpcMap {
+  readonly remove: {
+    readonly input: { readonly sessionId: string; readonly expectedUpdatedAt: string }
+    readonly output: WorkbenchState
+  }
+  readonly restore: {
+    readonly input: { readonly sessionId: string }
+    readonly output: WorkbenchState
+  }
   readonly state: { readonly input: Record<string, never>; readonly output: WorkbenchState }
   readonly detail: { readonly input: { readonly sessionId: string }; readonly output: SessionDetail }
   readonly document: { readonly input: { readonly sessionId: string }; readonly output: DocumentView }

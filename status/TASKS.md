@@ -1,25 +1,45 @@
 # 当前任务
 
+## CC-DSH-007 — 审查记录右键删除与文档自适应（2026-10-09）
+
+- 状态：DEPLOYED_VERIFIED_WITH_LIMITS；owner：本次 Codex 主会话；来源：用户要求记录支持右键删除，并明确中间文档渲染失败、不会自适应大小。
+- 范围：记录具名右键菜单及可见更多入口；删除移入可恢复记录区，保留原合同、产物及审计历史；运行中/准入中记录禁止删除，防迟到保存复活记录；当前选中记录删除后清空或选择剩余记录，各窗口及时同步。独立详情/文档加载，缺失文件显示短提示并保留状态；Word 纸张按文档容器宽度适配，简版长表格/路径不撑破主区。
+- 非目标：永久清理文件、自动删除现有测试记录、模型调用、其他插件、镜像同步；不接续旧编排波次。
+- 验收：隔离合成记录的删除/取消/恢复/重启/事件/运行与准入并发保护；存在/缺失/损坏 DOCX、请求迟到切换；真实构建 Client 的宽/窄容器、Word/简版、右键及键盘菜单与滚动；匹配版本 Host 检查、独立审查、当前已授权 Desktop 更新与代表性交互，缺证据分层标 NOT_VERIFIED。
+- 证据：[本轮验收](../docs/acceptance/2026-10-09-record-controls.md)：299/299、构建、匹配版本 lint 0 FAIL、安装版隔离 Host 24/24；合成 DOCX 浏览器宽/窄、菜单、取消/删除/恢复/滚动及重启同步通过。独审 ACCEPT_WITH_LIMITS 最终产品绑定 `3610bfbeb01c336146fb45163875b03d2d85dc79`；超过200条归档也可从UI恢复，202条浏览器样例通过；54 个固定部署文件一致，其他依赖/覆盖配置/工作区及8条记录字节保留；实际 Desktop 菜单、缺失提示、既有合成修订 DOCX 的 Word/简版和大小切换通过，原生窄窗口/真实模型链保持 NOT_VERIFIED。
+- 发表：[PR #220](https://github.com/cat-xierluo/dsh-plugins/pull/220)，完整身份/隐私与pre-push首跑通过；最终合并以服务端PR回执为准，不同步镜像。
+- 进度：[x] 需求/基线与设计核对；[x] 实现；[x] 单元与真实 Client/Host 验证；[x] 独审与文档；[x] 固定构建更新与实际 Desktop 验收。
+
 ## CC-DSH-005 — 合同审查入口与全局业务面板统一（2026-10-08）
 
-- 状态：CANDIDATE_VERIFIED_PENDING_DEPLOYMENT；owner：本次 Codex 主会话；来源：用户反馈合同按钮位置与“插件/常驻任务”不同，希望调整。
+- 状态：DEPLOYED_PAGE_VERIFIED_WITH_LIMITS；owner：本次 Codex 主会话；来源：用户反馈合同按钮位置与“插件/常驻任务”不同，希望调整。
 - 现场：实际 Desktop AX 的“全局面板”含插件、常驻任务；合同入口是侧栏底部 footer action。官方 0.1.7-rc.2 的 sidebar.panellist id 与 main key 共同负责业务导航，宿主拥有按钮/选中态。
 - 范围：一个合同审查全局入口（排在常驻任务后），复用同一工作台作为 main 页面，移除 footer 注册；page 模式不遮挡宿主侧栏，不锁 Tab，关闭回当前聊天且不更换 Session/停止业务；按可用容器宽度切窄屏。
-- 验收：Host/Client build、相关 scoped 回归、实际合成浏览器点击/切换/关闭/窄容器/键盘、固定候选独审。生产安装/修复后 Desktop 装载尚未获授权，保留 NOT_VERIFIED；不增加业务 RPC/模型调用。
-- 当前证据：[入口验收](../docs/acceptance/2026-10-08-global-panel.md)：70/70、build、lint 0 FAIL、安装版隔离 Host 17/17；合成浏览器已消费真实 Client，1200/600px 无主区溢出、点击/切换/关闭/Escape/ShiftTab与匹配暗色主题通过，预览 JS 错误 0。独立 reviewer 在 `9e1c27ca9355b7be065caeee4752d5cd2bbd9a08` 核 9 项源/工件、3 项安装版哈希及完整提交范围 ACCEPT_WITH_LIMITS；后续仅文档纠正，产品字节未变。`2f5346bc67e643a3fbaf637eb369dfd7f809f95c` 真实 pre-push 全套首跑通过；网络 503 后重推 `33ee18e027abed8e62b0b340965c0de8d9d6dd27` 同样全量首跑通过且退出 0。独审绑定 33ee18e ACCEPT_WITH_LIMITS，远端 ref 与[草稿 PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210) readback 同候选/base；入口与 RPC 切片已发表，待部署，卡不标产品 DONE。
+- 验收：Host/Client build、相关 scoped 回归、实际合成浏览器点击/切换/关闭/窄容器/键盘、固定候选独审。2026-10-09 用户明确授权同步加载；当前 Desktop 常规宽度页面、切换/关闭/重开与键盘通过。实际 Desktop 窄窗口未成功触发布局，保持 NOT_VERIFIED；既有合成浏览器 600px 证据单独保留。不增加业务 RPC/模型调用。
+- 部署前候选证据：[入口验收](../docs/acceptance/2026-10-08-global-panel.md)：70/70、build、lint 0 FAIL、安装版隔离 Host 17/17；合成浏览器已消费真实 Client，1200/600px 无主区溢出、点击/切换/关闭/Escape/ShiftTab与匹配暗色主题通过，预览 JS 错误 0。独立 reviewer 在 `9e1c27ca9355b7be065caeee4752d5cd2bbd9a08` 核 9 项源/工件、3 项安装版哈希及完整提交范围 ACCEPT_WITH_LIMITS；后续仅文档纠正，产品字节未变。`2f5346bc67e643a3fbaf637eb369dfd7f809f95c` 真实 pre-push 全套首跑通过；网络 503 后重推 `33ee18e027abed8e62b0b340965c0de8d9d6dd27` 同样全量首跑通过且退出 0。独审绑定 33ee18e ACCEPT_WITH_LIMITS，远端 ref 与[PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210) readback 同候选/base；入口与 RPC 切片已发表，待部署，卡不标产品 DONE。
+- 2026-10-09 部署前页面形态审计：用户明确要求与常驻任务一样作为可打开的主区域页面，不单独弹窗。最新 main `4de36ad157e7d009c872abbcabb7e21ec07ad7f2` 中合同目录自 PR #210 合并点无差异；同 main/panellist 载体、page 模式无遮罩/aria-modal/Tab 锁，9 项源/工件哈希匹配，源码要求符合。当前 Desktop 实际底部入口仍打开旧模态层并报 `/contract-copilot/state` HTTP 405，独立旧安装 package 0.3.0，不能算已生效。审计与后续部署边界见[页面形态复核](../docs/acceptance/2026-10-09-page-audit.md)；保留待部署，不标 DONE。
+- 2026-10-09 部署授权与进度：用户明确要求同步加载新版，扩展本次范围到当前 Desktop web profile 的合同插件更新与必要重载；保留配置、业务数据和其他插件，不同步独立镜像。通过安装版官方 CLI 移除旧作用域依赖、添加固定 0.4.2 release 链接并正常重启 Desktop；54 个部署文件与冻结候选哈希一致，profile 覆盖配置/工作区字节不变，其他依赖和 bundles 保留。当前 Host 无合同激活错误；原生主页面、任务列表、切换/关闭/重开/Escape/ShiftTab 通过，旧 405 消失。详见页面形态复核的部署回执；历史 e2e 文档缺失与完整业务链不扩大为通过。
+
+
+## CC-DSH-006 — 历史失效文档的工作台提示
+
+- 状态：DEPLOYED_PROMPT_VERIFIED；来源：2026-10-09 生产更新实测及用户追加渲染失败反馈。
+- 事实：现有 8 条 e2e-contract 测试 session 的 contractPath 指向已不存在的临时 DOCX；列表读回正常，自动详情读取报 Python 抽取失败，界面显示冗长 traceback。仅核文件存在性，不读取合同正文或删除记录。
+- 目标：源文件缺失时给出简短可操作提示，保留任务记录和其他操作；测试记录的归档或路径修复须另定明确范围。
+- 验收：真实缺失文件样例不再把 traceback 直接呈现在产品页面；存在文件、加载失败和切换恢复行为分别验证。0.4.3 候选已实施短提示与独立状态加载，合成缺失/损坏文件及状态共存验证通过；生产数据未修改，实际 Desktop 回执见 CC-DSH-007。
 
 
 ## CC-DSH-004 — 打开工作台失败的宿主适配（2026-10-08）
 
-- 状态：CANDIDATE_VERIFIED_PENDING_DEPLOYMENT；来源：用户反馈「合同审查插件运行有问题」，补充为打开插件或页面时报错。代码切片与隔离宿主验收完成，实际部署/修复后 GUI 仍 NOT_VERIFIED，本卡不标 DONE。
+- 状态：DEPLOYED_OPENING_VERIFIED_WITH_LIMITS；来源：用户反馈「合同审查插件运行有问题」，补充为打开插件或页面时报错。代码、隔离宿主及 2026-10-09 实际 Desktop 页面打开/列表读回验收完成；历史测试文档缺失仍导致详情错误，完整业务链沿 CC-DSH-002 保留 NOT_VERIFIED。
 - owner：本次 Codex 主会话；开发树 `contract-page-repair`，基准 `aa2b7245363dcced74824bc654f032b48d3b1869`（已刷新 origin/main）。仅改本插件，不接续旧 Orca 波次。
 - 现场：Desktop 2.0.15 / 内嵌 0.1.7-rc.2；2026-10-08 15:24:48 Host 日志直接报 `[contract-copilot] cannot get property "webServer" without inject`。栈为 Connection.register → caller owner.webServer → registerHostApi。当前加载旧独立目录工件（package 0.3.0），不是本仓 0.4.1 源码。
 - 范围：工作台注册补齐实际 Cordis 依赖；避开实际版本存在依赖作用域故障的通用 rpc.handle，改用官方 Connection Fetch 的 `/api/contract-copilot.<endpoint>` 精确路由，保留官方信封与鉴权；用真实安装版 Cordis/Connection/WebServer 验证延迟注册、HTTP 请求和卸载释放；保留七工具、律师批准门与 Python。核对安装入口差异并给出部署步骤。
 - 验收：旧代码在真实服务上可复现同错误；修复后 RPC/state 和 SSE/下载注册正常，缺 WebServer 的 headless 不注册 Web 数据面，依赖撤回清理且重新提供无重复路由；相关 scoped 测试、Host/Client typecheck、build、版本匹配 lint 与独审通过。
-- 非目标：不改生产 profile、不替换旧目录、不重启用户实例，不修改其他社区插件，不发模型请求或读取真实合同；生产部署、Desktop 页面交互和完整业务链缺证据时保留 NOT_VERIFIED。原 CC-DSH-002 的跨 Agent 进度/命令生命周期缺口仍未关闭。
+- 非目标（初始范围，2026-10-09 已获当前 profile 合同更新与正常重载授权）：不修改其他社区插件，不发模型请求或读取真实合同；生产部署、Desktop 页面交互和完整业务链缺证据时保留 NOT_VERIFIED。原 CC-DSH-002 的跨 Agent 进度/命令生命周期缺口仍未关闭。
 - 证据：[本轮验收记录](../docs/acceptance/2026-10-08-workbench-host.md)。基线真实服务复现同错误；最终 scoped 70/70、Host/Client typecheck + build 退出 0、真实安装版隔离 Host probe 17/17、匹配源码 lint 0 FAIL / 3 WARN / 0 NOT_VERIFIED。独立 reviewer `contract_review` 完整差异审查及最终 17 项复跑 ACCEPT_WITH_LIMITS，零阻断项，绑定 Host 工件 SHA-256 `9396c4c75bbb1c7884f7377373940f7afa9b40521a042746444d541c87c552f4`。lint 的 NOT_VERIFIED 数量只代表机械项，不代表 GUI 或业务验收。
-- 发表：用户授权推送，RPC 与全局入口共同纳入[草稿 PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210)。完整范围身份通过；隐私门禁仅原 3 处已入库开发路径删除行，经用户精确授权及独立复核，无新增发现。未合并、未部署、未同步镜像。
-- 进度：[x] 定位现场与版本/入口；[x] 复现及适配；[x] 验证与独审；[x] 本任务提交内冻结候选；[ ] 授权后的实际部署/页面复验。
+- 发表：用户授权推送，RPC 与全局入口共同纳入[PR #210](https://github.com/cat-xierluo/dsh-plugins/pull/210)。完整范围身份通过；隐私门禁仅原 3 处已入库开发路径删除行，经用户精确授权及独立复核，无新增发现。PR #210 已于 2026-10-08 合入 main（`cc67f64764ce1fd8a82b84bf2e8b47f6f02e2146`）；2026-10-09 已部署当前 Desktop 0.4.2，未同步镜像。
+- 进度：[x] 定位现场与版本/入口；[x] 复现及适配；[x] 验证与独审；[x] 本任务提交内冻结候选；[x] 授权后的实际部署/页面打开与列表复验；详情/完整业务和原生窄窗口限制见 CC-DSH-005。
 
 ## CC-DSH-001 — 纳入 dsh-plugins 并保留历史（2026-09-29）
 

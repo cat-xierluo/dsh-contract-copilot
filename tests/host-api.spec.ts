@@ -263,3 +263,63 @@ describe('authenticated Fetch handlers', () => {
     expect(head.body).toBeNull()
   })
 })
+
+describe('record management and document availability', () => {
+  const idleCoordinator = { isBusy: () => false } as unknown as ContractAgentCoordinator
+  it('removes/restores the named record and broadcasts deletion snapshots', async () => {
+    const a = store.create(path.join(root, 'a.docx'), 'a')
+    const b = store.create(path.join(root, 'b.docx'), 'b')
+    const response = workbenchEventsResponse(new Request(`http://dsh.test${WORKBENCH_EVENTS_PATH}`), store)
+    const reader = response.body!.getReader()
+    await reader.read()
+    const removed = await handleWorkbenchRpc(config, store, 'remove', { sessionId: a.id, expectedUpdatedAt: a.updatedAt }, idleCoordinator)
+    expect(removed).toMatchObject({ ok: true, value: { sessions: [{ id: b.id }], deletedSessions: [{ id: a.id }] } })
+    const event = new TextDecoder().decode((await reader.read()).value)
+    expect(event).toContain('event: snapshot')
+    expect(event).toContain('deletedSessions')
+    expect(store.get(b.id)).toBeDefined()
+    await expect(handleWorkbenchRpc(config, store, 'detail', { sessionId: a.id })).resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/not-found' } })
+    await expect(handleWorkbenchRpc(config, store, 'restore', { sessionId: a.id })).resolves.toMatchObject({ ok: true, value: { deletedSessions: [] } })
+    await reader.cancel()
+  })
+  it('keeps every deleted record recoverable beyond 200 rows, across Host restart', async () => {
+    const old = store.create(path.join(root, 'old.docx'), 'old')
+    old.updatedAt = '2000-01-01T00:00:00.000Z'
+    writeFileSync(store.sessionFile(old.id), JSON.stringify(old))
+    for (let i = 0; i < 201; i++) {
+      const row = store.create(path.join(root, `new-${i}.docx`), `new-${i}`)
+      store.remove(row.id, row.updatedAt)
+    }
+    const removed = await handleWorkbenchRpc(config, store, 'remove', { sessionId: old.id, expectedUpdatedAt: old.updatedAt }, idleCoordinator)
+    expect(removed.ok).toBe(true)
+    if (!removed.ok) return
+    const state = removed.value as { deletedSessions: { id: string }[]; deletedSessionIds: string[]; hostId: string }
+    expect(state.deletedSessions).toHaveLength(202)
+    expect(state.deletedSessions.some(row => row.id === old.id)).toBe(true)
+    expect(state.deletedSessionIds).toContain(old.id)
+    const restarted = new SessionStore(config.sessionsDir)
+    expect(restarted.instanceId).not.toBe(state.hostId)
+    expect(restarted.get(old.id)).toBeUndefined()
+    await expect(handleWorkbenchRpc(config, restarted, 'restore', { sessionId: old.id })).resolves.toMatchObject({ ok: true })
+    expect(restarted.get(old.id)?.updatedAt).toBe(old.updatedAt)
+  })
+  it('blocks admission-time deletion and stale/invalid record input', async () => {
+    const a = store.create(path.join(root, 'a.docx'), 'a')
+    const busy = { isBusy: () => true } as unknown as ContractAgentCoordinator
+    await expect(handleWorkbenchRpc(config, store, 'remove', { sessionId: a.id, expectedUpdatedAt: a.updatedAt }, busy)).resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/agent-busy' } })
+    await expect(handleWorkbenchRpc(config, store, 'remove', { sessionId: a.id, expectedUpdatedAt: 'stale' }, idleCoordinator)).resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/record-changed' } })
+    await expect(handleWorkbenchRpc(config, store, 'remove', { sessionId: '../outside', expectedUpdatedAt: a.updatedAt }, idleCoordinator)).resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/bad-request' } })
+    expect(store.get(a.id)).toBeDefined()
+  })
+  it('missing/corrupt DOCX keeps details available without Python traceback', async () => {
+    const missing = store.create(path.join(root, 'missing.docx'), 'missing')
+    await expect(handleWorkbenchRpc(config, store, 'detail', { sessionId: missing.id })).resolves.toMatchObject({ ok: true, value: { session: { id: missing.id } } })
+    await expect(handleWorkbenchRpc(config, store, 'document', { sessionId: missing.id })).resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/document-missing' } })
+    writeFileSync(missing.contractPath, 'not-a-zip')
+    const corrupt = await handleWorkbenchRpc(config, store, 'document', { sessionId: missing.id })
+    expect(corrupt).toMatchObject({ ok: false, error: { code: 'contract-copilot/document-unreadable' } })
+    expect(JSON.stringify(corrupt)).not.toMatch(/Traceback|\/var\/folders|zipfile\.ZipFile/)
+    writeCommentedDocx(missing.contractPath)
+    await expect(handleWorkbenchRpc(config, store, 'document', { sessionId: missing.id })).resolves.toMatchObject({ ok: true, value: { label: '原合同' } })
+  })
+})
