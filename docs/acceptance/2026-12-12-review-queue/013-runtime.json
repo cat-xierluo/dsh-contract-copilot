@@ -1,0 +1,569 @@
+{
+  "verifyDate": "2026-12-12",
+  "evidenceKind": "projection of synthetic isolated acceptance receipts",
+  "packageVersion": "0.6.0",
+  "clientSha256": "ca79789e9b0894c5139679d98a4e108515a178c3aa956abb69298160242283b9",
+  "hostDiskFiles": {
+    "index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+    "host-api.js": "fbb6363a44844a43b67ceda3837f1c7efa4de8d62804a8c023393ba77ee3e3fe",
+    "suitagent-bridge.js": "87e289cb333f0da2649b6ba461dba91cb5a14f5051557c38ce218b3a458ac01a"
+  },
+  "appAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "layout": {
+    "status": "passed",
+    "servedClientModuleSha256": "8bb3af1ed117e9911761854e57b6cef87ca5f201fff8ad7e8e399bd466440fe3",
+    "fixtures": {
+      "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+      "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+      "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+      "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+      "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+    },
+    "before": {
+      "clientSha256": "31c4b024f3ed859df34787fb65774138d196073ad7ba4c7a02dd308f85bf88b9",
+      "1000x620.openComment": {
+        "area": {
+          "x": 0,
+          "y": 0,
+          "width": 999.5,
+          "height": 620
+        },
+        "readerWidth": 634,
+        "medianGlyphHeight": {
+          "body": 13.5,
+          "inserted": 13.5,
+          "deleted": 13.5
+        },
+        "sourceY": 502.9609375,
+        "sourceHits": [
+          false,
+          false,
+          false
+        ],
+        "originalY": 596.75,
+        "originalHits": [
+          false,
+          false,
+          false
+        ],
+        "decisionHits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "overflow": 0
+      }
+    },
+    "withComment": {
+      "1230x820": {
+        "area": {
+          "x": 0,
+          "y": 0,
+          "width": 1229.5,
+          "height": 820
+        },
+        "readerWidth": 627,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "sourceY": 202.484375,
+        "sourceHits": [
+          true,
+          true,
+          true
+        ],
+        "originalY": 296.2734375,
+        "originalHits": [
+          true,
+          true,
+          true
+        ],
+        "decisionHits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "overflow": 0
+      },
+      "1000x820": {
+        "area": {
+          "x": 0,
+          "y": 0,
+          "width": 999.5,
+          "height": 820
+        },
+        "readerWidth": 634,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "sourceY": 270.8828125,
+        "sourceHits": [
+          true,
+          true,
+          true
+        ],
+        "originalY": 364.671875,
+        "originalHits": [
+          true,
+          true,
+          true
+        ],
+        "decisionHits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "overflow": 0
+      },
+      "1000x620": {
+        "area": {
+          "x": 0,
+          "y": 0,
+          "width": 999.5,
+          "height": 620
+        },
+        "readerWidth": 634,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "sourceY": 265.8828125,
+        "sourceHits": [
+          true,
+          true,
+          true
+        ],
+        "originalY": 359.671875,
+        "originalHits": [
+          true,
+          true,
+          true
+        ],
+        "decisionHits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "overflow": 0
+      },
+      "460x620": {
+        "area": {
+          "x": 0,
+          "y": 0,
+          "width": 460,
+          "height": 620
+        },
+        "readerWidth": 0,
+        "medianGlyphHeight": {
+          "body": null,
+          "inserted": null,
+          "deleted": null
+        },
+        "sourceY": 309.640625,
+        "sourceHits": [
+          true,
+          true,
+          true
+        ],
+        "originalY": 403.4296875,
+        "originalHits": [
+          true,
+          true,
+          true
+        ],
+        "decisionHits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "overflow": 0
+      }
+    },
+    "widthThreshold": {
+      "599": {
+        "layout": "reading",
+        "zoom": 1,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "insertedGlyphs": 24,
+        "deletedGlyphs": 21
+      },
+      "600": {
+        "layout": "reading",
+        "zoom": 1,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "insertedGlyphs": 24,
+        "deletedGlyphs": 21
+      },
+      "601": {
+        "layout": "reading",
+        "zoom": 1,
+        "medianGlyphHeight": {
+          "body": 17.5,
+          "inserted": 17.5,
+          "deleted": 17.5
+        },
+        "insertedGlyphs": 24,
+        "deletedGlyphs": 21
+      }
+    },
+    "cutover": {
+      "wide": {
+        "riskRestored": true,
+        "decisionRestored": true,
+        "scrollRestored": true,
+        "paneRestored": true,
+        "commentsOpen": true,
+        "finding": "R002"
+      },
+      "narrow": {
+        "riskRestored": true,
+        "decisionRestored": true,
+        "scrollRestored": true,
+        "paneRestored": true,
+        "commentsOpen": true,
+        "finding": "R002"
+      }
+    },
+    "pageErrors": 0,
+    "launcherExit": 0,
+    "crossPageJourney": {
+      "verdict": "passed",
+      "visibleClauses": [
+        "R002",
+        "R003",
+        "R001",
+        "R003"
+      ],
+      "originalReturn": true,
+      "libraryReturn": true,
+      "smallReducedMotion": {
+        "light": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(15, 17, 21)",
+          "motion": "180ms"
+        },
+        "dark": {
+          "background": "rgb(44, 44, 46)",
+          "color": "rgb(249, 250, 251)",
+          "motion": "0ms"
+        },
+        "paletteChanged": true
+      }
+    },
+    "boundaries": {
+      "verdict": "passed",
+      "tested": [
+        1159,
+        1160
+      ],
+      "readerMenu": [
+        {
+          "label": "Word 版式",
+          "hit": true
+        },
+        {
+          "label": "下载 Word",
+          "hit": true
+        },
+        {
+          "label": "原版大小",
+          "hit": true
+        },
+        {
+          "label": "文字版",
+          "hit": true
+        }
+      ]
+    },
+    "commentMatrix": {
+      "verdict": "passed",
+      "testedAtWidth": 841,
+      "annotatedDocxSha256": "123939f764f3f4987ea47bddfb342f61602fe910203e513d4427816b8bbfe241",
+      "relatedRisk": "R001",
+      "sameParagraphExpansion": true,
+      "externalCommentKeepsRisk": true,
+      "externalCommentRelation": "reading"
+    },
+    "legacyCoreJourney": {
+      "verdict": "failed",
+      "failure": "Legacy check used the decision pane as the document viewport. The revised journey checks the actual reader and hit target."
+    }
+  },
+  "browserWithActualHostHandlers": {
+    "normal": {
+      "status": "PASS",
+      "browserVersion": "159.0.8154.58",
+      "downloads": {
+        "draft-reviewed": 4,
+        "draft-report": 4,
+        "reviewed": 5,
+        "report": 5,
+        "source": 4
+      },
+      "checks": {
+        "firstDelivery": {
+          "reviewedHash": "dfb6387999624f3ebfd470f26a94d4f2792b8d3ef328ee7594cef414e47d4a79",
+          "reportHash": "1911c37769da444f6f11bd10029ad8c5d345e4770cc04f08390c092a558cc217",
+          "experienceCandidate": true
+        },
+        "secondDeliveryHashes": {
+          "reviewed": "d79647aa4ae6de8c1e9335c73457b016c2a2b446faf9d314d03639932b882cfc",
+          "report": "dcf93ac015e1f7afce62958c11604033f02ed7243e11324c85047223ac2756ec"
+        },
+        "followupRoundDelivered": {
+          "reviewedHash": "764b701defb037cef2e80ec1f63a603d162ad39685bcfed1de26a393c77da76b",
+          "reportHash": "187209a47c93a3d9e2186dccbb6c17b000e0e86f29fa2b8a3eb29ca8e8d92373"
+        },
+        "parentPreserved": {
+          "reviewed": true,
+          "report": true
+        },
+        "secondRecommendation": {
+          "visible": true,
+          "defaultSelected": false,
+          "sourceVisible": true
+        },
+        "scopeChanges": {
+          "notice": true,
+          "ruleCleared": true
+        },
+        "sideSwitchNoRecommendation": true,
+        "sameNameRecords": {
+          "count": 2,
+          "uniqueShortIds": true
+        },
+        "followupInnerOpenAfterSave": true,
+        "followupReturnOriginalFocused": true,
+        "pageErrors": 0,
+        "browserClosed": true,
+        "hostStopped": true
+      },
+      "notVerified": [
+        "real model quality and rule influence",
+        "per-finding rule citation",
+        "native Desktop chrome and system file picker",
+        "real Host restart"
+      ]
+    },
+    "retry": {
+      "status": "PASS",
+      "browserVersion": "159.0.8154.58",
+      "downloads": {
+        "draft-reviewed": 4,
+        "draft-report": 4,
+        "reviewed": 5,
+        "report": 5,
+        "source": 4
+      },
+      "checks": {
+        "firstDelivery": {
+          "reviewedHash": "923bc4773fb7c09fff02165a8566f9b95bb4a61f2d4d44fcd7deee0634f54e27",
+          "reportHash": "5338fe63fb7fb11d75f980e3f7537f34d80daa8688b443f2b06314f637085a03",
+          "experienceCandidate": true
+        },
+        "secondDeliveryHashes": {
+          "reviewed": "1f4c639f737ad0c81d41aa564baf882823fc82bef312b5fe3e2af95be9e4cf14",
+          "report": "c9eb82460598a56ddfe8b0a77cabc59ca0e26e19725a7d432de3c4af2d01edba"
+        },
+        "followupRoundDelivered": {
+          "reviewedHash": "a270d99bcca64c71bc74ad89220eb3b1d8c92177dad0ace1fc65b9c275cca172",
+          "reportHash": "c1da42a95cd51084d499f68621d5fc78a1dace118cb787e6b5a9c50555c6f3a3"
+        },
+        "parentPreserved": {
+          "reviewed": true,
+          "report": true
+        },
+        "secondRecommendation": {
+          "visible": true,
+          "defaultSelected": false,
+          "sourceVisible": true
+        },
+        "scopeChanges": {
+          "notice": true,
+          "ruleCleared": true
+        },
+        "sideSwitchNoRecommendation": true,
+        "sameNameRecords": {
+          "count": 2,
+          "uniqueShortIds": true
+        },
+        "followupInnerOpenAfterSave": true,
+        "followupReturnOriginalFocused": true,
+        "retryDelivery": {
+          "approvedHashBefore": "05a22fdbd97d0cb8b01f1e0c2c1bcd101f68dee7ab3a058779a642e109477bcb",
+          "approvedHashAfter": "05a22fdbd97d0cb8b01f1e0c2c1bcd101f68dee7ab3a058779a642e109477bcb",
+          "decisionsUnchanged": true,
+          "analysisCountBefore": 1,
+          "analysisCountAfter": 1,
+          "finalPairVisible": true
+        },
+        "pageErrors": 0,
+        "browserClosed": true,
+        "hostStopped": true
+      },
+      "notVerified": [
+        "real model quality and rule influence",
+        "per-finding rule citation",
+        "native Desktop chrome and system file picker",
+        "real Host restart"
+      ]
+    },
+    "reconnect": {
+      "status": "PASS",
+      "browserVersion": "159.0.8154.58",
+      "downloads": {
+        "draft-reviewed": 1,
+        "draft-report": 1,
+        "reviewed": 2,
+        "report": 2,
+        "source": 2
+      },
+      "checks": {
+        "firstDelivery": {
+          "reviewedHash": "db1e917bb653bf87006577fcea57ca1c6b0fb34f70d49fea241f88525b16f7e8",
+          "reportHash": "3861ec0b24d14319ab3a231aa58826e8510accf5bd22f5133ad2c721a374a630",
+          "experienceCandidate": true
+        },
+        "reconnect": {
+          "offlineIndicatorVisible": true,
+          "offlineIndicatorKind": "load-error",
+          "offlineIndicatorsCleared": true,
+          "sameSession": true,
+          "sameDocumentLabel": true,
+          "reviewedHashUnchanged": true,
+          "reportHashUnchanged": true,
+          "recoverySeconds": 10.473,
+          "liveUpdatesPausedVisible": false,
+          "scope": "browser offline/online, no browser or Host restart"
+        },
+        "pageErrors": 0,
+        "browserClosed": true,
+        "hostStopped": true
+      },
+      "notVerified": [
+        "real model quality and rule influence",
+        "per-finding rule citation",
+        "native Desktop chrome and system file picker",
+        "real Host restart"
+      ]
+    }
+  },
+  "tests": {
+    "node": "v24.14.0",
+    "suites": 27,
+    "passed": 484,
+    "failed": 0,
+    "skipped": 0,
+    "driverSelfTests": {
+      "passed": 11,
+      "failed": 0
+    },
+    "mechanical": {
+      "fail": 0,
+      "warn": 5,
+      "notVerified": 14
+    },
+    "firstRun": [
+      "Node self-tests were collected twice before separating their entry",
+      "Homebrew Node 25.2.1 rejected ISO-8859-16 in the unchanged email parser test"
+    ]
+  }
+}

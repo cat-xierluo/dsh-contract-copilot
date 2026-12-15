@@ -1,0 +1,393 @@
+{
+  "task": "CC-DSH-015",
+  "date": "2026-12-14",
+  "candidate": "43b31838d94739ec120a68c926cf4674c7838385",
+  "installation": {
+    "profile": "desktop",
+    "plugin": "@cat-xierluo/dsh-contract-copilot",
+    "version": "0.6.0",
+    "candidate": "43b31838d94739ec120a68c926cf4674c7838385",
+    "clientSha256": "22939b473aadaa0135ac825f380983ff0b515fad83c7995b57122e47a05c071a",
+    "hostIndexSha256": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+    "hostApiSha256": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+    "agentCoordinatorSha256": "862026a50604bfbe3368a9138bbadc07552d3e1ba6c711f14c92054c1f432e10",
+    "analyzeToolSha256": "3cdf24533b0f81637619f5c7beb5957e05b63fd28dae7b034dd37379f8d6a188",
+    "engineIndexSha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+    "engineWasmSha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a",
+    "clientSha256Expected": "22939b473aadaa0135ac825f380983ff0b515fad83c7995b57122e47a05c071a",
+    "engineFiles": 5,
+    "otherScopedLinksUnchanged": 11,
+    "profileFilesChanged": [
+      "package.json",
+      "pnpm-lock.yaml"
+    ],
+    "changed": [
+      "desktop/package.json: contract link",
+      "desktop/pnpm-lock.yaml: contract link",
+      "desktop/node_modules: contract link",
+      "release dir: 0.6.0-43b31838"
+    ]
+  },
+  "isolation": {
+    "variant": "draft",
+    "verdict": "PASS",
+    "checks": {
+      "identity": true,
+      "selection": true,
+      "copy": true,
+      "search": true,
+      "pageJump": true,
+      "wideR002": true,
+      "wideR003": true,
+      "wideR001": true,
+      "mediumR002": true,
+      "mediumR003": true,
+      "mediumR001": true,
+      "narrowR002": true,
+      "narrowR003": true,
+      "narrowR001": true,
+      "comment0": true,
+      "compactCommentMarks": true,
+      "unlinkedBlocked": true,
+      "unlinkedReturn": true,
+      "ambiguousBlocked": true,
+      "ambiguousReturn": true,
+      "sourceLocation": true,
+      "sourceReturn": true,
+      "recordReturn": true,
+      "loadedModules": true,
+      "requestsObserved": true,
+      "noFailures": true,
+      "wasmRecovery": true,
+      "badDocxRecovery": true
+    },
+    "disk": {
+      "lib/client.js": "22939b473aadaa0135ac825f380983ff0b515fad83c7995b57122e47a05c071a",
+      "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    "runtimeClientSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18",
+    "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+    "control": [
+      {
+        "id": "90",
+        "before": "0",
+        "visible": true,
+        "inEngine": false,
+        "hit": true,
+        "siblings": [
+          "0",
+          "90"
+        ],
+        "selected": true
+      },
+      {
+        "id": "0",
+        "before": "90",
+        "visible": true,
+        "inEngine": false,
+        "hit": true,
+        "siblings": [
+          "0",
+          "90"
+        ],
+        "selected": true
+      }
+    ],
+    "sourceReceiptSha256": "0bc73905ccd59ba0090bb7fbd2ffdc21fecc6569dd5dcd008d90e084d381cde7",
+    "startedAt": "2026-12-14T12:23:35.456Z",
+    "finishedAt": "2026-12-14T12:25:04.327Z"
+  },
+  "daily": {
+    "light": {
+      "variant": "delivered",
+      "syntheticRecord": "first",
+      "verdict": "PASS",
+      "finishedAt": "2026-12-14T12:27:06.327Z",
+      "checks": {
+        "identity": true,
+        "engineServed": true,
+        "defaultWord": true,
+        "trackedRendered": true,
+        "textSelectable": true,
+        "listToClause": true,
+        "commentsInGutter": true,
+        "cardToClause": true,
+        "markerToComment": true,
+        "narrowReadable": true,
+        "knowledgeReturn": true,
+        "narrowComments": true,
+        "wideRestored": true,
+        "noPageErrors": true,
+        "engineResponsesOk": true,
+        "noFailedRequests": true
+      },
+      "evidence": {
+        "identity": {
+          "loaded": 1,
+          "runtimeSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18",
+          "expectedSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18"
+        },
+        "defaultWord": {
+          "label": "正式审查稿",
+          "pages": 1,
+          "tracked": 8,
+          "cards": 0,
+          "bitmap": 0,
+          "bodyText": "合成合同 first甲方：合成甲公司乙方：合成乙公司验收条款：乙方交付软件时应一",
+          "readerWidth": 694,
+          "theme": null
+        },
+        "trackedRendered": {
+          "tracked": 8,
+          "expectTracked": true
+        },
+        "textSelectable": {
+          "text": "甲方：合成甲公司",
+          "anchorInBody": true,
+          "focusInBody": true,
+          "inComment": false
+        },
+        "commentsInGutter": {
+          "cards": 4,
+          "readerWidth": 1054
+        },
+        "narrowReadable": {
+          "clientWidth": 435,
+          "scrollWidth": 435,
+          "clientHeight": 328,
+          "insCount": 5,
+          "insMedianHeight": 17.5,
+          "layout": "reading",
+          "workbenchWidth": 460
+        },
+        "knowledgeReturn": {
+          "beforeKnowledge": 128,
+          "afterKnowledge": 128,
+          "labelBefore": "正式审查稿",
+          "labelAfter": "正式审查稿",
+          "focusText": "知识库",
+          "libraryChars": 257
+        },
+        "narrowComments": {
+          "panelHeight": 136.3984375,
+          "scrollerHeight": 328,
+          "inDocumentTab": true
+        }
+      },
+      "counts": {
+        "listToClause": 4,
+        "cardToClause": 4,
+        "markerToComment": 4
+      },
+      "sourceReceiptSha256": "6add444056d37c11cbe9ced4fcc22e5f27eb53449f58519e7ba53ce291ad34ba",
+      "screenshotHashes": {
+        "light-01-open.png": "0c65ccb8f1c3bb0f23761d4ec1fc154edefc372bd835763dd257119518055108",
+        "light-02-selected.png": "179b13fa2ff50b0eef970db5b2c064e1420cbb599ab82d10bdc18f6ecd94f5ef",
+        "light-03-list-to-clause.png": "0d635c761e19ef2a1f8b18b27a72bbfd8933e802ad57031025962d80b6458d8e",
+        "light-04-card-to-clause.png": "6f70810ef9fbcf4ffc794a740d5c6c0ad3bda6db6adf990a4830e2a11aa35f06",
+        "light-05-marker-selected.png": "137d7667475ee60a02436b080647b1bc876d2d044fcc2116db0b6f557e202493",
+        "light-05-narrow-knowledge.png": "cd5ba33a04b6f3b1eec2ffdae3ef199c070ffde94971c70526f74ff2f9d51db8",
+        "light-06-narrow-comments.png": "868c31d68c31e37e57911c74630e4fc8a77ace03da6872b72a47e741affd2dce"
+      }
+    },
+    "light-second": {
+      "variant": "delivered",
+      "syntheticRecord": "second",
+      "verdict": "PASS",
+      "finishedAt": "2026-12-14T12:27:48.411Z",
+      "checks": {
+        "identity": true,
+        "engineServed": true,
+        "defaultWord": true,
+        "trackedRendered": true,
+        "textSelectable": true,
+        "listToClause": true,
+        "commentsInGutter": true,
+        "cardToClause": true,
+        "markerToComment": true,
+        "narrowReadable": true,
+        "knowledgeReturn": true,
+        "narrowComments": true,
+        "wideRestored": true,
+        "noPageErrors": true,
+        "engineResponsesOk": true,
+        "noFailedRequests": true
+      },
+      "evidence": {
+        "identity": {
+          "loaded": 1,
+          "runtimeSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18",
+          "expectedSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18"
+        },
+        "defaultWord": {
+          "label": "正式审查稿",
+          "pages": 1,
+          "tracked": 0,
+          "cards": 0,
+          "bitmap": 0,
+          "bodyText": "合成合同 second甲方：合成甲公司乙方：第二单合成供应商验收条款：软件交付后",
+          "readerWidth": 694,
+          "theme": null
+        },
+        "trackedRendered": {
+          "tracked": 0,
+          "expectTracked": false
+        },
+        "textSelectable": {
+          "text": "甲方：合成甲公司",
+          "anchorInBody": true,
+          "focusInBody": true,
+          "inComment": false
+        },
+        "commentsInGutter": {
+          "cards": 5,
+          "readerWidth": 1054
+        },
+        "narrowReadable": {
+          "clientWidth": 435,
+          "scrollWidth": 435,
+          "clientHeight": 328,
+          "insCount": 0,
+          "insMedianHeight": 17.5,
+          "layout": "reading",
+          "workbenchWidth": 460
+        },
+        "knowledgeReturn": {
+          "beforeKnowledge": 18,
+          "afterKnowledge": 18,
+          "labelBefore": "正式审查稿",
+          "labelAfter": "正式审查稿",
+          "focusText": "知识库",
+          "libraryChars": 257
+        },
+        "narrowComments": {
+          "panelHeight": 136.3984375,
+          "scrollerHeight": 328,
+          "inDocumentTab": true
+        }
+      },
+      "counts": {
+        "listToClause": 5,
+        "cardToClause": 5,
+        "markerToComment": 5
+      },
+      "sourceReceiptSha256": "5bca3d0af80062bbab379b1be7116d621ec4ec0d88f730d128d3e346492ce5b2",
+      "screenshotHashes": {
+        "light-second-01-open.png": "f261df19c5d3c80c1ac573389d9c30c75f14d8fe5accfe40bdfc8f9857665079",
+        "light-second-02-selected.png": "673c32358029ec2e728a21b31dc777fd16f7872ea02bfdb4bce45a0b3568136e",
+        "light-second-03-list-to-clause.png": "588b17f3fde69cd4a1436259862fbd3558638adc4d1f422b129b7dc497788c6b",
+        "light-second-04-card-to-clause.png": "f8523511eb94eca6f0360d3f3061a286d66edd975dc698858df7f97f1a1e9f36",
+        "light-second-05-marker-selected.png": "f8523511eb94eca6f0360d3f3061a286d66edd975dc698858df7f97f1a1e9f36",
+        "light-05-narrow-knowledge.png": "8eb1010ccab9af9098f43c2c053ae986edfa1f79edc580a6999164ce94ae5e8b",
+        "light-06-narrow-comments.png": "354b6c6798ee3a183a110816eba677823e9a3be9837e86dbe6facd8a707fb6b0"
+      }
+    },
+    "dark": {
+      "variant": "delivered",
+      "syntheticRecord": "first",
+      "verdict": "PASS",
+      "finishedAt": "2026-12-14T12:28:32.131Z",
+      "checks": {
+        "identity": true,
+        "engineServed": true,
+        "defaultWord": true,
+        "trackedRendered": true,
+        "textSelectable": true,
+        "listToClause": true,
+        "commentsInGutter": true,
+        "cardToClause": true,
+        "markerToComment": true,
+        "darkTheme": true,
+        "darkPaperStaysWhite": true,
+        "darkTextReadable": true,
+        "darkKnowledge": true,
+        "darkNarrowReadable": true,
+        "noPageErrors": true,
+        "engineResponsesOk": true,
+        "noFailedRequests": true
+      },
+      "evidence": {
+        "identity": {
+          "loaded": 1,
+          "runtimeSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18",
+          "expectedSha256": "2762869fc8544e789978aa77cd9e28b8157b9cf062b5ff8ce5e1165f6beebc18"
+        },
+        "defaultWord": {
+          "label": "正式审查稿",
+          "pages": 1,
+          "tracked": 8,
+          "cards": 0,
+          "bitmap": 0,
+          "bodyText": "合成合同 first甲方：合成甲公司乙方：合成乙公司验收条款：乙方交付软件时应一",
+          "readerWidth": 694,
+          "theme": null
+        },
+        "trackedRendered": {
+          "tracked": 8,
+          "expectTracked": true
+        },
+        "textSelectable": {
+          "text": "甲方：合成甲公司",
+          "anchorInBody": true,
+          "focusInBody": true,
+          "inComment": false
+        },
+        "commentsInGutter": {
+          "cards": 4,
+          "readerWidth": 1054
+        },
+        "darkTheme": {
+          "themeAttr": null,
+          "htmlClass": "",
+          "colorScheme": "dark",
+          "bodyBg": "rgb(255, 255, 255)",
+          "workbenchBg": "rgb(44, 44, 46)",
+          "paperBg": "rgb(255, 255, 255)",
+          "cardBg": "rgb(44, 44, 46)",
+          "headingColor": "rgb(249, 250, 251)",
+          "headingBg": "rgb(44, 44, 46)",
+          "cardText": "rgb(249, 250, 251)"
+        },
+        "darkPaperStaysWhite": {
+          "paperBg": "rgb(255, 255, 255)"
+        },
+        "darkTextReadable": {
+          "heading": 13.33617423071505,
+          "card": 13.33617423071505
+        },
+        "darkNarrowReadable": {
+          "bg": "color(srgb 0.170824 0.17098 0.174902)",
+          "insColor": "rgb(8, 114, 88)",
+          "textColor": "rgb(0, 0, 0)",
+          "paperBg": "rgb(255, 255, 255)",
+          "textContrast": 21,
+          "insContrast": 5.9019162171807755
+        }
+      },
+      "counts": {
+        "listToClause": 4,
+        "cardToClause": 4,
+        "markerToComment": 4
+      },
+      "sourceReceiptSha256": "8edf4bf9fb258004945a3273da6a57352f3f5bd50b62c2985fac3113b1200b6d",
+      "screenshotHashes": {
+        "dark-01-open.png": "432e3b4201104981f730ff767fbe98c8670a9a536ec5997fa712de6aae8b65b2",
+        "dark-02-selected.png": "a73b7b591b2d928d78fa2669ccbfec9347053bdadd199a67ace7136682e19833",
+        "dark-03-list-to-clause.png": "20aefa7bc87142b824c4662b6d1b044784b9d694b08cdd8a5ab677c5dc12bba3",
+        "dark-04-card-to-clause.png": "74cc5a537386f95da0004db26c82b5b57583faa2751fef4279f1d3e35d8415f0",
+        "dark-05-marker-selected.png": "700242c56d6cf6bfbf3c4b06a80f1483f7e54f86f99593023685a218a451b4d8",
+        "dark-05-wide.png": "78009cdfcb151d0104d07351812bb7adf8e08b3c2813664816db6c6d4d71a78d",
+        "dark-06-knowledge.png": "280ba8c10c9fc916c192d1abdb469dc10685513c5d531df36c5f41b1cbcde549",
+        "dark-07-narrow.png": "23f69b5ea5b611ace0dd10d090bd178f5c2da565262cbace184887f15957cefa"
+      }
+    }
+  },
+  "restored": {
+    "regularLaunch": true,
+    "debugPortClosed": true,
+    "themeSha256": "26c51230d810e8cce943efca57bbdd82623a41f0e32e2afac9100359feecbe4c"
+  }
+}

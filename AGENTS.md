@@ -2,7 +2,7 @@
 
 > **主从关系（2026-09-29 用户明确）**：dsh-plugins 仓库的 `plugins/dsh-contract-copilot` 目录是本插件的**唯一权威源**，所有修改在此进行；独立仓库 `cat-xierluo/dsh-contract-copilot` 只是 subtree 派发镜像（单向 `git subtree push` 同步），**禁止在镜像上直接修改**。同步规则与外部工具路径见 [接入说明](../../docs/CONTRACT-COPILOT.md)（镜像仓读者改看 https://github.com/cat-xierluo/dsh-plugins/blob/main/docs/CONTRACT-COPILOT.md ）；旧 polyrepo 相对路径先核对，不能直接执行。业务规则与任务仍在本目录；不授权恢复旧 Orca 波次、安装生产插件或自动合并候选。
 
-本仓库按全局 AI 协作与文档协议（[~/.claude/CLAUDE.md] v4）维护。本文只规定本项目的具体边界与文档职责。
+本仓库按 `~/.claude/CLAUDE.md` 的全局 AI 协作与文档协议维护。本文只规定本项目的具体边界与文档职责。
 
 ## 适用范围与优先级
 
@@ -20,6 +20,7 @@
 | 决策记录 | `docs/DECISIONS.md` | 真实发生过的取舍（Q1 起，编号连续） |
 | 架构 | `docs/ARCHITECTURE.md` | 当前已实现的模块、边界、数据流 |
 | 设计稿 | `docs/2026-08-18-dsh-plugin-design.md` | v0.2 设计稿（架构 + 测试映射 + e2e 记录） |
+| 工作台设计 | `docs/plans/2026-12-08-workbench-system-design.md` | 当前工作台设计候选与分片验收，实施状态以任务源为准 |
 | 变更日志 | `CHANGELOG.md` | 已交付的 commit 历史（用户可见变化） |
 
 ## 工作原则
@@ -61,5 +62,3 @@
 3. 文档同步：本次变化的真实影响写入对应文档（变更日志、决策）
 4. 状态透明：剩余风险、未验证项在 `docs/ROADMAP.md` 或 `docs/DECISIONS.md` 标明
 5. **发布门禁**：发布/声称完成前跑 `dsh-plugin-lint`（skill 位于 `../../legal-skills/skills/dsh-plugin-lint/`：`node ../../legal-skills/skills/dsh-plugin-lint/scripts/lint.mjs .` + 人工过其 SKILL.md §2–§5）；不采信自报 PASS
-
-[~/.claude/CLAUDE.md]: /Users/maoking/.claude/CLAUDE.md

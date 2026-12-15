@@ -1,0 +1,492 @@
+{
+  "proto": {
+    "html": "940f8db43c7f3d6dfc64cf00071fa06e23449a17e2de6ad59ef94c8ee4a88cb1",
+    "wide": {
+      "size": [
+        1000,
+        820
+      ],
+      "documentWidth": 415,
+      "operationsWidth": 301,
+      "firstTitleY": 360,
+      "detailTitleY": 282,
+      "firstControl": {
+        "x": 690,
+        "y": 661,
+        "w": 127,
+        "h": 42,
+        "font": "14px",
+        "centerHit": true,
+        "fullyVisible": true
+      },
+      "decisionControlsFullyVisible": 1,
+      "indexRowsFullyVisible": 3,
+      "overflow": 0
+    },
+    "short": {
+      "size": [
+        1000,
+        620
+      ],
+      "documentWidth": 415,
+      "operationsWidth": 301,
+      "firstTitleY": 301,
+      "detailTitleY": 223,
+      "firstControl": {
+        "x": 690,
+        "y": 602,
+        "w": 127,
+        "h": 42,
+        "font": "14px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 3,
+      "overflow": 0
+    },
+    "narrow": {
+      "size": [
+        460,
+        620
+      ],
+      "documentWidth": null,
+      "operationsWidth": 436,
+      "firstTitleY": null,
+      "detailTitleY": 270,
+      "firstControl": {
+        "x": 24,
+        "y": 600,
+        "w": 412,
+        "h": 42,
+        "font": "14px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 0,
+      "overflow": 0
+    }
+  },
+  "daily": {
+    "bundle": {
+      "file": "12a46946d6088a415cedc08ee6433846e6c03ae75165d968ed9a765f4cc6e07a",
+      "runtimeEqualsDisk": true,
+      "module": "125a7e3dbb934cf86c7f267a449c99d3d9bbded5de8018222063c37c4b0007f2"
+    },
+    "docx": "ec974efe003fdf72693a52aa0ce4da17c55d3dafe7211a2b762a64625989269c",
+    "wide": {
+      "size": [
+        999.5,
+        820
+      ],
+      "documentWidth": null,
+      "operationsWidth": 1000,
+      "firstTitleY": 444,
+      "detailTitleY": 444,
+      "firstControl": {
+        "x": 27,
+        "y": 570,
+        "w": 941,
+        "h": 33,
+        "font": "13px",
+        "centerHit": true,
+        "fullyVisible": true
+      },
+      "decisionControlsFullyVisible": 1,
+      "indexRowsFullyVisible": null,
+      "overflow": 0
+    },
+    "short": {
+      "size": [
+        999.5,
+        620
+      ],
+      "documentWidth": null,
+      "operationsWidth": 1000,
+      "firstTitleY": 444,
+      "detailTitleY": 444,
+      "firstControl": {
+        "x": 27,
+        "y": 570,
+        "w": 941,
+        "h": 33,
+        "font": "13px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": null,
+      "overflow": 0
+    },
+    "narrow": {
+      "size": [
+        460,
+        620
+      ],
+      "documentWidth": null,
+      "operationsWidth": 460,
+      "firstTitleY": 472,
+      "detailTitleY": 472,
+      "firstControl": {
+        "x": 27,
+        "y": 615,
+        "w": 401,
+        "h": 33,
+        "font": "13px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": null,
+      "overflow": 0
+    },
+    "large": {
+      "size": [
+        1229.5,
+        820
+      ],
+      "documentWidth": 658,
+      "operationsWidth": 341,
+      "firstTitleY": 502,
+      "detailTitleY": 502,
+      "firstControl": {
+        "x": 917,
+        "y": 678,
+        "w": 281,
+        "h": 33,
+        "font": "13px",
+        "centerHit": true,
+        "fullyVisible": true
+      },
+      "decisionControlsFullyVisible": 1,
+      "indexRowsFullyVisible": null,
+      "overflow": 0
+    }
+  },
+  "queue": {
+    "wideItemTopY": [445, 863, 915],
+    "wideDecisionTopY": [705, 705, 742, 742],
+    "wideDecisionCenterHit": [true, true, false, false],
+    "wideSubmitHelpY": 736,
+    "bundle": {
+      "file": "32805e1ae9fe18268f7b195cd8f0fb7a627cf21319493f566dbd3eace160ca16",
+      "runtimeEqualsDisk": true,
+      "module": "f4476209fbd4199dc4b11c3154e1d62115683bd2993a1f65efd357d533d33d86"
+    },
+    "docx": "ec974efe003fdf72693a52aa0ce4da17c55d3dafe7211a2b762a64625989269c",
+    "wide": {
+      "size": [
+        999.5,
+        820
+      ],
+      "documentWidth": 719,
+      "operationsWidth": 281,
+      "firstTitleY": 453,
+      "detailTitleY": 509,
+      "firstControl": {
+        "x": 745,
+        "y": 705,
+        "w": 110,
+        "h": 32,
+        "font": "12px",
+        "centerHit": true,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0,
+      "beforeQueue": {
+        "state": [
+          116,
+          117
+        ],
+        "draft": [
+          241,
+          83
+        ],
+        "queueHead": [
+          332,
+          113
+        ]
+      },
+      "progressBars": 2
+    },
+    "short": {
+      "size": [
+        999.5,
+        620
+      ],
+      "documentWidth": 719,
+      "operationsWidth": 281,
+      "firstTitleY": 453,
+      "detailTitleY": 509,
+      "firstControl": {
+        "x": 745,
+        "y": 705,
+        "w": 110,
+        "h": 32,
+        "font": "12px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0,
+      "beforeQueue": {
+        "state": [
+          116,
+          117
+        ],
+        "draft": [
+          241,
+          83
+        ],
+        "queueHead": [
+          332,
+          113
+        ]
+      },
+      "progressBars": 2
+    },
+    "narrow": {
+      "size": [
+        460,
+        620
+      ],
+      "documentWidth": null,
+      "operationsWidth": 460,
+      "firstTitleY": 461,
+      "detailTitleY": 518,
+      "firstControl": {
+        "x": 25,
+        "y": 658,
+        "w": 200,
+        "h": 32,
+        "font": "12px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0,
+      "beforeQueue": {
+        "state": [
+          112,
+          98
+        ],
+        "draft": [
+          218,
+          115
+        ],
+        "queueHead": [
+          341,
+          113
+        ]
+      },
+      "progressBars": 2
+    },
+    "manualChecks": {
+      "draftBefore": [
+        "合成追问样例",
+        "合成内部备注"
+      ],
+      "draftAfter": [
+        "",
+        "合成内部备注"
+      ],
+      "afterDouble": "true",
+      "nextActive": "R002",
+      "returnFocus": "R003",
+      "end": {
+        "listOpen": false,
+        "beforeCheckDisabled": true,
+        "afterCheckDisabled": false,
+        "listStillClosed": true
+      },
+      "zeroPending": {
+        "pending": "待决定 0",
+        "rows": 1,
+        "editable": 4
+      },
+      "undoToPending": 1,
+      "lastNextDisabled": true
+    }
+  },
+  "long": {
+    "bundle": {
+      "file": "32805e1ae9fe18268f7b195cd8f0fb7a627cf21319493f566dbd3eace160ca16",
+      "runtimeEqualsDisk": true,
+      "module": "f4476209fbd4199dc4b11c3154e1d62115683bd2993a1f65efd357d533d33d86"
+    },
+    "docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "wide": {
+      "size": [
+        999.5,
+        820
+      ],
+      "documentWidth": 719,
+      "operationsWidth": 281,
+      "firstTitleY": 453,
+      "detailTitleY": 509,
+      "firstControl": {
+        "x": 745,
+        "y": 705,
+        "w": 110,
+        "h": 32,
+        "font": "12px",
+        "centerHit": true,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0
+    },
+    "short": {
+      "size": [
+        999.5,
+        620
+      ],
+      "documentWidth": 719,
+      "operationsWidth": 281,
+      "firstTitleY": 453,
+      "detailTitleY": 509,
+      "firstControl": {
+        "x": 745,
+        "y": 705,
+        "w": 110,
+        "h": 32,
+        "font": "12px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0
+    },
+    "narrow": {
+      "size": [
+        460,
+        620
+      ],
+      "documentWidth": null,
+      "operationsWidth": 460,
+      "firstTitleY": 461,
+      "detailTitleY": 518,
+      "firstControl": {
+        "x": 25,
+        "y": 658,
+        "w": 200,
+        "h": 32,
+        "font": "12px",
+        "centerHit": false,
+        "fullyVisible": false
+      },
+      "decisionControlsFullyVisible": 0,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0
+    },
+    "large": {
+      "size": [
+        1229.5,
+        820
+      ],
+      "documentWidth": 909,
+      "operationsWidth": 321,
+      "firstTitleY": 453,
+      "detailTitleY": 509,
+      "firstControl": {
+        "x": 935,
+        "y": 687,
+        "w": 130,
+        "h": 32,
+        "font": "12px",
+        "centerHit": true,
+        "fullyVisible": true
+      },
+      "decisionControlsFullyVisible": 2,
+      "indexRowsFullyVisible": 1,
+      "overflow": 0
+    },
+    "navigation": {
+      "before": {
+        "top": 0,
+        "highlight": null,
+        "selectedComment": null,
+        "wordMarks": 3,
+        "positions": [
+          226,
+          1090,
+          2062,
+          2062,
+          2062
+        ],
+        "viewport": 703,
+        "visibleChanges": [
+          "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成"
+        ]
+      },
+      "second": {
+        "top": 0,
+        "highlight": null,
+        "selectedComment": null,
+        "wordMarks": 3,
+        "positions": [
+          226,
+          1090,
+          2062,
+          2062,
+          2062
+        ],
+        "viewport": 703,
+        "visibleChanges": [
+          "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成"
+        ]
+      },
+      "third": {
+        "top": 0,
+        "highlight": null,
+        "selectedComment": null,
+        "wordMarks": 3,
+        "positions": [
+          226,
+          1090,
+          2062,
+          2062,
+          2062
+        ],
+        "viewport": 703,
+        "visibleChanges": [
+          "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成"
+        ]
+      },
+      "original": {
+        "top": 1190.5,
+        "highlight": "双方对履约过程中获取的全部信息永久保密。",
+        "selectedComment": null,
+        "wordMarks": 0,
+        "positions": [],
+        "viewport": 648,
+        "visibleChanges": []
+      },
+      "returned": {
+        "top": 0,
+        "highlight": null,
+        "selectedComment": null,
+        "wordMarks": 3,
+        "positions": [
+          226,
+          1090,
+          2062,
+          2062,
+          2062
+        ],
+        "viewport": 703,
+        "visibleChanges": [
+          "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成"
+        ]
+      },
+      "returnedFinding": "R003"
+    }
+  }
+}

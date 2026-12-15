@@ -88,7 +88,7 @@ export function parseCommentMarkerText(text: string | null): CommentMarker | nul
  * 反向定位：从引用气泡元素解析所属批注 id（气泡的 previousSibling 是引用注释节点）。
  * 供工作台把“正文中的批注标记”映射回侧栏条目；无标记或解析失败返回 null。
  */
-export function commentIdFromRefElement(element: NavElement): string | null {
+export function commentIdFromRefElement(element: AdjacentMarkerSibling): string | null {
   const marker = parseCommentMarkerText(element.previousSibling?.textContent ?? null)
   return marker?.kind === 'reference' ? marker.commentId : null
 }
@@ -456,7 +456,7 @@ function closestWithinRoot(
 }
 
 /** 判断元素是否带指定 class token（class 属性按空白拆分精确匹配）。 */
-function hasClassToken(element: NavElement, token: string): boolean {
+function hasClassToken(element: Pick<NavElement, 'getAttribute'>, token: string): boolean {
   const className = element.getAttribute('class')
   return className !== null && className.split(/\s+/).includes(token)
 }
@@ -467,7 +467,7 @@ function hasClassToken(element: NavElement, token: string): boolean {
  * - run 样式占位（.docx_commentreference）：previousSibling 是 end 注释节点。
  * 两者都携带 OOXML w:id；越界或错误邻接返回 null，不臆测 id。
  */
-export function commentIdFromWordMarker(element: NavElement): string | null {
+export function commentIdFromWordMarker(element: Pick<NavElement, 'getAttribute'> & AdjacentMarkerSibling): string | null {
   return hasClassToken(element, WORD_VIEW_BUBBLE_CLASS)
     ? commentIdFromRefElement(element)
     : commentIdFromStylePlaceholder(element)
@@ -514,6 +514,8 @@ export interface CommentNavigator {
    * 逐键覆盖创建时选项；省略时完全沿用创建时选项。
    */
   navigate(root: NavElement, anchor: CommentAnchor, callOptions?: CommentNavigatorOptions): CommentResolveResult
+  /** Locate a finding only when its source quotation identifies one paragraph. */
+  navigateQuote(root: NavElement, quote: string, focus?: boolean): 'found' | 'missing' | 'ambiguous'
   /** 清理在途高亮（取消定时器并摘除 class），供重渲染/卸载时调用。 */
   cleanup(): void
   /** 当前在途高亮的目标元素；无在途高亮时为 null。 */
@@ -533,23 +535,38 @@ export function createCommentNavigator(
     active = null
   }
 
+  function reveal(element: NavElement, revealOptions?: CommentNavigatorOptions): void {
+    const normalized = normalizeOptions(revealOptions)
+    clearActiveFlash()
+    env.scrollIntoView(element, { block: normalized.scrollBlock })
+    if (normalized.focus) env.focus(element)
+    env.addClass(element, normalized.flashClass)
+    const handle = env.setTimeout(() => {
+      env.removeClass(element, normalized.flashClass)
+      active = null
+    }, normalized.flashDurationMs)
+    active = { element, className: normalized.flashClass, handle }
+  }
+
   return {
     navigate(root, anchor, callOptions) {
       const merged = callOptions === undefined ? options : { ...options, ...callOptions }
-      const normalized = normalizeOptions(merged)
       const result = resolveCommentTarget(env, root, anchor, merged)
-      if (!result.ok) return result
-      clearActiveFlash()
-      env.scrollIntoView(result.target.element, { block: normalized.scrollBlock })
-      if (normalized.focus) env.focus(result.target.element)
-      env.addClass(result.target.element, normalized.flashClass)
-      const element = result.target.element
-      const handle = env.setTimeout(() => {
-        env.removeClass(element, normalized.flashClass)
-        active = null
-      }, normalized.flashDurationMs)
-      active = { element, className: normalized.flashClass, handle }
+      if (result.ok) reveal(result.target.element, merged)
       return result
+    },
+    navigateQuote(root, quote, focus = false) {
+      const normalize = (text: string): string => text.normalize('NFC').replace(/\s+/gu, ' ').trim()
+      clearActiveFlash()
+      const hint = normalize(quote)
+      if (!hint) return 'missing'
+      const paragraphs = env.querySelectorAll(root, 'p:not(header p, footer p, .docx-comment-popover p)')
+      const matches = paragraphs.filter(paragraph => normalize(paragraph.textContent ?? '').includes(hint))
+      if (matches.length > 1) return 'ambiguous'
+      const target = matches[0]
+      if (!target) return 'missing'
+      reveal(target, { ...options, focus })
+      return 'found'
     },
     cleanup: clearActiveFlash,
     get activeFlashElement() {
@@ -564,7 +581,7 @@ export function createCommentNavigator(
 
 /**
  * 真实浏览器环境适配。Element/Node 结构上满足 NavElement/NavNode；
- * 滚动用 smooth 行为，注释节点用 TreeWalker(SHOW_COMMENT) 收集。
+ * 滚动遵循系统减少动态效果设置，注释节点用 TreeWalker(SHOW_COMMENT) 收集。
  */
 export function createDomNavigationEnvironment(doc: Document): NavigationEnvironment {
   return {
@@ -580,10 +597,13 @@ export function createDomNavigationEnvironment(doc: Document): NavigationEnviron
       return Array.from((root as unknown as Element).querySelectorAll(selector)) as unknown as readonly NavElement[]
     },
     scrollIntoView(element, options) {
-      ;(element as unknown as HTMLElement).scrollIntoView({ behavior: 'smooth', block: options.block })
+      const reducedMotion = doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ;(element as unknown as HTMLElement).scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: options.block })
     },
     focus(element) {
-      ;(element as unknown as HTMLElement).focus()
+      const target = element as unknown as HTMLElement
+      if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1
+      target.focus({ preventScroll: true })
     },
     addClass(element, className) {
       ;(element as unknown as Element).classList.add(className)

@@ -92,8 +92,12 @@ export function registerIntakeTool(ctx: Context, config: PluginConfig, store: Se
       if (requestedSessionId !== undefined && reusable?.state !== 'created') {
         throw new Error(`contract-copilot: 工作台 session 当前状态 ${reusable?.state} 不能重新 intake`)
       }
+      if (requestedSessionId !== undefined && reusable?.preflight) {
+        throw new Error('请在工作台确认这份合同的审查设置。')
+      }
       const session = reusable !== undefined
         && reusable.state === 'created'
+        && reusable.preflight === undefined
         && reusable.contractPath === contractPath
         && (requestedSessionId !== undefined
           || (reusable.pendingAnswers !== undefined && Object.keys(reusable.pendingAnswers).length > 0))

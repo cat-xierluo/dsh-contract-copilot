@@ -1,0 +1,260 @@
+{
+  "task": "CC-DSH-012-A",
+  "candidatePackageVersion": "0.5.9",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "expectedHostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "status": "passed",
+  "candidateClientSha256": "95d736dd43583399a367e20c3e1c789b1d05b0df1423c0fb30fb679c50cbcfda",
+  "wide": {
+    "mode": "candidate-boundaries",
+    "side": "wide",
+    "exit": 0,
+    "bundle": {
+      "file": "95d736dd43583399a367e20c3e1c789b1d05b0df1423c0fb30fb679c50cbcfda",
+      "runtimeEqualsDisk": true,
+      "module": "5bcbf23f2e14e7d82550d8f0d321198310ba86cc009e8b2f97446eb1c0944aa0"
+    },
+    "exact-boundary-1159": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 583.5859375,
+        "y": 80.59375,
+        "width": 160,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "readerToolbar": {
+        "x": 290.5,
+        "y": 74.59375,
+        "width": 768.5,
+        "height": 45,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 1070,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1070,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1070,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 290.5,
+        "y": 119.59375,
+        "width": 768.5,
+        "height": 692.40625,
+        "bottom": 812
+      },
+      "actualPluginWidth": 1159.5,
+      "active": "R001",
+      "riskIndexVisible": false,
+      "pickerVisible": true
+    },
+    "exact-boundary-1160": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1160.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1160.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "readerToolbar": {
+        "x": 497.5,
+        "y": 74.59375,
+        "width": 562.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": {
+        "x": 280.5,
+        "y": 66.59375,
+        "width": 207,
+        "height": 753.40625
+      },
+      "desk": {
+        "x": 1071,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1071,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1071,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 562.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "actualPluginWidth": 1160.5,
+      "active": "R001",
+      "riskIndexVisible": true,
+      "pickerVisible": false
+    },
+    "readerMore": {
+      "toolbar": {
+        "x": 10,
+        "y": 74.59375,
+        "width": 639,
+        "height": 45,
+        "horizontalClip": 0
+      },
+      "overflow": 0,
+      "items": [
+        {
+          "label": "Word 版式",
+          "hit": true
+        },
+        {
+          "label": "下载 Word",
+          "hit": true
+        },
+        {
+          "label": "原版大小",
+          "hit": true
+        },
+        {
+          "label": "文字版",
+          "hit": true
+        }
+      ]
+    }
+  },
+  "runtime": {
+    "pluginRoot": "plugins/dsh-contract-copilot",
+    "gitHead": "feccd2d5f0d6091b140c2146a45eab6dafbb7a4a",
+    "isolation": "fresh DSH_HOME, Electron user data, process HOME, sessions and workspace",
+    "modelAdapters": "disabled"
+  }
+}

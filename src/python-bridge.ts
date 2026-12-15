@@ -25,7 +25,8 @@ export interface ApplyCliArgs {
   readonly department?: string
   /** Optional isolated archive root; production callers use the skill default. */
   readonly archiveDir?: string
-  /** Per-process environment overrides for isolated integration fixtures. */
+  readonly noArchive?: boolean
+  /** Per-process overrides for private review runs and integration fixtures. */
   readonly environment?: NodeJS.ProcessEnv
   readonly signal?: AbortSignal
 }
@@ -70,6 +71,7 @@ export function buildArgv(args: ApplyCliArgs): string[] {
   ]
   if (args.department !== undefined && args.department !== '') argv.push('--department', args.department)
   if (args.archiveDir !== undefined && args.archiveDir !== '') argv.push('--archive-dir', args.archiveDir)
+  if (args.noArchive) argv.push('--no-archive')
   return argv
 }
 
@@ -130,10 +132,21 @@ export function runApplyCli(args: ApplyCliArgs): Promise<BridgeResult> {
     })
     const stdoutTail = new OutputTailBuffer()
     const stderrTail = new OutputTailBuffer()
+    let processError: Error | undefined
+    let killTimer: NodeJS.Timeout | undefined
+    const onAbort = (): void => {
+      killTimer = setTimeout(() => { child.kill('SIGKILL') }, 2000)
+      killTimer.unref()
+    }
+    args.signal?.addEventListener('abort', onAbort, { once: true })
+    if (args.signal?.aborted) onAbort()
     child.stdout.on('data', (chunk: Buffer) => { stdoutTail.push(chunk) })
     child.stderr.on('data', (chunk: Buffer) => { stderrTail.push(chunk) })
-    child.on('error', reject)
+    child.on('error', (error) => { processError = error })
     child.on('close', (code) => {
+      clearTimeout(killTimer)
+      args.signal?.removeEventListener('abort', onAbort)
+      if (processError) { reject(processError); return }
       const stdout = stdoutTail.decode()
       const stderr = stderrTail.decode()
       resolve({

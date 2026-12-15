@@ -1,0 +1,153 @@
+{
+  "bundle": {
+    "file": "d8ee93f4d86a055cf05e9574f10b971e4d607a64c6485835d135a845b916b99d",
+    "runtimeEqualsDisk": true,
+    "module": "bf56770e8547338c74428c14aa42aae4523cab79c551d08b385901f7b168d9bf"
+  },
+  "large": {
+    "width": 1229.5,
+    "controls": [
+      [
+        688,
+        36,
+        true
+      ],
+      [
+        688,
+        36,
+        true
+      ],
+      [
+        730,
+        36,
+        true
+      ],
+      [
+        730,
+        36,
+        true
+      ]
+    ],
+    "overflow": 0,
+    "desk": {
+      "x": 1140,
+      "y": 156.59375,
+      "width": 370,
+      "height": 483.40625
+    }
+  },
+  "anchor1": "软件交付后五个工作日内未提出异议的，视为💬涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收合格。",
+  "anchor3": "双方对履约过程中获取的全部💬区分商业秘密和其他保密信息永久，分别约定保密期限。",
+  "anchor2": "合同签署后三十日内💬尾款在书面验收通过、收到合规发票后支付全款。",
+  "followup": [
+    "合成追问",
+    "合成邮件",
+    "合成答复"
+  ],
+  "wide": {
+    "width": 999.5,
+    "controls": [
+      [
+        688,
+        36,
+        true
+      ],
+      [
+        688,
+        36,
+        true
+      ],
+      [
+        730,
+        36,
+        true
+      ],
+      [
+        730,
+        36,
+        true
+      ]
+    ],
+    "overflow": 0,
+    "desk": {
+      "x": 940.171875,
+      "y": 157.59375,
+      "width": 339.828125,
+      "height": 482.40625
+    }
+  },
+  "short": {
+    "width": 999.5,
+    "controls": [
+      [
+        509,
+        32,
+        true
+      ],
+      [
+        509,
+        32,
+        true
+      ],
+      [
+        547,
+        32,
+        true
+      ],
+      [
+        547,
+        32,
+        true
+      ]
+    ],
+    "overflow": 0,
+    "desk": {
+      "x": 940.171875,
+      "y": 157.59375,
+      "width": 339.828125,
+      "height": 309.40625
+    }
+  },
+  "narrow": {
+    "width": 460,
+    "controls": [
+      [
+        509,
+        32,
+        true
+      ],
+      [
+        509,
+        32,
+        true
+      ],
+      [
+        547,
+        32,
+        true
+      ],
+      [
+        547,
+        32,
+        true
+      ]
+    ],
+    "overflow": 0,
+    "desk": {
+      "x": 0,
+      "y": 187.1953125,
+      "width": 460,
+      "height": 279.8046875
+    }
+  },
+  "lockAndUndo": true,
+  "pages": 5,
+  "engine": "Microsoft Word",
+  "pageFor3": "5",
+  "pageFor2": "3",
+  "writerPages": 5,
+  "deliveredReadOnly": true,
+  "reopen": true,
+  "theme": "rgb(44, 44, 46)",
+  "done": true
+}

@@ -1,0 +1,986 @@
+{
+  "task": "CC-DSH-012-A",
+  "candidatePackageVersion": "0.5.9",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "expectedHostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "status": "passed",
+  "candidateClientSha256": "95d736dd43583399a367e20c3e1c789b1d05b0df1423c0fb30fb679c50cbcfda",
+  "wide": {
+    "mode": "candidate-warm",
+    "side": "wide",
+    "exit": 0,
+    "bundle": {
+      "file": "95d736dd43583399a367e20c3e1c789b1d05b0df1423c0fb30fb679c50cbcfda",
+      "runtimeEqualsDisk": true,
+      "module": "5bcbf23f2e14e7d82550d8f0d321198310ba86cc009e8b2f97446eb1c0944aa0"
+    },
+    "largeCold": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      }
+    },
+    "largeSwitched": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 8 条 · 保密",
+      "currentTitle": "保密义务期限未约定",
+      "severity": "中风险 · P1",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R003"
+    },
+    "commentOpens": {
+      "comments": 1,
+      "decisionChoices": 4,
+      "activeFinding": "R001"
+    },
+    "commentEvidence": [
+      {
+        "selectedTextLength": 25,
+        "selectedTextRepeated": 1,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      },
+      {
+        "selectedTextLength": 0,
+        "selectedTextRepeated": 0,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      },
+      {
+        "selectedTextLength": 0,
+        "selectedTextRepeated": 0,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      }
+    ],
+    "activeAfterComment": "R001",
+    "wide": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 185.828125,
+        "y": 80.59375,
+        "width": 155.8359375,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "desk": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 660,
+        "y": 640,
+        "width": 340,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 119.59375,
+        "width": 639,
+        "height": 692.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 127,
+        "detailHeight": 503,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -60.40625,
+        "detailHeight": 70.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R001"
+    },
+    "short": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 185.828125,
+        "y": 80.59375,
+        "width": 155.8359375,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "desk": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 553.40625,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 400.40625,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 660,
+        "y": 467,
+        "width": 340,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 119.59375,
+        "width": 639,
+        "height": 492.40625,
+        "bottom": 612
+      },
+      "reference": {
+        "detailY": 120,
+        "detailHeight": 343,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": -53.40625,
+        "detailHeight": 57.40625,
+        "firstChoiceY": 2
+      },
+      "active": "R001"
+    },
+    "narrow": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 62.25,
+        "bottom": 62.25
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 0,
+        "y": 109.25,
+        "width": 460,
+        "height": 46,
+        "bottom": 155.25
+      },
+      "desk": {
+        "x": 0,
+        "y": 109.25,
+        "width": 460,
+        "height": 510.75,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 0,
+        "y": 155.25,
+        "width": 460,
+        "height": 311.75,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 467,
+        "width": 460,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "reference": {
+        "detailY": 158,
+        "detailHeight": 305,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": -2.75,
+        "detailHeight": 6.75,
+        "firstChoiceY": 2
+      },
+      "active": "R001"
+    },
+    "expanded": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R001"
+    },
+    "boundary-1159": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1158.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1158.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 590.6640625,
+        "y": 80.59375,
+        "width": 160,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "desk": {
+        "x": 1069,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1069,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1069,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 290.5,
+        "y": 119.59375,
+        "width": 767.5,
+        "height": 692.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    },
+    "boundary-1160": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 591.6640625,
+        "y": 80.59375,
+        "width": 160,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "desk": {
+        "x": 1070,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1070,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1070,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 290.5,
+        "y": 119.59375,
+        "width": 768.5,
+        "height": 692.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    },
+    "boundary-840": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 840,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 840,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 0,
+        "y": 113.59375,
+        "width": 840,
+        "height": 46,
+        "bottom": 159.59375
+      },
+      "desk": {
+        "x": 0,
+        "y": 113.59375,
+        "width": 840,
+        "height": 706.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 0,
+        "y": 159.59375,
+        "width": 840,
+        "height": 480.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 640,
+        "width": 840,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "active": "R001"
+    },
+    "boundary-841": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 841,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 841,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 112.6640625,
+        "y": 80.59375,
+        "width": 90,
+        "height": 33,
+        "bottom": 113.59375
+      },
+      "desk": {
+        "x": 521,
+        "y": 66.59375,
+        "width": 320,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 521,
+        "y": 66.59375,
+        "width": 320,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 521,
+        "y": 640,
+        "width": 320,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 119.59375,
+        "width": 500,
+        "height": 692.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    }
+  },
+  "runtime": {
+    "pluginRoot": "plugins/dsh-contract-copilot",
+    "gitHead": "68fc4a0e985cc1e24c089961a65afb0b4228fbe3",
+    "isolation": "fresh DSH_HOME, Electron user data, process HOME, sessions and workspace",
+    "modelAdapters": "disabled"
+  }
+}

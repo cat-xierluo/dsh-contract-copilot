@@ -1,6 +1,7 @@
 /** Host workbench tests: validation, persistence, routes, SSE, and downloads. */
 
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -14,12 +15,15 @@ import {
   handleWorkbenchRpc,
   registerHostApi,
   workbenchDownloadResponse,
+  workbenchPagesResponse,
   workbenchEventsResponse,
+  workbenchImportResponse,
   workbenchRpcResponse,
 } from '../src/host-api.ts'
 import { SessionStore } from '../src/session.ts'
+import { wordEngineAssets, wordEngineRoutePath } from '../src/word-engine-assets.ts'
 import type { DocumentView } from '../src/workbench-protocol.ts'
-import { WORKBENCH_DOWNLOAD_PATH, WORKBENCH_EVENTS_PATH, WORKBENCH_RPC_CHANNEL, WORKBENCH_RPC_ENDPOINTS, WORKBENCH_RPC_PREFIX } from '../src/workbench-protocol.ts'
+import { WORKBENCH_PAGES_PATH, WORKBENCH_CONTEXT_IMAGE_PATH, WORKBENCH_DOWNLOAD_PATH, WORKBENCH_EVENTS_PATH, WORKBENCH_IMPORT_PATH, WORKBENCH_RPC_CHANNEL, WORKBENCH_RPC_ENDPOINTS, WORKBENCH_RPC_PREFIX } from '../src/workbench-protocol.ts'
 
 let root: string
 let store: SessionStore
@@ -100,6 +104,19 @@ describe('handleWorkbenchRpc', () => {
       fields: { partyRole: '甲方' },
     })).resolves.toEqual({ ok: true, value: { ok: true } })
     expect(store.get(session.id)?.pendingAnswers).toEqual({ partyRole: '甲方' })
+  })
+
+  it('记录列表携带客户与代表立场，供同名合同辨认', async () => {
+    const session = store.create(path.join(root, '采购合同.docx'), '采购合同')
+    session.intake = {
+      clientName: '海泽数字（示例）', partyRole: '甲方', reviewPurpose: '签约前把关',
+      reviewIntensity: '常规', editPolicy: 'revise-first',
+      reviewer: { author: '合成审查人', organization: '合成机构' },
+    }
+    store.save(session)
+    await expect(handleWorkbenchRpc(config, store, 'state', {})).resolves.toMatchObject({
+      ok: true, value: { sessions: [{ id: session.id, clientName: '海泽数字（示例）', partyRole: '甲方' }] },
+    })
   })
 
   it('逐项批准计划并返回稳定的领域错误码', async () => {
@@ -189,19 +206,48 @@ describe('Connection registration', () => {
     registerHostApi(ctx, config, store, {} as ContractAgentCoordinator)
 
     expect(inject).toHaveBeenCalledWith(['connection', 'webServer'], expect.any(Function))
-    expect(register).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 2)
-    expect(effect).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 2)
+    expect(register).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 5 + wordEngineAssets().length)
+    expect(effect).toHaveBeenCalledTimes(WORKBENCH_RPC_ENDPOINTS.length + 5 + wordEngineAssets().length)
     expect(register.mock.calls.map(([route]) => route.path)).toEqual([
       ...WORKBENCH_RPC_ENDPOINTS.map(endpoint => `${WORKBENCH_RPC_CHANNEL}/${WORKBENCH_RPC_PREFIX}${endpoint}`),
       WORKBENCH_EVENTS_PATH,
       WORKBENCH_DOWNLOAD_PATH,
+      WORKBENCH_PAGES_PATH,
+      WORKBENCH_IMPORT_PATH,
+      ...wordEngineAssets().map(wordEngineRoutePath),
+      WORKBENCH_CONTEXT_IMAGE_PATH,
     ])
+    for (const path of wordEngineAssets().map(wordEngineRoutePath)) {
+      expect(register).toHaveBeenCalledWith(expect.objectContaining({ path, requestBody: 'buffered', methods: ['GET', 'HEAD'] }))
+    }
+    for (const path of [WORKBENCH_IMPORT_PATH, WORKBENCH_CONTEXT_IMAGE_PATH]) {
+      expect(register).toHaveBeenCalledWith(expect.objectContaining({ path, requestBody: 'streaming', methods: ['POST'] }))
+    }
   })
 
   it('workbench.enabled=false 时不等待 Connection', () => {
     const inject = vi.fn()
     registerHostApi({ inject } as unknown as Context, { ...config, workbench: { enabled: false } }, store)
     expect(inject).not.toHaveBeenCalled()
+  })
+})
+
+describe('native page requests', () => {
+  it('requires an explicit POST, an existing object and the correct record version', async () => {
+    const url = new URL('http://dsh.test' + WORKBENCH_PAGES_PATH)
+    url.searchParams.set('engine', 'word')
+    const session = store.create('/unused/file.docx', '合成页面核对', { sourceHash: 'test', settings: {}, excerpt: '' })
+    url.searchParams.set('sessionId', session.id)
+    url.searchParams.set('kind', 'source')
+    url.searchParams.set('version', 'stale')
+    expect((await workbenchPagesResponse(new Request(url), store)).status).toBe(400)
+    expect((await workbenchPagesResponse(new Request(url, { method: 'POST' }), store)).status).toBe(400)
+    const req = () => new Request(url, { method: 'POST', headers: { 'x-contract-preview': '1' } })
+    expect((await workbenchPagesResponse(req(), store)).status).toBe(409)
+    url.searchParams.set('version', session.updatedAt)
+    url.searchParams.set('kind', 'draft-reviewed')
+    url.searchParams.set('draftId', 'wrong')
+    expect((await workbenchPagesResponse(req(), store)).status).toBe(409)
   })
 })
 
@@ -262,10 +308,70 @@ describe('authenticated Fetch handlers', () => {
     expect(head.status).toBe(200)
     expect(head.body).toBeNull()
   })
+
+  it('下载带同版摘要时放行，错版摘要返回 409', async () => {
+    const contract = path.join(root, 'digest.docx')
+    writeFileSync(contract, 'docx-bytes-v1')
+    const session = store.create(contract, 'digest')
+    const digest = createHash('sha256').update('docx-bytes-v1').digest('hex')
+    const url = (expected: string) => {
+      const target = new URL(`http://dsh.test${WORKBENCH_DOWNLOAD_PATH}`)
+      target.search = new URLSearchParams({ sessionId: session.id, kind: 'source', documentSha256: expected }).toString()
+      return target
+    }
+    const same = workbenchDownloadResponse(new Request(url(digest)), store)
+    expect(same.status).toBe(200)
+    await expect(same.text()).resolves.toBe('docx-bytes-v1')
+    expect(workbenchDownloadResponse(new Request(url('0'.repeat(64))), store).status).toBe(409)
+    expect(workbenchDownloadResponse(new Request(url('0'.repeat(64)), { method: 'HEAD' }), store).status).toBe(409)
+    // 磁盘换版后旧摘要不再放行，未带摘要的旧客户端仍按原行为下载。
+    writeFileSync(contract, 'docx-bytes-v2')
+    expect(workbenchDownloadResponse(new Request(url(digest)), store).status).toBe(409)
+    const legacy = new URL(url(digest))
+    legacy.searchParams.delete('documentSha256')
+    expect(workbenchDownloadResponse(new Request(legacy), store).status).toBe(200)
+  })
 })
 
 describe('record management and document availability', () => {
   const idleCoordinator = { isBusy: () => false } as unknown as ContractAgentCoordinator
+  it('rejects a write addressed to another Host before changing the record', async () => {
+    const a = store.create(path.join(root, 'a.docx'), 'a')
+    await expect(handleWorkbenchRpc(config, store, 'remove',
+      { sessionId: a.id, expectedUpdatedAt: a.updatedAt, expectedHostId: 'another-host' }, idleCoordinator))
+      .resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/host-mismatch' } })
+    expect(store.get(a.id)).toBeDefined()
+    store.remove(a.id, a.updatedAt)
+    await expect(handleWorkbenchRpc(config, store, 'restore',
+      { sessionId: a.id, expectedHostId: 'another-host' }))
+      .resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/host-mismatch' } })
+    expect(store.get(a.id)).toBeUndefined()
+    await expect(handleWorkbenchRpc(config, store, 'restore',
+      { sessionId: a.id, expectedHostId: store.instanceId })).resolves.toMatchObject({ ok: true })
+    expect(store.get(a.id)).toBeDefined()
+  })
+  it('rejects a DOCX import addressed to another Host before staging bytes', async () => {
+    const response = await workbenchImportResponse(new Request('http://dsh.test/import', {
+      method: 'POST', headers: { 'x-cc-expected-host': 'another-host' }, body: 'synthetic',
+    }), config, store)
+    expect(response.status).toBe(409)
+    await expect(response.json()).resolves.toMatchObject({ ok: false, error: { code: 'HOST_MISMATCH' } })
+  })
+  it('does not serve another Host’s record or original DOCX even when its ID exists here', async () => {
+    const contract = path.join(root, 'other.docx')
+    writeFileSync(contract, 'synthetic other Host bytes')
+    const a = store.create(contract, 'same-id')
+    const expectedHostId = new SessionStore(path.join(root, 'other-host')).instanceId
+    for (const endpoint of ['detail', 'document']) {
+      await expect(handleWorkbenchRpc(config, store, endpoint, { sessionId: a.id, expectedHostId }))
+        .resolves.toMatchObject({ ok: false, error: { code: 'contract-copilot/host-mismatch' } })
+    }
+    const url = new URL(`http://dsh.test${WORKBENCH_DOWNLOAD_PATH}`)
+    url.search = new URLSearchParams({ sessionId: a.id, kind: 'source', expectedHostId }).toString()
+    expect(workbenchDownloadResponse(new Request(url), store).status).toBe(409)
+    url.searchParams.set('expectedHostId', store.instanceId)
+    await expect(workbenchDownloadResponse(new Request(url), store).text()).resolves.toBe('synthetic other Host bytes')
+  })
   it('removes/restores the named record and broadcasts deletion snapshots', async () => {
     const a = store.create(path.join(root, 'a.docx'), 'a')
     const b = store.create(path.join(root, 'b.docx'), 'b')

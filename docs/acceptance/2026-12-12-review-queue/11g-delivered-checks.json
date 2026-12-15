@@ -1,0 +1,14 @@
+{
+  "delivered": {
+    "cards": 1,
+    "choices": 0,
+    "readonly": 1,
+    "queue": false,
+    "details": [
+      "已复核的条款",
+      "对方改稿后复审",
+      "本轮已确认的审查设置"
+    ],
+    "decisionText": "✓ 按建议处理等级 P1"
+  }
+}

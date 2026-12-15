@@ -6,17 +6,26 @@ import type {
   ContractSession,
   DecisionOption,
   FindingDisposition,
+  FindingFollowup,
+  ReviewRoundSource,
   HistoryEntry,
   PlanReview,
+  ReviewDraft,
+  ReviewPreflight,
   SessionState,
 } from './session-types.ts'
+import type { FindingEvidence, ReviewClient, ReviewClientInput, ReviewContextInput, ReviewContextSnapshot, ReviewRule, SaveReviewedRuleInput, SaveReviewRuleInput } from './review-context-types.ts'
+import type { ReviewExperienceDecision, ReviewExperienceResult } from './review-experience-types.ts'
 
 /** Connection's authenticated shared channel, with plugin-owned exact endpoints. */
 export const WORKBENCH_RPC_CHANNEL = '/api'
 export const WORKBENCH_RPC_PREFIX = 'contract-copilot.'
 export const WORKBENCH_RPC_ENDPOINTS = [
   'state', 'detail', 'document', 'answers', 'approve', 'run-analysis',
-  'run-delivery', 'cancel', 'start', 'recheck', 'remove', 'restore',
+  'run-delivery', 'cancel', 'start', 'recheck', 'remove', 'restore', 'render-draft',
+  'review-rules', 'save-review-rule', 'review-clients', 'create-review-client', 'save-reviewed-rule',
+  'save-finding-followup', 'start-followup-review',
+  'review-experience', 'decide-review-experience',
 ] as const
 
 /** Authenticated exact Fetch route for SessionStore change events. */
@@ -24,6 +33,13 @@ export const WORKBENCH_EVENTS_PATH = '/api/contract-copilot.events'
 
 /** Authenticated exact Fetch route for source and delivery DOCX files. */
 export const WORKBENCH_DOWNLOAD_PATH = '/api/contract-copilot.download'
+export const WORKBENCH_PAGES_PATH = '/api/contract-copilot.pages'
+export const WORKBENCH_IMPORT_PATH = '/api/contract-copilot.import-docx'
+export const WORKBENCH_CONTEXT_IMAGE_PATH = '/api/contract-copilot.read-context-image'
+
+/** Same-origin static prefix for the lazily loaded Word engine and its assets. */
+export const WORKBENCH_ENGINE_PATH = '/api/contract-copilot.engine/'
+export const MAX_CONTRACT_BYTES = 8 * 1024 * 1024
 
 /** JSON operations exposed to the browser workbench. */
 export type WorkbenchRpcEndpoint = (typeof WORKBENCH_RPC_ENDPOINTS)[number]
@@ -35,6 +51,9 @@ export interface SessionBrief {
   readonly state: SessionState
   readonly updatedAt: string
   readonly automationStatus?: AutomationState['status']
+  readonly supplementalReview?: true
+  readonly clientName?: string
+  readonly partyRole?: string
 }
 
 /** Authenticated state response. */
@@ -57,6 +76,9 @@ export interface SessionView {
   readonly intake?: ContractSession['intake']
   readonly intakeMissing?: DecisionOption[]
   readonly planReview?: PlanReview
+  readonly preflight?: ReviewPreflight
+  readonly reviewContext?: ReviewContextSnapshot
+  readonly draft?: Omit<ReviewDraft, 'reviewedDocx' | 'reportDocx' | 'hashes'>
   readonly automation?: AutomationState
   readonly outputs: ApplyOutputs
   readonly updatedAt: string
@@ -67,6 +89,10 @@ export interface SessionView {
 export interface SessionDetail {
   readonly session: SessionView
   readonly findings: Array<Record<string, unknown>>
+  readonly findingEvidence?: Readonly<Record<string, FindingEvidence>>
+  readonly suggestedQuestions?: Readonly<Record<string, string>>
+  readonly findingFollowups?: readonly (FindingFollowup & { readonly roundId?: string })[]
+  readonly roundSource?: ReviewRoundSource
 }
 
 /**
@@ -126,6 +152,9 @@ export interface DocumentView {
   readonly comments: DocComment[]
   readonly reviewedDocx?: string
   readonly reportDocx?: string
+  readonly variant?: 'source' | 'draft' | 'reviewed'
+  readonly draftId?: string
+  readonly documentSha256?: string
 }
 
 /** Result of starting a review from the workbench. */
@@ -166,7 +195,35 @@ export interface AgentDispatchResult {
 }
 
 /** Endpoint payload and result pairs used by both Host and Client adapters. */
+export interface FollowupTarget {
+  readonly sessionId: string
+  readonly findingId: string
+  readonly sourcePlanHash: string
+  readonly generation: number
+  readonly expectedRevision: number
+}
+
+export interface SaveFindingFollowupRequest extends FollowupTarget {
+  readonly question: string
+  readonly answer?: { readonly source: string; readonly text: string; readonly confirmed: true }
+}
+
+export interface FollowupReviewResult {
+  readonly sessionId: string
+  readonly started: boolean
+  readonly retryAvailable?: true
+}
+
 export interface WorkbenchRpcMap {
+  readonly 'review-experience': { readonly input: { readonly sessionId: string; readonly approvedPlanHash: string }; readonly output: ReviewExperienceResult }
+  readonly 'decide-review-experience': { readonly input: ReviewExperienceDecision; readonly output: ReviewExperienceResult }
+  readonly 'save-finding-followup': { readonly input: SaveFindingFollowupRequest; readonly output: FindingFollowup }
+  readonly 'start-followup-review': { readonly input: FollowupTarget; readonly output: FollowupReviewResult }
+  readonly 'review-clients': { readonly input: Record<string, never>; readonly output: readonly ReviewClient[] }
+  readonly 'create-review-client': { readonly input: ReviewClientInput; readonly output: ReviewClient }
+  readonly 'save-reviewed-rule': { readonly input: SaveReviewedRuleInput; readonly output: ReviewRule }
+  readonly 'review-rules': { readonly input: Record<string, never>; readonly output: readonly ReviewRule[] }
+  readonly 'save-review-rule': { readonly input: SaveReviewRuleInput; readonly output: ReviewRule }
   readonly remove: {
     readonly input: { readonly sessionId: string; readonly expectedUpdatedAt: string }
     readonly output: WorkbenchState
@@ -177,7 +234,7 @@ export interface WorkbenchRpcMap {
   }
   readonly state: { readonly input: Record<string, never>; readonly output: WorkbenchState }
   readonly detail: { readonly input: { readonly sessionId: string }; readonly output: SessionDetail }
-  readonly document: { readonly input: { readonly sessionId: string }; readonly output: DocumentView }
+  readonly document: { readonly input: { readonly sessionId: string; readonly source?: boolean }; readonly output: DocumentView }
   readonly answers: {
     readonly input: { readonly sessionId: string; readonly fields: Record<string, string> }
     readonly output: { readonly ok: true }
@@ -186,13 +243,26 @@ export interface WorkbenchRpcMap {
     readonly input: {
       readonly sessionId: string
       readonly sourcePlanHash: string
+      readonly draftId?: string
       readonly decisions: FindingDecisionRequest[]
     }
     readonly output: ApprovePlanResult
   }
   readonly 'run-analysis': {
-    readonly input: { readonly sessionId: string }
+    readonly input: {
+      readonly sessionId: string
+      readonly setup?: {
+        readonly expectedUpdatedAt: string
+        readonly sourceHash: string
+        readonly fields: Record<string, string>
+        readonly context?: ReviewContextInput
+      }
+    }
     readonly output: AgentDispatchResult
+  }
+  readonly 'render-draft': {
+    readonly input: { readonly sessionId: string; readonly sourcePlanHash: string }
+    readonly output: { readonly accepted: true }
   }
   readonly 'run-delivery': {
     readonly input: { readonly sessionId: string }

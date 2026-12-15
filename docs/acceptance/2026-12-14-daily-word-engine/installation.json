@@ -1,0 +1,23 @@
+{
+  "profile": "desktop",
+  "plugin": "@cat-xierluo/dsh-contract-copilot",
+  "version": "0.6.0",
+  "candidate": "07d0a0e9660e40769df6e8e66633e66fd2a0536c",
+  "clientSha256": "1fa263b1147d527131da7ac74f5eefcf009f10051a61d7490c52c4304aacaee7",
+  "hostIndexSha256": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+  "hostApiSha256": "dd62d3ade7b4cc7616d5fbf67dce0ab5b1e4659d45e3997b0b79fa635d3d40a1",
+  "engineIndexSha256": "51bc9fa8f4696f85e9c1eb76720deb74ac75632e8f5089d8332330170f633299",
+  "engineWasmSha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a",
+  "engineFiles": 14,
+  "otherScopedLinksUnchanged": 11,
+  "profileFilesChanged": [
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "changed": [
+    "desktop/package.json: contract link",
+    "desktop/pnpm-lock.yaml: contract link",
+    "desktop/node_modules: contract link",
+    "release dir: 0.6.0-07d0a0e9"
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "codeCandidate": "fea97d7669e47613b30d374e96d438ad2a20b611",
+  "word": {
+    "host": "synthetic browser shell, actual compiled client and DOCX",
+    "clientSha256": "bffddb8d7499bc9e6e514a5985155c4dff78de2cba3d3d59d440e57fa74307be",
+    "checks": {
+      "wideRisk": true,
+      "narrowKeyboardRisk": true,
+      "ambiguousNoJump": true,
+      "containerResize": true,
+      "closeFocus": true,
+      "errors": []
+    },
+    "focusedTests": 120
+  },
+  "pdf": {
+    "host": "isolated native DeepSeek Harness 0.2.2-rc.5",
+    "clientSha256": "29bb91b59b7b0c8128519864b4487de6ba81b8fea9683bfec5358f645b79d985",
+    "checks": {
+      "originalPdfSha256": "0e6202a54b013964d1c99565ffdb67a68eee2685444f1a1a00fdd76f2bb9f96c",
+      "replacementPdfSha256": "09571f3985d18c46242b3e27736508fbdbb47f9c091efe8acdf77669c1d78a46",
+      "oldPage": 2,
+      "otherCasePage": 1,
+      "oldPageImageSha256": "93a8cc2af9e6fba623cae54bdd91f5599ef94bbe004ad97d549c5b69c570f9f7",
+      "otherCasePageImageSha256": "17c1be3783a3e0b4e2f5a5f2c7e964f79618d7f2cec69bb4aab131da27d8c64f",
+      "otherCaseListsOnlyOwnVersion": true,
+      "reopenedOldPageAfterReplacement": true,
+      "copiedCaseCannotListOriginalReferences": true,
+      "ledgersUnchanged": true,
+      "reopenedOldPageAfterRestart": true
+    },
+    "sharedWidthControlVerified": true,
+    "separateScannedSummonsOcr": "FAILED: unreadable scan in parity fixture",
+    "focusedMaterialTests": 35,
+    "focusedUiAndVersionScenarios": 3
+  },
+  "kit": {
+    "focusedTests": 79
+  },
+  "wordNative": {
+    "host": "Official DeepSeek Harness 0.2.2-rc.5 in an isolated parallel native window",
+    "dailyProfile": "Verified in a separate daily Desktop run, recorded in wordDailyDesktop.",
+    "baseCommit": "9b0db7619c3e37860365c9a169c69b42d2526e2f",
+    "clientSha256": "527533ec96dc0e921aca7466d216ef17bc293e21f77cc5439bd67615a55cfb96",
+    "fixture": {
+      "original": "84569c43ec0766d70785bc317c77c766a523e4cda574af16ee3e20cb4651dc8a",
+      "revised": "d01abe9d1b61dd1a4b72a75ccb611390ef7c7372ad63a09f7562de90f3843229",
+      "comment": true,
+      "insertion": true,
+      "deletion": true
+    },
+    "checkedRendererViewportCssPx": [
+      [
+        1510,
+        880
+      ],
+      [
+        790,
+        660
+      ],
+      [
+        460,
+        520
+      ]
+    ],
+    "checks": {
+      "draft": {
+        "insertion": true,
+        "deletion": true,
+        "comment": true
+      },
+      "wideRisk": true,
+      "originalDraftSwitch": true,
+      "switchVisibleAfterJump": true,
+      "narrow": {
+        "riskFocus": true,
+        "switchBack": true,
+        "reader": 757,
+        "rendered": 757,
+        "scroll": 757,
+        "viewport": 790
+      },
+      "short": {
+        "fit": {
+          "viewport": 460,
+          "height": 520,
+          "reader": 427,
+          "rendered": 427,
+          "scroll": 427,
+          "scale": 0.523284
+        },
+        "actual": {
+          "viewport": 460,
+          "height": 520,
+          "reader": 427,
+          "rendered": 816,
+          "scroll": 816,
+          "scale": 1
+        },
+        "afterSwitch": {
+          "viewport": 460,
+          "height": 520,
+          "reader": 427,
+          "rendered": 816,
+          "scroll": 816,
+          "scale": 1
+        }
+      },
+      "draftOutputs": true,
+      "returnToExactFinding": true,
+      "staleRoundShowsLocalNotice": true,
+      "settingsOrder": true,
+      "commentOpened": true
+    },
+    "regression": {
+      "node": "24.14.0",
+      "specsPassed": 24,
+      "testsPassed": 403
+    }
+  },
+  "wordDailyDesktop": {
+    "date": "2026-12-09",
+    "app": "DeepSeek Harness 0.2.2-rc.5",
+    "profile": "desktop",
+    "install": {
+      "profile": "desktop",
+      "plugin": "@cat-xierluo/dsh-contract-copilot",
+      "version": "0.5.5",
+      "candidate": "007fefcb2e8b15b0adbf5e682d0f5543b4fdf3c7",
+      "clientSha256": "527533ec96dc0e921aca7466d216ef17bc293e21f77cc5439bd67615a55cfb96",
+      "hostSha256": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "otherScopedLinksUnchanged": 10,
+      "changed": [
+        "desktop/package.json: contract bundle and link",
+        "desktop/pnpm-lock.yaml: contract link",
+        "desktop/node_modules: contract link"
+      ]
+    },
+    "genuineAnalysisAndDelivery": true,
+    "fixtureOrigin": "Regenerated from the original synthetic fixture generator recovered from the previous run; same text and parties, fresh DOCX bytes",
+    "cases": [
+      {
+        "name": "第一单-合成软件采购",
+        "attempts": [
+          {
+            "state": "delivered",
+            "draftState": "ready"
+          }
+        ],
+        "sourceHash": "59262d91820ad7ed9a0bdbc2798ede9f148fe040189af8a1451d788f9e0b6411",
+        "state": "delivered",
+        "automationStatus": "delivered",
+        "history": [
+          {
+            "tool": "contract_copilot_intake",
+            "from": "created",
+            "to": "intake_done"
+          },
+          {
+            "tool": "contract_copilot_analyze",
+            "from": "intake_done",
+            "to": "plan_ready"
+          },
+          {
+            "tool": "contract_copilot_apply",
+            "from": "plan_ready",
+            "to": "applying"
+          },
+          {
+            "tool": "contract_copilot_apply",
+            "from": "applying",
+            "to": "applied"
+          },
+          {
+            "tool": "contract_copilot_finalize",
+            "from": "applied",
+            "to": "delivered"
+          }
+        ],
+        "reviewState": "approved",
+        "referencedRuleRevisions": {},
+        "decisionCount": 9,
+        "draftState": "ready",
+        "stats": {
+          "applied": 6,
+          "failed": 0,
+          "skipped": 0,
+          "reportOnly": 3
+        },
+        "selectedRules": [],
+        "draft": {
+          "reviewed": {
+            "sha256": "17a84ad069ad7503d06bc2c64b58583e30ab3f9d98ad219f52f82ee45f2ff764",
+            "bytes": 47211,
+            "insertions": 2,
+            "deletions": 1,
+            "comments": 6,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          },
+          "report": {
+            "sha256": "583fda6205be438a98994511fdc9667ee235b65f0a97fad39559a3b690262709",
+            "bytes": 12529,
+            "insertions": 0,
+            "deletions": 0,
+            "comments": 0,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          }
+        },
+        "formal": {
+          "reviewed": {
+            "sha256": "1ad6cada9ebf6fe57a864d3270720c5002a0347b9b467b77033127c5b0d01105",
+            "bytes": 47222,
+            "insertions": 2,
+            "deletions": 1,
+            "comments": 6,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          },
+          "report": {
+            "sha256": "0e2085c8c7a75f922428db365fe6afdb02617d1eb788222330eb517a80816cac",
+            "bytes": 12534,
+            "insertions": 0,
+            "deletions": 0,
+            "comments": 0,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          }
+        }
+      },
+      {
+        "name": "第二单-合成软件采购",
+        "attempts": [
+          {
+            "state": "plan_ready",
+            "draftState": "failed",
+            "draftMessage": "审查稿未通过完整性检查，请补齐计划依据后重新分析。"
+          },
+          {
+            "state": "delivered",
+            "draftState": "ready"
+          }
+        ],
+        "sourceHash": "11ba07bc691bf3024183f484c9782a3df5a8f9778b394ed2d0b1cab55d9f3e6d",
+        "state": "delivered",
+        "automationStatus": "delivered",
+        "history": [
+          {
+            "tool": "contract_copilot_intake",
+            "from": "created",
+            "to": "intake_done"
+          },
+          {
+            "tool": "contract_copilot_analyze",
+            "from": "intake_done",
+            "to": "plan_ready"
+          },
+          {
+            "tool": "contract_copilot_apply",
+            "from": "plan_ready",
+            "to": "applying"
+          },
+          {
+            "tool": "contract_copilot_apply",
+            "from": "applying",
+            "to": "applied"
+          },
+          {
+            "tool": "contract_copilot_finalize",
+            "from": "applied",
+            "to": "delivered"
+          }
+        ],
+        "reviewState": "approved",
+        "referencedRuleRevisions": {
+          "R003": [
+            1
+          ]
+        },
+        "decisionCount": 4,
+        "draftState": "ready",
+        "stats": {
+          "applied": 2,
+          "failed": 0,
+          "skipped": 0,
+          "reportOnly": 2
+        },
+        "selectedRules": [
+          {
+            "name": "软件验收标准（Desktop 验收）",
+            "revision": 1
+          }
+        ],
+        "draft": {
+          "reviewed": {
+            "sha256": "7fea2428b417a31c32b23bf95d575dc2466a5506fd9b23390ed78ce8d962ef93",
+            "bytes": 46372,
+            "insertions": 3,
+            "deletions": 2,
+            "comments": 2,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          },
+          "report": {
+            "sha256": "1246dfe6eeaa21782568f213bb4a8f7f95f6aef0b205d95fa7cdd6b58bc28053",
+            "bytes": 9184,
+            "insertions": 0,
+            "deletions": 0,
+            "comments": 0,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          }
+        },
+        "formal": {
+          "reviewed": {
+            "sha256": "e13a8944403c2b8ee0dd1da50f9a8a9658132beff52d4b353906c7c6cf5f992b",
+            "bytes": 46375,
+            "insertions": 3,
+            "deletions": 2,
+            "comments": 2,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          },
+          "report": {
+            "sha256": "80a4ef1917d86982b6943a3ae4131f43c0b276b0aad325f6e8f51f275933e0b0",
+            "bytes": 9190,
+            "insertions": 0,
+            "deletions": 0,
+            "comments": 0,
+            "mentionsTestReport": true,
+            "containsInternalMailLabel": false
+          }
+        }
+      }
+    ],
+    "checks": {
+      "nativeOpenDialog": true,
+      "hotLoadedInExistingWindow": true,
+      "riskToOriginalAndBackToDraftOnBothCases": true,
+      "firstConfirmedMailVisibleAtR003": true,
+      "firstRuleExplicitlyConfirmed": true,
+      "recommendationHiddenForOtherSideOrUnlinkedClient": true,
+      "ruleDefaultUnchecked": true,
+      "secondRuleManuallySelectedAndReferenced": true,
+      "bothFormalLinksVisible": true
+    },
+    "secondInitialFailure": {
+      "rendererExitCode": 1,
+      "placeholderCount": 34,
+      "threshold": 10,
+      "recheckedInIsolatedReplay": true
+    }
+  },
+  "analysisFieldDailyDesktop": {
+    "date": "2026-12-09",
+    "host": "DeepSeek Harness 0.2.2-rc.5 daily desktop",
+    "install": {
+      "profile": "desktop",
+      "plugin": "@cat-xierluo/dsh-contract-copilot",
+      "version": "0.5.6",
+      "candidate": "aaed199f0c7ccea86d26a7fff268e54593d097d8",
+      "clientSha256": "edacc92ea6e7f20a76587f92f76c59e61acd575a015f8a93bdb53e4ec0ae39c4",
+      "hostSha256": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "otherScopedLinksUnchanged": 10,
+      "changed": [
+        "desktop/package.json: contract link, existing bundle retained",
+        "desktop/pnpm-lock.yaml: contract link",
+        "desktop/node_modules: contract link"
+      ]
+    },
+    "analysisModuleSha256": "1b49e46533f228ad265619db7c630a8f01143100da0d32d3c1bbe3a1c59fbd51",
+    "analysisCoordinatorModuleSha256": "6efa2274ebf0e861038deaa7f0d96f1ec4400f57d97071f42af612d9c5a44cbc",
+    "analysisAndDeliveryShareHostModuleBytes": true,
+    "daily": {
+      "oldAnalysisPromptCount": 1,
+      "newAnalysisPromptCount": 1,
+      "newPromptMatched": true,
+      "ordinaryBusinessFocus": true,
+      "state": "delivered",
+      "automation": "delivered",
+      "draftStatus": "ready",
+      "eventReceipts": [
+        {
+          "result": "accepted",
+          "seq": 26,
+          "type": "tool/result"
+        }
+      ],
+      "reviewedDocx": {
+        "bytes": 48125,
+        "sha256": "658f95b6bfd637e0017576e547b8dfaa5bd33ce5d4cf7b2a07cfce17672d0fcb",
+        "insertions": 6,
+        "deletions": 5,
+        "hasComments": true
+      },
+      "reportDocx": {
+        "bytes": 13839,
+        "sha256": "f23c57984630619f737e4b732584d1e1ab82e6812a99434dcf26c08695920ec1",
+        "insertions": 0,
+        "deletions": 0,
+        "hasComments": false
+      },
+      "decisionCount": 8,
+      "stats": {
+        "applied": 5,
+        "failed": 0,
+        "skipped": 0,
+        "reportOnly": 3
+      },
+      "ruleVersions": [
+        1
+      ],
+      "analysisPlanTransitionCount": 1,
+      "formalSourceSha256": "11ba07bc691bf3024183f484c9782a3df5a8f9778b394ed2d0b1cab55d9f3e6d"
+    },
+    "runtimeChecks": {
+      "cancelledPreviousRuntimeBeforeCounting": true,
+      "hostReloadVerifiedByActualPromptAndToolResult": true,
+      "reviewRiskTitlesVisible": true,
+      "providerRetriesExhaustedBeforeApplyInFirstDelivery": true,
+      "approvedDecisionsRetriedWithoutReanalysis": true,
+      "formalLinksVisible": true
+    },
+    "historicalReplay": {
+      "historicalFindings": 10,
+      "reportFieldsReported": [
+        {
+          "findingId": "R001",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R002",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R003",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R004",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R005",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R006",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R007",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R008",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R009",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        },
+        {
+          "findingId": "R010",
+          "missingFields": [
+            "risk / title（风险标题）",
+            "risk / description（风险概述）",
+            "suggestion / fix（处理建议）"
+          ]
+        }
+      ],
+      "unchangedSession": true,
+      "unchangedArtifacts": true
+    },
+    "sameRoundCorrectionRegression": "Incomplete tool call preserved the session and artifacts byte-for-byte. The same agent accepted a corrected full submission and used the real Skill for the draft and formal documents.",
+    "regression": {
+      "node": "24.14.0",
+      "serial": {
+        "passed": 401,
+        "ocrTimeouts": 3
+      },
+      "standaloneOcr": {
+        "passed": 14,
+        "failed": 0
+      },
+      "distinctCasesPassedAcrossRuns": 404
+    }
+  }
+}

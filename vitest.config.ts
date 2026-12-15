@@ -13,6 +13,9 @@ try {
 
 export default defineConfig({
   test: {
+    // scripts/ 下的 *.test.mjs 使用 node:test，独立 Node 入口运行；
+    // 不让 Vitest 把它们当作空套件收集。
+    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/**/*.test.mjs'],
     // 2026-09-05/06 崩溃循环期间的真实失败形态：agent-coordinator 等在
     // beforeEach 里派生真实 python3（writeContractDocx）的 spec，在系统
     // 高负载（后台优先级 + 多 worktree 并发全量跑）下超过 vitest 默认

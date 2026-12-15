@@ -1,0 +1,11 @@
+{
+  "Splitter.d.mts": "b5746f0c10b8f835dc238fdf4eb6f5ae16035ff606e27665ad7b3da827d8662b",
+  "Splitter.mjs": "348d1da1cd3b423f7b7d9d9948c027b9bb7bae069c922e9996f230b3310c2c79",
+  "splitterLogic.mjs": "521d6adf250816d649884b662f83eae7ecf12eb30641a71a790faa08b8cbca7c",
+  "narrowPane.d.mts": "2ea6f4a84542bf95c4f21f2db10c92248ee21115734f2e5f585e3ba882e1e414",
+  "narrowPane.mjs": "a0c4320deddb49ad6670ff80dca3eff0137ed7f518690c274e13cd97766b3963",
+  "pluginPage.d.mts": "ba965c5db25bef4c31bff6cac3f862e111aa225932bf11bb100e1e9533d2ca66",
+  "pluginPage.mjs": "30428f330d56557c13d5f47a471f44e55d6f91fa185b24c967c877382566ff19",
+  "documentReader.d.mts": "32d8dd795829b5e10020a50e02a4fbbd4b87f823e95cf59cbda0f46bfb759fbb",
+  "documentReader.mjs": "fb77c0b462f8bfed556458499a3a78429fafec507b1999f9d86e86799ee89a0c"
+}

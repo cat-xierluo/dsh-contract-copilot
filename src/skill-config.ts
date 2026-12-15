@@ -5,8 +5,9 @@
  * - config/review_memory.json：按合同名命中的历史审查上下文（§3.2.1 沿用规则）
  */
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { CONTRACT_TYPE_NAMES, type ContractType } from './review-context-types.ts'
 
 export interface ReviewerProfile {
   author?: string
@@ -53,4 +54,53 @@ export function readReviewMemory(skillRoot: string): ReviewMemory {
 /** 按归一化合同 key 查历史命中。 */
 export function findContractMemory(memory: ReviewMemory, contractKey: string): ReviewMemoryRecord | undefined {
   return memory.contracts?.[contractKey]
+}
+
+const ROUTING_SLUGS: Record<Exclude<ContractType, 'other'>, string> = {
+  sale: '01-sale',
+  lease: '02-lease',
+  service: '03-service',
+  ip: '04-ip',
+  guarantee: '05-guarantee',
+  'lending-gift': '06-lending-gift',
+  internet: '07-internet',
+  'marriage-family': '08-marriage-family',
+  employment: '09-employment',
+  'real-estate': '10-real-estate',
+  construction: '11-construction',
+  'corporate-investment': '12-corporate-investment',
+}
+
+function readBoundedReference(file: string): string | undefined {
+  const stat = statSync(file)
+  if (!stat.isFile() || stat.size > 256 * 1024) return undefined
+  return readFileSync(file, 'utf8')
+}
+
+export function readReviewGuidance(skillRoot: string, contractType?: ContractType): string {
+  const text = readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8')
+  const framework = text.match(/^## 三、[^\r\n]*[\s\S]*?(?=^## 四、)/m)?.[0]
+  const workflow = text.match(/^## 九、[^\r\n]*[\s\S]*?(?=^## 十、)/m)?.[0]
+  if (!framework || !workflow || framework.length + workflow.length > 16_000) {
+    throw new Error('合同审查 Skill 的规则章节无法核对，请检查已配置版本。')
+  }
+  const guidance = `${framework.trim()}\n\n${workflow.trim()}`
+  if (!contractType || contractType === 'other') return guidance
+
+  try {
+    const routing = readBoundedReference(path.join(skillRoot, 'references', 'contract-routing.md'))
+    const priority = readBoundedReference(path.join(skillRoot, 'references', 'priority-clauses.md'))
+    if (routing === undefined || priority === undefined) return guidance
+    const mapping = routing.match(/^## 二、固定 12 类全量映射[^\r\n]*[\s\S]*?(?=^## |(?![\s\S]))/m)?.[0]
+    const table = priority.match(/^## 二、12 类合同的优先审查顺序[^\r\n]*[\s\S]*?(?=^## |(?![\s\S]))/m)?.[0]
+    const slug = ROUTING_SLUGS[contractType]
+    const section = mapping?.split(/(?=^### )/m).find((part) =>
+      part.startsWith('### ') && part.split(/\r?\n/, 1)[0]?.includes(`references/contract-types/${slug}/`))
+    const row = table?.split(/\r?\n/).find((line) => line.startsWith(`| ${CONTRACT_TYPE_NAMES[contractType]} |`))
+    if (!section || !row) return guidance
+    const extra = `所选合同大类的 Skill 路由与优先审查顺序（仅供参考，按交易实质核对）\n\n${section.trim()}\n\n${row}`
+    return extra.length <= 4_000 ? `${guidance}\n\n${extra}` : guidance
+  } catch {
+    return guidance
+  }
 }

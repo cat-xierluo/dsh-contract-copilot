@@ -1,0 +1,116 @@
+{
+  "task": "CC-DSH-012-A",
+  "candidatePackageVersion": "0.5.9",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "expectedHostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "status": "passed",
+  "candidateClientSha256": "c111f12b2bcd7d4ad3ef1009bd1eefbcdd725968f34945bc32bb3a21d91b01a5",
+  "narrow": {
+    "mode": "candidate-cold",
+    "side": "narrow",
+    "exit": 0,
+    "bundle": {
+      "file": "c111f12b2bcd7d4ad3ef1009bd1eefbcdd725968f34945bc32bb3a21d91b01a5",
+      "runtimeEqualsDisk": true,
+      "module": "6bab86520b319d80a1d5c8c655ead23ef31c3fbba317f6cfec7d514cb3823b76"
+    },
+    "coldNarrow": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 62.25,
+        "bottom": 62.25
+      },
+      "desk": {
+        "x": 0,
+        "y": 109.25,
+        "width": 460,
+        "height": 510.75,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 0,
+        "y": 287.625,
+        "width": 460,
+        "height": 179.375,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 467,
+        "width": 460,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "reference": {
+        "detailY": 158,
+        "detailHeight": 305,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": 129.625,
+        "detailHeight": -125.625,
+        "firstChoiceY": 2
+      }
+    }
+  },
+  "runtime": {
+    "pluginRoot": "plugins/dsh-contract-copilot",
+    "gitHead": "68fc4a0e985cc1e24c089961a65afb0b4228fbe3",
+    "isolation": "fresh DSH_HOME, Electron user data, process HOME, sessions and workspace",
+    "modelAdapters": "disabled"
+  }
+}

@@ -77,6 +77,7 @@ export function registerListFindingsTool(ctx: Context, store: SessionStore): voi
 
       let editPolicy = session.intake?.editPolicy ?? 'revise-first'
       if (args.editPolicy !== undefined) {
+        if (session.preflight) throw new Error('本轮落痕策略已经确认。请在工作台新建审查后重新选择。')
         if (!EDIT_POLICIES.includes(args.editPolicy as (typeof EDIT_POLICIES)[number])) {
           throw new Error(`contract-copilot: 不支持的 editPolicy: ${args.editPolicy}（可选 ${EDIT_POLICIES.join(' / ')}）`)
         }

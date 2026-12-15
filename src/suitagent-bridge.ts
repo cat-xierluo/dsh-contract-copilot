@@ -21,9 +21,11 @@
 
 import path from 'node:path'
 import type { ConnectionRpcFailure, ConnectionRpcResult } from '@deepseek-ai/dsh-client-connection'
-import type { ApplyOutputs, DecisionAnswers, PlanReview, SessionState } from './session-types.ts'
+import type { ApplyOutputs, DecisionAnswers, FindingDecision, PlanReview, SessionState } from './session-types.ts'
 import type {
   SessionDetail,
+  SessionBrief,
+  SessionView,
   StartReviewResult,
   WorkbenchRpcEndpoint,
   WorkbenchState,
@@ -87,7 +89,7 @@ export interface FindingsView {
 export interface OutputsView {
   readonly sessionId: string
   readonly state: SessionState
-  readonly outputs: ApplyOutputs
+  readonly outputs: BridgeOutputs
 }
 
 /** 与工作台下载 `kind` 对齐的三个取值。 */
@@ -107,10 +109,37 @@ export interface DownloadInfo {
   readonly fileName?: string
 }
 
+type BridgeDecision = Omit<FindingDecision, 'note'>
+type BridgeOutputs = Pick<ApplyOutputs, 'reviewedDocx' | 'reportDocx' | 'stats' | 'hashes'>
+type BridgeSessionBrief = Pick<SessionBrief, 'id' | 'contractName' | 'state' | 'updatedAt' | 'automationStatus' | 'supplementalReview'>
+type BridgeState = Pick<WorkbenchState, 'deletedSessionIds' | 'revision' | 'hostId'> & {
+  readonly sessions: BridgeSessionBrief[]
+  readonly deletedSessions?: BridgeSessionBrief[]
+}
+type BridgePlanHistory =
+  | Extract<PlanReview['history'][number], { kind: 'plan-generated' }>
+  | (Omit<Extract<PlanReview['history'][number], { kind: 'plan-approved' }>, 'decisions'> & { decisions: BridgeDecision[] })
+type BridgePlanReview = Omit<PlanReview, 'decisions' | 'history'> & {
+  readonly decisions: Record<string, BridgeDecision>
+  readonly history: BridgePlanHistory[]
+}
+type SuitagentSessionDetail = {
+  readonly session: Pick<SessionView, 'id' | 'contractName' | 'contractPath' | 'state' | 'updatedAt' | 'historyTail'> & {
+    readonly planReview?: BridgePlanReview
+    readonly outputs: BridgeOutputs
+  }
+  readonly findings: FindingsView['findings']
+}
+
+const FINDING_FIELDS = [
+  'id', 'risk', 'title', 'description', 'clause', 'clause_position', 'severity', 'risk_level', 'severity_reason',
+  'suggestion', 'fix', 'action', 'comment', 'target_text', 'search', 'replacement_text', 'recommended_text', 'insert_text',
+] as const
+
 /** 面向其他插件的具名服务面（CC-DSH-003 G1+G5）。 */
 export interface SuitagentBridge {
-  listSessions(): Promise<ConnectionRpcResult<WorkbenchState>>
-  getSession(sessionId: string): Promise<ConnectionRpcResult<SessionDetail>>
+  listSessions(): Promise<ConnectionRpcResult<BridgeState>>
+  getSession(sessionId: string): Promise<ConnectionRpcResult<SuitagentSessionDetail>>
   submitIntake(input: SubmitIntakeInput): Promise<ConnectionRpcResult<SubmitIntakeResult>>
   getPlan(sessionId: string): Promise<ConnectionRpcResult<PlanSnapshot>>
   getFindings(sessionId: string): Promise<ConnectionRpcResult<FindingsView>>
@@ -122,25 +151,50 @@ export interface SuitagentBridge {
 export function createSuitagentBridge(deps: SuitagentBridgeDeps): SuitagentBridge {
   const rpc = async <T>(endpoint: SuitagentBridgeEndpoint, payload: unknown): Promise<ConnectionRpcResult<T>> => {
     const result = await deps.handleRpc(endpoint, payload)
-    if (!result.ok) return result
+    if (!result.ok) return structuredClone(result)
     return ok<T>(result.value as T)
   }
 
   return {
-    async listSessions(): Promise<ConnectionRpcResult<WorkbenchState>> {
-      return rpc<WorkbenchState>('state', {})
+    async listSessions(): Promise<ConnectionRpcResult<BridgeState>> {
+      const state = await rpc<WorkbenchState>('state', {})
+      if (!state.ok) return state
+      const { sessions, deletedSessions, deletedSessionIds, revision, hostId } = state.value
+      return ok({
+        sessions: sessions.map(sessionBriefForBridge),
+        ...(deletedSessions && { deletedSessions: deletedSessions.map(sessionBriefForBridge) }),
+        ...(deletedSessionIds && { deletedSessionIds: [...deletedSessionIds] }),
+        ...(revision === undefined ? {} : { revision }),
+        ...(hostId === undefined ? {} : { hostId }),
+      })
     },
 
-    async getSession(sessionId: string): Promise<ConnectionRpcResult<SessionDetail>> {
-      return rpc<SessionDetail>('detail', { sessionId })
+    async getSession(sessionId: string): Promise<ConnectionRpcResult<SuitagentSessionDetail>> {
+      const detail = await rpc<SessionDetail>('detail', { sessionId })
+      if (!detail.ok) return detail
+      const { id, contractName, contractPath, state, updatedAt, historyTail, outputs, planReview } = detail.value.session
+      return ok({
+        session: {
+          id, contractName, contractPath, state, updatedAt,
+          historyTail: historyTail.map(({ at, tool, from, to }) => ({ at, tool, from, to })),
+          outputs: outputsForBridge(outputs),
+          ...(planReview === undefined ? {} : { planReview: planReviewForBridge(planReview) }),
+        },
+        findings: detail.value.findings.map(findingForBridge),
+      })
     },
 
     async submitIntake(input: SubmitIntakeInput): Promise<ConnectionRpcResult<SubmitIntakeResult>> {
       const started = await rpc<StartReviewResult>('start', { contractPath: input.contractPath })
       if (!started.ok) return started
+      const { sessionId, contractName, missing, nextStep } = started.value
+      const intake = {
+        sessionId, contractName, nextStep,
+        missing: missing.map(({ field, question, options }) => ({ field, question, ...(options && { options: [...options] }) })),
+      }
       const answers = input.answers
       if (answers === undefined || Object.keys(answers).length === 0) {
-        return ok<SubmitIntakeResult>({ ...started.value, answersStaged: false })
+        return ok<SubmitIntakeResult>({ ...intake, answersStaged: false })
       }
       // 第二步只在有答案时发生；此时 session 已创建，失败以错误信封透传（不回滚 created 态）。
       const staged = await rpc<{ ok: true }>('answers', {
@@ -148,7 +202,7 @@ export function createSuitagentBridge(deps: SuitagentBridgeDeps): SuitagentBridg
         fields: answers,
       })
       if (!staged.ok) return staged
-      return ok<SubmitIntakeResult>({ ...started.value, answersStaged: true })
+      return ok<SubmitIntakeResult>({ ...intake, answersStaged: true })
     },
 
     async getPlan(sessionId: string): Promise<ConnectionRpcResult<PlanSnapshot>> {
@@ -175,7 +229,7 @@ export function createSuitagentBridge(deps: SuitagentBridgeDeps): SuitagentBridg
       return ok<FindingsView>({
         sessionId: detail.value.session.id,
         state: detail.value.session.state,
-        findings: detail.value.findings,
+        findings: detail.value.findings.map(findingForBridge),
       })
     },
 
@@ -185,7 +239,7 @@ export function createSuitagentBridge(deps: SuitagentBridgeDeps): SuitagentBridg
       return ok<OutputsView>({
         sessionId: detail.value.session.id,
         state: detail.value.session.state,
-        outputs: detail.value.session.outputs,
+        outputs: outputsForBridge(detail.value.session.outputs),
       })
     },
 
@@ -209,6 +263,60 @@ export function createSuitagentBridge(deps: SuitagentBridgeDeps): SuitagentBridg
       })
     },
   }
+}
+
+function sessionBriefForBridge(row: SessionBrief): BridgeSessionBrief {
+  const { id, contractName, state, updatedAt, automationStatus, supplementalReview } = row
+  return {
+    id, contractName, state, updatedAt,
+    ...(automationStatus === undefined ? {} : { automationStatus }),
+    ...(supplementalReview === undefined ? {} : { supplementalReview }),
+  }
+}
+
+function findingForBridge(finding: Record<string, unknown>): Record<string, unknown> {
+  if (!finding || typeof finding !== 'object' || Array.isArray(finding)) return {}
+  const view: Record<string, unknown> = {}
+  for (const key of FINDING_FIELDS) {
+    if (typeof finding[key] === 'string') view[key] = finding[key]
+  }
+  const basis = finding.legal_basis
+  if (typeof basis === 'string') view.legal_basis = basis
+  if (Array.isArray(basis)) view.legal_basis = basis.filter((item): item is string => typeof item === 'string')
+  return view
+}
+
+function outputsForBridge(outputs: ApplyOutputs): BridgeOutputs {
+  const { reviewedDocx, reportDocx, stats, hashes } = outputs
+  return {
+    ...(reviewedDocx === undefined ? {} : { reviewedDocx }),
+    ...(reportDocx === undefined ? {} : { reportDocx }),
+    ...(stats && { stats: { applied: stats.applied, failed: stats.failed, skipped: stats.skipped, reportOnly: stats.reportOnly } }),
+    ...(hashes && { hashes: { reviewed: hashes.reviewed, report: hashes.report } }),
+  }
+}
+
+function planReviewForBridge(review: PlanReview): BridgePlanReview {
+  const { sourcePlanHash, status, approvedPlanHash } = review
+  return {
+    sourcePlanHash, status,
+    ...(approvedPlanHash === undefined ? {} : { approvedPlanHash }),
+    sourceFindings: review.sourceFindings.map(findingForBridge),
+    decisions: Object.fromEntries(
+      Object.entries(review.decisions).map(([id, decision]) => [id, decisionForBridge(decision)]),
+    ),
+    history: review.history.map(entry => entry.kind === 'plan-approved'
+      ? {
+        at: entry.at, kind: entry.kind, sourcePlanHash: entry.sourcePlanHash,
+        approvedPlanHash: entry.approvedPlanHash, decisions: entry.decisions.map(decisionForBridge),
+      }
+      : { at: entry.at, kind: entry.kind, planHash: entry.planHash }),
+  }
+}
+
+function decisionForBridge(decision: FindingDecision): BridgeDecision {
+  const { findingId, disposition, severity, decidedAt, decidedBy } = decision
+  return { findingId, disposition, decidedAt, decidedBy, ...(severity === undefined ? {} : { severity }) }
 }
 
 function ok<T>(value: T): ConnectionRpcResult<T> {

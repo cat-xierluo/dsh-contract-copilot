@@ -11,22 +11,16 @@
 ## 2. 数据流
 
 ```
-工作台命令 → ContractAgentCoordinator → 专属 DSH Agent
-                                      ↓ followup / whenIdle / cancel
-用户消息或专属 Agent → agent loop → tool handler → SessionStore (原子写 JSON)
-                              ↓
-                    planReview 律师批准门
-                              ↓
-                       Python CLI 异步 spawn
-                              ↓
-                  DOCX 产物 → session.outputs
-                              ↓
-                      finalize → delivered
+同源文件上传 → 私有 DOCX 副本 + 原文初读
+                    ↓ 确认审查设置
+专属 DSH Agent → 分析和计划 → Python Skill 候审双稿
+                    ↓ 律师逐项决定
+独立获批计划 → Python Skill 正式双件 → finalize → delivered
 
 DSH sidebar.panellist + main(contract-copilot) → ContractCopilotClient
                               ├─ Connection RPC → SessionStore / 文档渲染
                               ├─ /api 精确 Fetch → SSE 状态事件
-                              └─ /api 精确 Fetch → DOCX 流式下载
+                              └─ /api 精确 Fetch → DOCX 上传与下载
 ```
 
 详细事件链、状态机、session 文件结构见 `docs/2026-08-18-dsh-plugin-design.md` §5。
@@ -46,7 +40,19 @@ DSH 为插件提供四类可观察运行面，Contract Copilot 将其转换为�
 
 因此，新增工作台交互必须同时满足三个条件：能够映射到明确的业务状态或决定；能够通过事件恢复当前显示；涉及法律结果时有持久化授权门。只有调试价值、无法稳定重建的内部过程不进入产品界面。
 
-DSH Web profile 的案件专属 Agent 只装载本插件 7 个领域工具，不依赖通用文件、shell 或 skill 工具。分析派发前，Host 从受信任的 `ContractSession.contractPath` 提取 OOXML 可见正文，隔离数据边界标记，并按 `workbench.analysisContractTextMaxChars` 的部署配置显式截断；随后把正文数据与最小审查指导注入分析回合。提取失败或正文为空会把 automation 写为 failed，并在 Agent 创建前终止，避免启动一个缺少审查对象的回合。交付回合只消费已保存且经律师批准的计划，不再次携带合同正文。
+工作台流程依靠本插件的领域工具运行。分析派发前，Host 校验源稿指纹，提取主文档的 OOXML 正文，把正文、冻结设置和本机 Skill 方法章节送入分析回合。文件失败、正文为空或新记录正文超过上限时，用户可在工作台看到失败原因。旧入口沿既有正文截断约定运行。交付回合消费已批准的计划，Python 使用独立运行目录中的固定输入。
+
+候审双稿及其文件指纹落在 `session.draft`，以 `draftId`、源稿和计划指纹绑定逐项审批。正式稿运行目录独立于候审稿，待 `finalize` 校验源稿、批准方案和正式双件后工作台才展示正式下载。宿主中断时，待生成和待定稿记录恢复到可重试状态。
+
+正文批注自动关联使用当前同版候审稿。客户端核对段落修订前后的文本、唯一批注正文及引文覆盖范围，候选必须同时符合三项才切换风险。无法确认时保留当前决定。同段批注按 Host 返回的 `anchor.paragraphIndex` 分组展示。工作台记录列表可附带客户名和代表立场，同名文件另显示稳定短标识，完整记录 ID 可在标题查看。
+
+默认阅读器按 Host 提供的文档摘要获取同版 DOCX，并在客户端引擎中保留可选取的正文与修订。点批注使用同版引擎解析的唯一段落锚点定位。只有精确引文和风险依据同时匹配，才联动右侧决定对象。正文附近的自有编号按钮由工作台单独渲染，按已挂载的可见段落布置，避免改变引擎测得的行高和分页。宽度不足时收起引擎页边栏，仍可用编号或「批注」列表。需要时可切到同版连续阅读，按需核对本机 Office 分页。
+
+审查设置阶段还可收集本轮材料与审查口径（DECISIONS Q53）。材料经同源流式入口读取：文本在浏览器解码；截图字节送入 `read-context-image` 路由，经标准输入交给随包分发的 Swift 辅助程序，在内存中由本机 Vision 识别后只返回文字，截图不写入磁盘，临时目录只存放编译缓存并在请求结束时清理。超过 5 MiB 的上传在被拒后仍有界排空请求体，以便官方桥接层把说明送达浏览器。客户与行业口径保存在 `<sessionsDir>/.review-context/rules.json`，保存时持独占锁并原子替换。`run-analysis` 携带设置、材料与所选口径版本，Host 校验后把结果冻结到 `session.reviewContext`，分析回合将其放入独立数据区；交付回合与跨插件桥面不携带这些内容。
+
+逐项复核可为指定风险项保存追问与经人工核对的答复（DECISIONS Q55）。Host 按计划指纹、生成轮次、finding ID 与答复版本校验目标，并对原合同源指纹复核后创建新的私有副本。补充轮次通过稳定身份和原子发布实现同答复去重，保留返回原案的链接。确认答复及原风险项摘要进入新轮次的案内分析数据区。新方案沿候审和定稿流程独立审批。
+
+审查经验（DECISIONS Q56）用私有 Host 模块从已批准的人工复核决定推导候选。工作台读取候选，显式确认后通过现有口径库存储与下单快照选择交接。案件内处理决定保留在原案。规则来源附案件及风险项标识，在工作台受控可见，面向分析、渲染和 SuitAgent 的投影沿各自职责取最少数据。
 
 ## 3. 模块布局
 
@@ -58,18 +64,30 @@ src/
 ├── session.ts               # SessionStore：9 态状态机 + 原子写 + 损坏恢复 + 事件订阅
 ├── workbench-protocol.ts    # 鉴权 RPC、事件和下载协议常量及 DTO
 ├── plan-review.ts           # 计划 hash、逐 finding 决定、获批计划投影与 apply 门禁
+├── review-source.ts         # DOCX 流式导入、私有副本与初读
+├── review-pages.ts          # 本机只读排版副本、Word 或 Writer 导出、PDFKit 逐页图像
+├── review-draft.ts          # 候审/定稿运行目录、两份文件身份与候审状态
+├── review-source.ts         # DOCX 流式导入、私有副本与初读
+├── review-context-types.ts  # 合同大类、材料、口径及容量上限的共享类型
+├── review-context.ts        # 口径库读写、范围与版本校验、本轮输入冻结
+├── review-followup.ts       # 逐项追问、确认答复与关联补充轮次
+├── review-experience.ts     # 审查经验候选和确认发布
+├── review-context-image.ts  # 截图上传校验与有界排空、内存中本机识别、并发限制
 ├── agent-coordinator.ts      # 案件专属 Agent 生命周期、分析上下文注入和命令互斥
 ├── host-api.ts              # Connection RPC + 认证 SSE/下载精确路由
+├── suitagent-bridge.ts      # 跨插件只读与提交桥面（不含审查材料）
 ├── python-bridge.ts         # 异步 spawn + 退码四分类（success/partial/rejected/error）
 ├── docx-view.ts             # OOXML → HTML/可见正文 + 内容派生的稳定批注锚点
 ├── progress.ts              # pre-step 注入文案 + 幂等判据
-├── skill-config.ts          # 读 reviewer_profile / review_memory（Python 独占写入）
+├── skill-config.ts          # 读 reviewer_profile / review_memory（Python 独占写入）与按大类有界附加的 Skill 指导
 ├── paths.ts                 # ~ 展开 + 合同 key 归一化（与 Python 一致）
 ├── json.ts                  # 收窄 + compactUndefinedDeep（lossless JSON 合规）
 ├── client/
 │   ├── index.tsx            # 官方 sidebar.panellist + main 注册
 │   ├── api.ts               # 浏览器侧认证传输适配器
 │   ├── decision-model.ts    # 五阶段与律师决定请求的纯浏览器投影
+│   ├── ReviewContextForm.tsx # 本轮材料、口径管理与冻结后的回看
+│   ├── email-extract.ts      # .eml 的可读摘录：头部、正文与附件/编码处理
 │   ├── locale.ts            # 类型完整的中英文工作台词典与逐键参数 API
 │   ├── comment-navigation.ts # 批注选择器、滚动、聚焦和高亮的纯客户端控制器
 │   └── Workbench.tsx        # 队列、Word、逐项决策、Agent 控制、产物与历史
@@ -83,6 +101,7 @@ src/
     └── resume.ts            # 长程续接 + §9.5 再审回路（newContractPath 替换合同指向）
 
 lib/                         # tsc/tsdown 构建产物（gitignore）
+scripts/context-ocr.swift    # 随包分发的本机截图文字识别（macOS Vision）
 tests/                       # Vitest 单元与真实 Python spawn 集成测试
 ```
 
@@ -169,3 +188,8 @@ ContractCopilotClient
 `dshSessionId` 持久化后，进程内优先复用已持有或仍存活的 Agent，重启后调用 `ctx.agents.resume()`。创建失败不会写入不存在的 DSH session 关联，后续重试仍走 create；创建和恢复错误写入 `automation.error`。
 
 Coordinator 用 `whenIdle()` 判断真实停止，再把运行状态投影为 `waiting-decisions`、`delivered`、`idle` 或 `failed`。同一案件存在在途命令时返回稳定的 `agent-busy` 错误；插件卸载先停止接收命令，再取消、等待并 dispose 自己持有的全部 AgentHandle。
+
+### 11I 复核与分页
+
+`ReviewDesk` 复用原审批接口。决定按方案隔离，追问在页面内按记录、分析代次、计划摘要和事项暂存。交互稿用修订前后文本校验条款，分页视图独立匹配页面文字。原件、候审稿、正式件按各自的身份取得。
+`contract-copilot.pages` 只接受已鉴权的 POST。Host 根据记录版本、稿种、候审 ID 和文件摘要读取已确认的输入，排版完成后复核。仅在临时副本中调整 XML 声明与可忽略命名空间，调用本机 Word 或 LibreOffice、PDFKit 后清理临时文件。页面图像和文本只用于当前预览，不回写案件或经验库。

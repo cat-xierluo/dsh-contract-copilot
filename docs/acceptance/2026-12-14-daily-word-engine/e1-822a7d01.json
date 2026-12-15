@@ -1,0 +1,1707 @@
+{
+  "task": "CC-DSH-015-E1",
+  "candidateOid": "822a7d01ac520a2c282837aaf6374e3bd752e810",
+  "checks": {
+    "identity": true,
+    "selection": true,
+    "copy": true,
+    "search": true,
+    "pageJump": true,
+    "wideR002": true,
+    "wideR003": true,
+    "wideR001": true,
+    "mediumR002": true,
+    "mediumR003": true,
+    "mediumR001": true,
+    "narrowR002": true,
+    "narrowR003": true,
+    "narrowR001": true,
+    "comment0": true,
+    "unlinkedBlocked": true,
+    "unlinkedReturn": true,
+    "ambiguousBlocked": true,
+    "ambiguousReturn": true,
+    "sourceLocation": true,
+    "sourceReturn": true,
+    "recordReturn": true,
+    "loadedModules": true,
+    "requestsObserved": true,
+    "noFailures": true,
+    "wasmRecovery": true,
+    "badDocxRecovery": true
+  },
+  "events": [
+    {
+      "check": "identity",
+      "status": true,
+      "evidence": {
+        "head": "822a7d01ac520a2c282837aaf6374e3bd752e810",
+        "tree": "46dec070d7a69298ad7c971bf002e52c575cffa6",
+        "module": "fd46c5c42924c8ee360c7aaff70c1bb799e7d14c1e3d40e06aac8def05079831",
+        "expected": "fd46c5c42924c8ee360c7aaff70c1bb799e7d14c1e3d40e06aac8def05079831",
+        "disk": {
+          "lib/client.js": "fe9d1dbec8588e39d3cd13549ff44f46fc991954364cda3af03675fcf1040256",
+          "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+          "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+          "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+          "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+        }
+      }
+    },
+    {
+      "check": "selection",
+      "status": true,
+      "evidence": {
+        "text": "乙方负责软件交付",
+        "anchorInBody": true,
+        "focusInBody": true,
+        "anchorInComment": false,
+        "focusInComment": false
+      }
+    },
+    {
+      "check": "copy",
+      "status": true,
+      "evidence": {
+        "selection": "乙方负责软件交付",
+        "copied": "乙方负责软件交付"
+      }
+    },
+    {
+      "check": "search",
+      "status": true,
+      "evidence": {
+        "query": "附件记录",
+        "usedPluginSearch": true,
+        "results": [
+          "附件记录 1　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 2　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 3　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 4　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 5　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 6　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 7　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 8　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 9　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 10　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 11　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 12　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 13　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 14　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 15　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 16　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 17　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 18　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 19　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 20　需求、实施安排和交接材料另附清单，供双方核对。",
+          "附件记录 1　需求、实施安排和交接材料另附清单，供双方核对。"
+        ],
+        "pagesVisited": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        "statuses": [
+          "第 1 处，共 40 段",
+          "第 2 处，共 40 段",
+          "第 3 处，共 40 段",
+          "第 4 处，共 40 段",
+          "第 5 处，共 40 段",
+          "第 6 处，共 40 段",
+          "第 7 处，共 40 段",
+          "第 8 处，共 40 段",
+          "第 9 处，共 40 段",
+          "第 10 处，共 40 段",
+          "第 11 处，共 40 段",
+          "第 12 处，共 40 段",
+          "第 13 处，共 40 段",
+          "第 14 处，共 40 段",
+          "第 15 处，共 40 段",
+          "第 16 处，共 40 段",
+          "第 17 处，共 40 段",
+          "第 18 处，共 40 段",
+          "第 19 处，共 40 段",
+          "第 20 处，共 40 段",
+          "第 21 处，共 40 段"
+        ]
+      }
+    },
+    {
+      "check": "pageJump",
+      "status": true,
+      "evidence": {
+        "requested": 2,
+        "topPage": "1"
+      }
+    },
+    {
+      "check": "wideR002",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R002",
+        "decisionFinding": "R002",
+        "documentVariant": "draft",
+        "scroll": 1711.5,
+        "hits": [
+          {
+            "text": "合同签署后三十日内尾款在书面验收通过、收到合规发票后支付全款。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "2",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "wideR003",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "draft",
+        "scroll": 2626,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部区分商业秘密和其他保密信息永久，分别约定保密期限。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "3",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "wideR001",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R001",
+        "decisionFinding": "R001",
+        "documentVariant": "draft",
+        "scroll": 17.5,
+        "hits": [
+          {
+            "text": "软件交付后五个工作日内未提出异议的，视为涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收合格。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "0",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "mediumR002",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R002",
+        "decisionFinding": "R002",
+        "documentVariant": "draft",
+        "scroll": 1799.5,
+        "hits": [
+          {
+            "text": "合同签署后三十日内尾款在书面验收通过、收到合规发票后支付全款。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "2",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "mediumR003",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "draft",
+        "scroll": 2724.5,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部区分商业秘密和其他保密信息永久，分别约定保密期限。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "3",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "mediumR001",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R001",
+        "decisionFinding": "R001",
+        "documentVariant": "draft",
+        "scroll": 87,
+        "hits": [
+          {
+            "text": "软件交付后五个工作日内未提出异议的，视为涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收合格。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "0",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "narrowR002",
+      "status": true,
+      "evidence": {
+        "mode": "flow",
+        "selected": "R002",
+        "decisionFinding": "R002",
+        "documentVariant": "draft",
+        "scroll": 1249.5,
+        "hits": [
+          {
+            "text": "合同签署后三十日内💬尾款在书面验收通过、收到合规发票后支付全款。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": null,
+            "clauseId": "R002",
+            "highlighted": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "narrowR003",
+      "status": true,
+      "evidence": {
+        "mode": "flow",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "draft",
+        "scroll": 2199,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部💬区分商业秘密和其他保密信息永久，分别约定保密期限。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": null,
+            "clauseId": "R003",
+            "highlighted": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "narrowR001",
+      "status": true,
+      "evidence": {
+        "mode": "flow",
+        "selected": "R001",
+        "decisionFinding": "R001",
+        "documentVariant": "draft",
+        "scroll": 61,
+        "hits": [
+          {
+            "text": "软件交付后五个工作日内未提出异议的，视为💬💬涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收合格。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": null,
+            "clauseId": "R001",
+            "highlighted": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P0",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "comment0",
+      "status": true,
+      "evidence": {
+        "selected": "R001",
+        "decision": "R001"
+      }
+    },
+    {
+      "check": "unlinkedBlocked",
+      "status": true,
+      "evidence": {
+        "before": "R003",
+        "after": "R003",
+        "buttons": [
+          {
+            "disabled": true,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": true,
+            "text": "仅批注"
+          },
+          {
+            "disabled": true,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": true,
+            "text": "排除本项"
+          }
+        ],
+        "draftKept": true,
+        "draftBefore": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "draftAfter": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        }
+      }
+    },
+    {
+      "check": "unlinkedReturn",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "draft",
+        "scroll": 2626,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部区分商业秘密和其他保密信息永久，分别约定保密期限。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "3",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "ambiguousBlocked",
+      "status": true,
+      "evidence": {
+        "before": "R003",
+        "after": "R003",
+        "buttons": [
+          {
+            "disabled": true,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": true,
+            "text": "仅批注"
+          },
+          {
+            "disabled": true,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": true,
+            "text": "排除本项"
+          }
+        ],
+        "draftKept": true,
+        "draftBefore": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "draftAfter": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        }
+      }
+    },
+    {
+      "check": "ambiguousReturn",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "draft",
+        "scroll": 2626,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部区分商业秘密和其他保密信息永久，分别约定保密期限。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "3",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "sourceLocation",
+      "status": true,
+      "evidence": {
+        "mode": "engine",
+        "selected": "R003",
+        "decisionFinding": "R003",
+        "documentVariant": "合同原件",
+        "scroll": 2638.5,
+        "hits": [
+          {
+            "text": "双方对履约过程中获取的全部信息永久保密。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "3",
+            "clauseId": null,
+            "highlighted": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false,
+            "text": "按建议处理"
+          },
+          {
+            "disabled": false,
+            "text": "仅批注"
+          },
+          {
+            "disabled": false,
+            "text": "仅意见书"
+          },
+          {
+            "disabled": false,
+            "text": "排除本项"
+          }
+        ],
+        "draft": {
+          "pressed": [],
+          "severity": "P1",
+          "note": ""
+        },
+        "notice": null,
+        "engineFailure": false
+      }
+    },
+    {
+      "check": "sourceReturn",
+      "status": true,
+      "evidence": {
+        "beforeSource": 840,
+        "settledSource": 840,
+        "afterSource": {
+          "mode": "engine",
+          "selected": "R003",
+          "decisionFinding": "R003",
+          "documentVariant": "draft",
+          "scroll": 840,
+          "hits": [],
+          "buttons": [
+            {
+              "disabled": false,
+              "text": "按建议处理"
+            },
+            {
+              "disabled": false,
+              "text": "仅批注"
+            },
+            {
+              "disabled": false,
+              "text": "仅意见书"
+            },
+            {
+              "disabled": false,
+              "text": "排除本项"
+            }
+          ],
+          "draft": {
+            "pressed": [],
+            "severity": "P1",
+            "note": ""
+          },
+          "notice": null,
+          "engineFailure": false
+        }
+      }
+    },
+    {
+      "check": "recordReturn",
+      "status": true,
+      "evidence": {
+        "beforeSwitch": 400,
+        "afterSwitch": {
+          "mode": "engine",
+          "selected": "R003",
+          "decisionFinding": "R003",
+          "documentVariant": "draft",
+          "scroll": 400,
+          "hits": [],
+          "buttons": [
+            {
+              "disabled": false,
+              "text": "按建议处理"
+            },
+            {
+              "disabled": false,
+              "text": "仅批注"
+            },
+            {
+              "disabled": false,
+              "text": "仅意见书"
+            },
+            {
+              "disabled": false,
+              "text": "排除本项"
+            }
+          ],
+          "draft": {
+            "pressed": [],
+            "severity": "P1",
+            "note": ""
+          },
+          "notice": null,
+          "engineFailure": false
+        }
+      }
+    },
+    {
+      "check": "loadedModules",
+      "status": true,
+      "evidence": [
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "name": "index.js",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+          "expectedSha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        }
+      ]
+    },
+    {
+      "check": "requestsObserved",
+      "status": true,
+      "evidence": [
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache",
+          "refetched": true,
+          "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=source&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=delivered-fixture&kind=reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 404,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 404,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "a10afd7365d4ddaf4316a1861b088bcf25ee36bb32a16732f63fa1642f0fa3cb"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "method": "POST",
+          "phase": "injected-failure"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "a10afd7365d4ddaf4316a1861b088bcf25ee36bb32a16732f63fa1642f0fa3cb"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "method": "GET",
+          "phase": "injected-failure",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+          "status": 200,
+          "method": "GET",
+          "phase": "normal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "check": "noFailures",
+      "status": true,
+      "evidence": []
+    },
+    {
+      "check": "wasmRecovery",
+      "status": true,
+      "evidence": {
+        "hits": 2,
+        "failureShown": true,
+        "retryAvailable": true,
+        "flowAvailable": true,
+        "retried": true,
+        "secondFailure": true,
+        "continuous": true
+      }
+    },
+    {
+      "check": "badDocxRecovery",
+      "status": true,
+      "evidence": {
+        "hits": 2,
+        "failureShown": true,
+        "retryAvailable": true,
+        "flowAvailable": true,
+        "retried": true,
+        "secondFailure": true,
+        "continuous": true
+      }
+    }
+  ],
+  "screenshots": [
+    "wide.png",
+    "medium.png",
+    "narrow.png"
+  ],
+  "errors": [],
+  "aborted": [
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=sample-a&kind=draft-reviewed&expectedHostId=fd5ac87b-bad4-4724-9305-ab6a022ab895&documentSha256=450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636&draftId=sample-draft-a",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "reason": "net::ERR_ABORTED"
+    }
+  ],
+  "startedAt": "2026-12-14T07:09:48.301Z",
+  "candidate": {
+    "commit": "822a7d01ac520a2c282837aaf6374e3bd752e810",
+    "tree": "46dec070d7a69298ad7c971bf002e52c575cffa6",
+    "status": [],
+    "disk": {
+      "lib/client.js": "fe9d1dbec8588e39d3cd13549ff44f46fc991954364cda3af03675fcf1040256",
+      "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    "builtAt": "2026-12-14T07:09:51.497Z"
+  },
+  "gitStatus": [],
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "disk": {
+    "lib/client.js": "fe9d1dbec8588e39d3cd13549ff44f46fc991954364cda3af03675fcf1040256",
+    "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+    "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+    "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+    "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+  },
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "runtimeClientSha256": "fd46c5c42924c8ee360c7aaff70c1bb799e7d14c1e3d40e06aac8def05079831",
+  "launcherExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-12-14T07:11:12.999Z",
+  "verdict": "PASS",
+  "failed": [],
+  "missing": [],
+  "firstFailure": null,
+  "requestSummary": {
+    "total": 76,
+    "byPhase": {
+      "normal": 44,
+      "injected-failure": 32
+    },
+    "byStatus": {
+      "200": 74,
+      "404": 2
+    },
+    "bodyErrors": 7,
+    "refetched": 1
+  },
+  "requestEvidence": [
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache",
+      "refetched": true,
+      "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 404,
+      "method": "GET",
+      "phase": "injected-failure"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): No data found for resource with given identifier"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 404,
+      "method": "GET",
+      "phase": "injected-failure"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "a10afd7365d4ddaf4316a1861b088bcf25ee36bb32a16732f63fa1642f0fa3cb"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "450342161326aa54965be040215c6210a278f31f3d0c4c0977f9feea1883b636"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "a10afd7365d4ddaf4316a1861b088bcf25ee36bb32a16732f63fa1642f0fa3cb"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "method": "GET",
+      "phase": "injected-failure",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download",
+      "status": 200,
+      "method": "GET",
+      "phase": "normal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

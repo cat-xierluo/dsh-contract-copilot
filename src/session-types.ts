@@ -1,5 +1,7 @@
 /** Pure persisted-session values shared by the Host and browser protocol. */
 
+import type { FindingEvidence, ReviewContextSnapshot } from './review-context-types.ts'
+
 export type SessionState =
   | 'created'
   | 'intake_done'
@@ -42,11 +44,36 @@ export type ApplyStats = {
   reportOnly: number
 }
 
+export type ReviewDocumentHashes = {
+  readonly reviewed: string
+  readonly report: string
+}
+
 export type ApplyOutputs = {
   reviewedDocx?: string
   reportDocx?: string
   archiveDir?: string
   stats?: ApplyStats
+  hashes?: ReviewDocumentHashes
+}
+
+export type ReviewPreflight = {
+  readonly sourceHash: string
+  readonly excerpt: string
+  readonly partyA?: string
+  readonly partyB?: string
+  readonly settings: DecisionAnswers
+}
+
+export type ReviewDraft = {
+  readonly id: string
+  readonly sourcePlanHash: string
+  readonly status: 'rendering' | 'ready' | 'partial' | 'failed'
+  readonly reviewedDocx?: string
+  readonly reportDocx?: string
+  readonly hashes?: ReviewDocumentHashes
+  readonly message?: string
+  readonly stats?: ApplyStats
 }
 
 export type HistoryEntry = {
@@ -109,6 +136,34 @@ export type AutomationState = {
   readonly updatedAt: string
 }
 
+export type FindingFollowup = {
+  readonly sourcePlanHash: string
+  readonly generation: number
+  readonly findingId: string
+  readonly revision: number
+  readonly question: string
+  readonly answer?: { readonly source: string; readonly text: string; readonly confirmedAt: string }
+}
+
+export type ReviewRoundSource = {
+  readonly sessionId: string
+  readonly contractName: string
+  readonly findingId: string
+  readonly sourcePlanHash: string
+  readonly generation: number
+  readonly answerRevision: number
+  readonly anchor: {
+    readonly clause?: string
+    readonly quote?: string
+    readonly risk?: string
+    readonly suggestion?: string
+  }
+}
+
+export function planGeneration(review: PlanReview): number {
+  return review.history.filter(entry => entry.kind === 'plan-generated').length
+}
+
 export type ContractSession = {
   version: 1
   id: string
@@ -124,6 +179,18 @@ export type ContractSession = {
   automation?: AutomationState
   intakeMissing?: DecisionOption[]
   pendingAnswers?: DecisionAnswers
+  preflight?: ReviewPreflight
+  /** Inputs confirmed for this review; later library edits do not change them. */
+  reviewContext?: ReviewContextSnapshot
+  /** Kept outside the renderer plan and cross-plugin findings projection. */
+  findingEvidence?: {
+    readonly sourcePlanHash: string
+    readonly byFinding: Readonly<Record<string, FindingEvidence>>
+    readonly suggestedQuestions?: Readonly<Record<string, string>>
+  }
+  findingFollowups?: readonly FindingFollowup[]
+  roundSource?: ReviewRoundSource
+  draft?: ReviewDraft
   outputs: ApplyOutputs
   progressCounter: number
   lastInjectedCounter: number

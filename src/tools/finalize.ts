@@ -9,6 +9,8 @@ import { existsSync } from 'node:fs'
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { compactUndefinedDeep } from '../json.ts'
+import { assertApprovedPlan } from '../plan-review.ts'
+import { readReviewDocument, readReviewSourceBytes } from '../review-draft.ts'
 import type { SessionStore } from '../session.ts'
 
 type FinalizeValue = {
@@ -36,9 +38,18 @@ export function registerFinalizeTool(ctx: Context, store: SessionStore): void {
           + `${value.archiveDir === undefined ? '' : `\n  归档目录: ${value.archiveDir}`}`,
       }],
     },
-    async execute(args): Promise<FinalizeValue> {
+    async execute(args, exec): Promise<FinalizeValue> {
       const session = store.get(args.sessionId)
       if (session === undefined) throw new Error(`contract-copilot: session 不存在: ${args.sessionId}`)
+      if (session.preflight) {
+        exec?.signal?.throwIfAborted()
+        if (!exec?.agent || String(exec.agent.id) !== session.dshSessionId || session.automation?.status !== 'running-delivery'
+          || session.state !== 'applied') throw new Error('当前审查尚无可定稿的完整交付物。')
+        assertApprovedPlan(session)
+        readReviewSourceBytes(session)
+        readReviewDocument(session.outputs, 'reviewed', 'delivery')
+        readReviewDocument(session.outputs, 'report', 'delivery')
+      }
       if (session.state !== 'applied' && session.state !== 'partial') {
         throw new Error(`contract-copilot: 当前状态 ${session.state} 没有可交付产物；需 applied 或 partial`)
       }

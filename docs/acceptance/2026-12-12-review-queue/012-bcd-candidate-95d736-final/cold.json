@@ -1,0 +1,103 @@
+{
+  "mode": "candidate-cold",
+  "side": "narrow",
+  "exit": 0,
+  "bundle": {
+    "file": "95d736dd43583399a367e20c3e1c789b1d05b0df1423c0fb30fb679c50cbcfda",
+    "runtimeEqualsDisk": true,
+    "module": "5bcbf23f2e14e7d82550d8f0d321198310ba86cc009e8b2f97446eb1c0944aa0"
+  },
+  "coldNarrow": {
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 460,
+      "height": 620,
+      "bottom": 620
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 460,
+      "height": 62.25,
+      "bottom": 62.25
+    },
+    "toolbar": null,
+    "picker": {
+      "x": 0,
+      "y": 109.25,
+      "width": 460,
+      "height": 46,
+      "bottom": 155.25
+    },
+    "desk": {
+      "x": 0,
+      "y": 109.25,
+      "width": 460,
+      "height": 510.75,
+      "bottom": 620
+    },
+    "detail": {
+      "x": 0,
+      "y": 155.25,
+      "width": 460,
+      "height": 311.75,
+      "bottom": 467
+    },
+    "currentClause": "第 4 条 · 验收",
+    "currentTitle": "验收标准与签字人未明确",
+    "severity": "高风险 · P0",
+    "titleVisibleInDetail": true,
+    "documentBodyFont": "16px",
+    "reviewBodyFont": "14px",
+    "actions": {
+      "x": 0,
+      "y": 467,
+      "width": 460,
+      "height": 153,
+      "bottom": 620
+    },
+    "choices": [
+      {
+        "y": 509,
+        "height": 32,
+        "topHit": true,
+        "centerHit": true,
+        "bottomHit": true
+      },
+      {
+        "y": 509,
+        "height": 32,
+        "topHit": true,
+        "centerHit": true,
+        "bottomHit": true
+      },
+      {
+        "y": 547,
+        "height": 32,
+        "topHit": true,
+        "centerHit": true,
+        "bottomHit": true
+      },
+      {
+        "y": 547,
+        "height": 32,
+        "topHit": true,
+        "centerHit": true,
+        "bottomHit": true
+      }
+    ],
+    "overflow": 0,
+    "documentScroll": null,
+    "reference": {
+      "detailY": 158,
+      "detailHeight": 305,
+      "firstChoiceY": 507
+    },
+    "deltaFromReference": {
+      "detailY": -2.75,
+      "detailHeight": 6.75,
+      "firstChoiceY": 2
+    }
+  }
+}

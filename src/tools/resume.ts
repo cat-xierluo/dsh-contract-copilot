@@ -67,6 +67,7 @@ export function registerResumeTool(ctx: Context, store: SessionStore): void {
 
       let note: string | undefined
       if (args.newContractPath !== undefined && args.newContractPath !== '') {
+        if (session.preflight) throw new Error('请在工作台为新版合同重新选择 DOCX，保留本轮审查与审批记录。')
         const newPath = path.resolve(expandHome(args.newContractPath))
         if (!existsSync(newPath)) throw new Error(`contract-copilot: 新版合同不存在: ${newPath}`)
         store.save({
@@ -83,7 +84,7 @@ export function registerResumeTool(ctx: Context, store: SessionStore): void {
         sessionId: refreshed.id,
         contractName: refreshed.contractName,
         state: refreshed.state,
-        nextStep: nextStepFor(refreshed.state),
+        nextStep: refreshed.preflight ? '请在工作台打开该记录，按当前步骤继续或查看交付物。' : nextStepFor(refreshed.state),
         ...(note !== undefined ? { note } : {}),
       })
     },

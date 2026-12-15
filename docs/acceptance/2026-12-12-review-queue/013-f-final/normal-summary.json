@@ -1,0 +1,273 @@
+{
+  "task": "CC-DSH-013-F",
+  "mode": "normal",
+  "status": "passed",
+  "checks": {
+    "docxRequests": [
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=draft-reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=0a12f070-15d7-487b-ac77-1560290f5aaf",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46418,
+        "sha256": "0897145c6a95602d89b9e62271d4f4da8a7440c1b855b14b66b825cbd72770dc"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=draft-report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=0a12f070-15d7-487b-ac77-1560290f5aaf",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7977,
+        "sha256": "a29656500b84e536c84c7d3ebd561308d1824c16db452fbe543c517cba70fb8e"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46418,
+        "sha256": "2b0aa61790e58a35438e810d802dea89831c76134d9b39f22ec2b3fe4541574d"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7816,
+        "sha256": "eaa40800852860688af042b6344f1b4ddd51b01c8e16e87373cc2a38a0febd34"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=source&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 37186,
+        "sha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E4%B9%99%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031325&kind=draft-reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=b96eee94-afcc-433e-bb22-6b7111a1cba1",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46497,
+        "sha256": "7b1c8506997fe817b2cf52a044657041290fa1aefeaaba580159d96a9ec05230"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E4%B9%99%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031325&kind=draft-report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=b96eee94-afcc-433e-bb22-6b7111a1cba1",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7978,
+        "sha256": "e668b57e639f865456bd12c696837a5b05394e44d91d4057f67a06a52319f0f5"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E4%B9%99%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031325&kind=reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46495,
+        "sha256": "23ffcc1f1886ee434adc09df225fd2274b865978822db5932f4a9b38ab8cdab2"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E4%B9%99%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031325&kind=report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 8026,
+        "sha256": "a0f5082858ec69cbd14902fa9b82621a64a4c1830e87fc67cc7f33f69b3d98d1"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E4%B9%99%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031325&kind=source&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 37316,
+        "sha256": "eb33017affd8d4c7ad7f9ac4e0273374795683fd33075b911efd1e99fdb55630"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E9%9A%94%E7%A6%BB%E6%A0%B7%E7%A8%BF%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031336&kind=draft-reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=649241e3-570e-40d7-8d34-d07d75770dfe",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46409,
+        "sha256": "e827fd9b241e2befe7db5e336a1ff5a0c8fd9eed553791064e030b3c816f93b5"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E9%9A%94%E7%A6%BB%E6%A0%B7%E7%A8%BF%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031336&kind=draft-report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=649241e3-570e-40d7-8d34-d07d75770dfe",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7990,
+        "sha256": "8035d9986db0aacf8e00e01143e6593a4a738bb86bf54f7ceea8acc3fba113bf"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E9%9A%94%E7%A6%BB%E6%A0%B7%E7%A8%BF%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031336&kind=reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46414,
+        "sha256": "c94cf0a8fa74428db692409c87ba7c4e4654995f7b0f53bc08b3399a0147c152"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E9%9A%94%E7%A6%BB%E6%A0%B7%E7%A8%BF%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031336&kind=report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 8038,
+        "sha256": "c6b06b8e6f1564a963d69154491ebf3580b35249b9b43edc649dac43be1ca5a5"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E9%9A%94%E7%A6%BB%E6%A0%B7%E7%A8%BF%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031336&kind=source&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 37186,
+        "sha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=supplement-09e21d57a30740e3e54be8b3e3e3&kind=draft-reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=1deea7e4-7f20-419b-89b3-70da514a9e48",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46413,
+        "sha256": "c6cc251aea4a88833f77e9269cf7681f1d7037464da8be8cd700afe270ca1516"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=supplement-09e21d57a30740e3e54be8b3e3e3&kind=draft-report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3&draftId=1deea7e4-7f20-419b-89b3-70da514a9e48",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7977,
+        "sha256": "a00f93466baed2827ed4a6538f3ab72b0d4101b4b1bdd3dfa10d0f7b6065d024"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=supplement-09e21d57a30740e3e54be8b3e3e3&kind=reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46411,
+        "sha256": "5f7c91ccd12fc91cec66f849808be51fd40c6a4f9faaf6e479b6db45e9a1ca06"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=supplement-09e21d57a30740e3e54be8b3e3e3&kind=report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 8025,
+        "sha256": "a9360526014fd657a94e7a2ebfbb412b9017b95dd95a9fe32fc8e542b29d263a"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=supplement-09e21d57a30740e3e54be8b3e3e3&kind=source&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 37186,
+        "sha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=reviewed&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 46418,
+        "sha256": "2b0aa61790e58a35438e810d802dea89831c76134d9b39f22ec2b3fe4541574d"
+      },
+      {
+        "url": "http://127.0.0.1:59918/api/contract-copilot.download?sessionId=%E4%B8%A4%E5%8D%95%E7%94%B2%E8%BD%AF%E4%BB%B6%E9%87%87%E8%B4%AD%E4%B8%8E%E5%AE%9E%E6%96%BD%E5%90%88%E5%90%8C-20261213031320&kind=report&expectedHostId=ac1b372b-d4f9-4e1c-96f7-ff2952dd54f3",
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "byteLength": 7816,
+        "sha256": "eaa40800852860688af042b6344f1b4ddd51b01c8e16e87373cc2a38a0febd34"
+      }
+    ],
+    "servedClientSha256": [
+      "d5f6d2970c95f87371a759e42e9b69bc5734f5b372e2374d8f236403a92c362a"
+    ],
+    "expectedClientSha256": "d5f6d2970c95f87371a759e42e9b69bc5734f5b372e2374d8f236403a92c362a",
+    "sources": {
+      "firstSha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+      "secondSha256": "eb33017affd8d4c7ad7f9ac4e0273374795683fd33075b911efd1e99fdb55630",
+      "isolationSha256": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+      "sameNameControl": "two copies of first source"
+    },
+    "emptyState": true,
+    "firstChainDraft": {
+      "comments": 3,
+      "inserts": 5,
+      "deletes": 6
+    },
+    "omissionGate": {
+      "disabledBefore": true,
+      "enabledAfter": true
+    },
+    "firstDelivery": {
+      "reviewedHash": "2b0aa61790e58a35438e810d802dea89831c76134d9b39f22ec2b3fe4541574d",
+      "reportHash": "eaa40800852860688af042b6344f1b4ddd51b01c8e16e87373cc2a38a0febd34",
+      "experienceCandidate": true
+    },
+    "firstExperienceSaved": true,
+    "knowledgeFirst": {
+      "visible": true,
+      "overflow": false,
+      "focusRestored": true
+    },
+    "secondRecommendation": {
+      "visible": true,
+      "defaultSelected": false,
+      "sourceVisible": true
+    },
+    "materialSetup": {
+      "disabledBeforeTranscriptionCheck": true,
+      "screenshotStatus": "unverified"
+    },
+    "secondFindingEvidence": {
+      "sessionId": "两单乙软件采购与实施合同-20261213031325",
+      "ruleId": "38c3ed84-d356-466c-9613-27c85e3d2005",
+      "ruleRevision": 1,
+      "citedRuleId": "38c3ed84-d356-466c-9613-27c85e3d2005",
+      "citedRuleRevision": 1,
+      "materialIds": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "opened": true,
+      "ruleVisible": true,
+      "materialsVisible": true,
+      "statusesVisible": true
+    },
+    "secondRuleFrozen": true,
+    "secondChainDelivered": true,
+    "secondDeliveryHashes": {
+      "reviewed": "23ffcc1f1886ee434adc09df225fd2274b865978822db5932f4a9b38ab8cdab2",
+      "report": "a0f5082858ec69cbd14902fa9b82621a64a4c1830e87fc67cc7f33f69b3d98d1"
+    },
+    "sideSwitchNoRecommendation": true,
+    "clientSwitch": {
+      "notice": true,
+      "ruleCleared": true
+    },
+    "otherScopeNoRecommendation": true,
+    "otherChainDelivered": true,
+    "followupDisclosureCollapsedAfterSave": false,
+    "followupInnerOpenAfterSave": true,
+    "followupRoundOpened": true,
+    "followupRoundDelivered": {
+      "reviewedHash": "5f7c91ccd12fc91cec66f849808be51fd40c6a4f9faaf6e479b6db45e9a1ca06",
+      "reportHash": "a9360526014fd657a94e7a2ebfbb412b9017b95dd95a9fe32fc8e542b29d263a"
+    },
+    "parentPreserved": {
+      "reviewed": true,
+      "report": true
+    },
+    "followupReturnOriginalFocused": true,
+    "sameNameRecords": {
+      "count": 2,
+      "uniqueShortIds": true
+    },
+    "hostDiagnostics": {
+      "errorCount": 0
+    },
+    "pageErrors": [],
+    "browserClosed": true,
+    "hostStopped": true
+  },
+  "failedChecks": [],
+  "pageErrors": [],
+  "clientSha256": "d5f6d2970c95f87371a759e42e9b69bc5734f5b372e2374d8f236403a92c362a",
+  "hostSha256": "fbb6363a44844a43b67ceda3837f1c7efa4de8d62804a8c023393ba77ee3e3fe",
+  "analysis": "deterministic 012-F agent with real isolated Host and Skill CLI",
+  "transport": "same-origin cookie; browser plus isolated HTTP wrapper around real Host RPC/SSE/download/import",
+  "notVerified": [
+    "real model quality and rule influence",
+    "per-finding rule citation",
+    "native Desktop chrome and system file picker",
+    "real Host restart"
+  ],
+  "browserVersion": "159.0.8154.58",
+  "evidenceGate": {
+    "status": "PASS",
+    "failedChecks": [],
+    "notVerified": [],
+    "scope": "Synthetic review workflow and artifact identity"
+  }
+}

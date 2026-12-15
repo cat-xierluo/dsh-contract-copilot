@@ -1,0 +1,92 @@
+# 013 二进制与隐私复核
+
+复核人：`root`（本地候选验收）
+
+这些 PNG 均为本轮隔离 Desktop/浏览器验收生成的合成界面截图，内容只含合成合同、合成客户/口径与工作台控件；未使用真实客户材料、真实凭据或真实案号。格式为 PNG，已用 `file` 核对。
+
+`plugins/dsh-suitagent/TASKS.md` 的 landline 命中为既有任务编号/日期片段 `0930_20261004`、`002_20261004` 的正则误报，不是电话号码。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/cold-narrow-before-tab.png` | `f2bb6bd3bc076074bbc0b46ca1e225356793f1f00d5eb3e6f6b38034c69f3f6c` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/cold-narrow-operations.png` | `d53879e17f17366d3eb436e3c3e0dd57cfee1daf28919bfc92fc4bc0640b46ea` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/expanded-large.png` | `fefb98dab843b28188ae68e4d071a9af282e99ef0373238c843f037c47a541cc` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/large-cold.png` | `07bbb48fa22e1a1b08d22a13396507d0de75794123801297ad78c887a0da42ff` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/large-comment.png` | `b62c7dbc0ca892781525e3b728004271abbe8f8bb150914ce49e113c61ea38b3` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/large-original.png` | `9f74ebba7cd786f0f71ee6dd730c215421ed90bcddee5fb1c441921108aed38f` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/large-switched.png` | `a1ff0838fee668081dc0ecdc68ee345e6909a5dca029f09df4a7cf389777735c` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/pre-bundle.png` | `5ae5210cfe584791fb2ee6adfaef46ae015976f353c7ff2f8022cfb093fb97fc` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/resized-narrow.png` | `d53879e17f17366d3eb436e3c3e0dd57cfee1daf28919bfc92fc4bc0640b46ea` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/resized-short.png` | `731c1a88b020da125e255bf85a95d4c0d115bc2d217af035e4e89d0febd5828b` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-a-baseline/resized-wide.png` | `9cc784edc2db008cce6ae28bf8a26241d89dce449042d4d6938bc9af23e66496` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-635085-final/core-d-dark-narrow.png` | `f195e0399504119e19103179b03e6c0c6a51ee5b52667a787dac9c1e91c48a40` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-635085-final/final-layout-1000.png` | `4befab28d4424b98ca003dc273cd91103eacf5d7451359117b0166cb54c3117f` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-635085-final/final-layout-460-document.png` | `682967d1fc7e5c7af1f82e7f3b9f42e194aefd810dd58d075ff1cc202f51c42a` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-635085-final/final-layout-841.png` | `323e9eef9051876481983e6fb271ad1d6d3eb914eca9b35176532c9f7b697ef9` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-6f0-targeted/comment-matrix-841.png` | `aebc88e247f8ddfddd9fe4a52b581c5b7e9866741a39d15e16e812c38e2a893b` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-6f0-targeted/long-title-841.png` | `4b33e274b8481699700922eda6fb886c6aaa2f4c91e54ad6affe8705b3d35c6a` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-6f0-targeted/record-identity-841.png` | `152b24021b777a2d47aee936415f66d9106a5874385916246a62f0469891f8d5` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-955092-core/core-d-dark-narrow.png` | `0d045db428d44258bdab954d426e35a217b1922a10b24ab204bd24cd77807274` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/boundary-1159.png` | `2c1cad9be370cbbd0a68583d043dfcf5ee11e3df996da15f807200f01d70b867` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/boundary-1160.png` | `ad1194c7a62d8d8295f707dd2eaeb050ab182866267c8f525084eeb58b4fb655` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/boundary-840.png` | `f2f7dae4a6d904a0c4ddff477effeb656cdd8f3a4f6e981e43580ce706cac8ec` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/boundary-841.png` | `b2d35097a5d50d82d2d1db05a4082d7923fa0a7fc46acc197d8c6c4ad2834d3f` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/cold-narrow-before-tab.png` | `4f222d66a56f67f6ce24ecb8bf0bbec2945176fec275cb45d78acd98604349dc` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/cold-narrow-operations.png` | `cf9ce0c915e61b03b58236ce3c9480848942364467cf6277e2a9b695220ad994` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/exact-boundary-1159.png` | `c10935f3e1cc89e7c76023263523e3e089318fcc9e40e058f7da7501c316a58d` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/exact-boundary-1160.png` | `30a861ce813e8c6322083161ac22ec0cb7fc1f30e15ede2bd54f658ed077aa0c` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/expanded-large.png` | `2cc9729a7fee852b07d0895d0961e8f8d03794906cae81224b7782080a58a6bc` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/large-cold.png` | `82d20d5dc24ff5bf4a6e0c1e8f06103b898ec6e31bb0f36d78f14d1eb0ca7391` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/large-comment.png` | `407562e85b672ed77a417e6f3f0d2bf0877cf087e6df637b5483c9e1e0d9de13` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/reader-more-open.png` | `3863d55fab9632dbf46c092040afd1777e80ae7b047edf43e2a4820f69c70738` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/resized-narrow.png` | `cf9ce0c915e61b03b58236ce3c9480848942364467cf6277e2a9b695220ad994` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/resized-short.png` | `2b78739d0b207df49063dd9a56eab582e4310083c979a0c0c64904b2c4d0a967` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-95d736-final/resized-wide.png` | `43da9c38e0a3a197a1ca8facffb619a2d6b9c3cb03a49d7a223fcdeb94f3a2f0` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/boundary-1159.png` | `589ce447600480baab806a583ed6876a17a6e5c0551a35bd426f684128ecf80c` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/boundary-1160.png` | `7f6e984d9f55cb892df78bdb77ddfebaeb5b6015c91955f79f4b5dcc07028e04` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/boundary-840.png` | `ea50d63d24d698ac5a3f4b921c7788886ba698d62f4ab87be4d4d0efcff800cb` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/boundary-841.png` | `c53a576a526826e1f48075cb0cd1c91eb29ea62bb99ed66b72da0d83073ba457` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/cold-narrow-before-tab.png` | `4f222d66a56f67f6ce24ecb8bf0bbec2945176fec275cb45d78acd98604349dc` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/cold-narrow-operations.png` | `f1c1339dce322a228d8a393e30818126b4b9f73394203fb75d0a4dc6a3e09fa3` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/expanded-large.png` | `5d829d2ec4961f62419423df5433165cc3cb2869241a044ce4cf8988079b6bcb` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/large-cold.png` | `881e7615ad8c2438a3c0c4e2277854643321cfa7e47541325ad24203e195e79f` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/large-comment.png` | `eefa2b48c8c05561f74fcdf26cb5af2fa1e045b91f801877e55e63ecebce3292` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/resized-narrow.png` | `f1c1339dce322a228d8a393e30818126b4b9f73394203fb75d0a4dc6a3e09fa3` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/resized-short.png` | `3617d6f5ae1a517bea06972bad7494879af66391387144e7de21b92e4a511afa` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-bcd-candidate-c111-replay1/resized-wide.png` | `174bbe09cfe4306aeda83fe1c844081bf4ddb7f9c46227243d9bdcc2aa0b9dc9` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/candidate-1000-620.png` | `c423dc17a83eb609254d842d0aa2b483fed3935970319fe13849baf14e310106` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/candidate-1000-820.png` | `97b074c51aa841e347376ca70ed53d280aaa880b138023cac72deef31584300d` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/candidate-1230-820.png` | `1e285b2e4d7d8bdadec7f11a3aafe347e69e705e49b362c8a2afda6d19f89bce` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/candidate-460-620.png` | `05488a6212240861f2803d1aaa681c4f994edcdb3d935b28bb8d7393ab0b643b` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/candidate-comments-841.png` | `9eeb6fde86edf58ca92abc850a5d2ea57e88e0aa37ade167bb447db01b460dee` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/partial-after.png` | `f130b6a0949d214a89e8c9522e7034e60be05c71e9f6586fc560a579b2b13ee9` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/partial-before.png` | `cd0d2b300304809c30fdebb2a849be9850400cc0049860c3129245e128d2feaa` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/prototype-1000-620.png` | `be890570c315f8e8aadfab86dd6087b6a443d4ac7b932b7018f36ee9e94f0f1e` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/prototype-1000-820.png` | `b940a065eb31928682a4898d8ede90af6b982f06cf8ab7f603821b0cc21029d5` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/prototype-1230-820.png` | `855d080b754c3fc740817d9b2d77d376fde2eb543dadca25bd0a0e85219b2742` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/012-final/prototype-460-620.png` | `59054b99aa5ecaa191ab629115da6c6346eb26d0eeabe1e3921931beaf836502` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-d1-native/native-a-narrow.png` | `b20e40f2d1598d6d21d7a379d510849a2145b70dca7a3515129bbfed0a2b4763` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-d1-native/native-a-wide.png` | `dd64fba4594e33207152a2262f8e08cbe5f4f15b68bfa3ff3530b2f9d1bd7719` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-d1-native/native-b-narrow.png` | `c94dc97bfd576e03ac81418463a119ad6599d2a3e28dcfb039b63a5146e54c09` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-d1-native/native-b-wide.png` | `4f586996988a50b66e4f4eeb53f12a421a93f76c9ac155ed00e875b2615fc386` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-e-experience/013-e-decisions-preserved.png` | `d037632a9ccd8460096b47b3444bdd95196812f47c60a4d440ec12dd857ab6d0` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-e-experience/013-e-return-journey.png` | `2b11e82e404e8baebe654131e7630f7ae8ccf5845df23e25e8eb9caa170aa6cf` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-e-experience/013-e-revision-cleared.png` | `c864d6cc200507d30f5d4bf4a38eb721645eed14cf2c8029c734e409f13c6c27` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-e-experience/013-e-rules-reviewed.png` | `4744245aab7ac86070859d9957b8461ac58b0d55ddb704f13164b688d48e8c07` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-f-final/second-finding-evidence.png` | `e1c9beae572b0e67ecf42758991699339d940ada63fff52b7ba7042260ef6a4a` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-f-page/second-finding-evidence.png` | `e1c9beae572b0e67ecf42758991699339d940ada63fff52b7ba7042260ef6a4a` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-final/1000x620-comment.png` | `a28840123aaaffa8f9f271c869f4dd4b8c77fc2affa24a6699f3ee01e5a4b936` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-final/460x620-comment-review.png` | `46d82d56e8c2c0206c7706ba4ad4d87322b52835fd5362b366c4005b72e8dedd` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-final/stages-1000x620.png` | `d09824fce4939c1c33f88edaa69f0c7acfb18cbcc6cd4e0acfcb8276faa9679d` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/013-final/stages-460x620.png` | `7d5dbcf497ddefcf7e6f4b5ad5fd1bd79577ef4c87a469a4794ec7c80caedcaa` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-dark-460.png` | `c2f116c6a30074c13f9a576e3f508994d0c9f899b1bee09dd9219f0f783dd12d` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-delivered.png` | `db0c6c178acc7b7a1a4d8c45598aca8ae077f5eaf8cec58a8274268ca78f65cd` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-narrow-queue.png` | `13917092415f88c487f8d30752e846e54a62ea2217257f85caf38a867b0cf07d` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-narrow-returned.png` | `1057eec76c85450c082437c0bd370c867c1742c8747bb6ea004ec28cbf0e9902` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-narrow-short.png` | `fc9777f69bf9d624e22d667cb2a8b0b097a1ba3e214efb7990affd424794362f` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-narrow-source.png` | `612025ffd14d601a15a824e04a0bc7b2da084e571314e3590399bc2d0058c7be` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-wide-at-r002.png` | `64b29d8f392eab256328d0916e0ae65d17b1f78c942c1abb3bb6828c8cd73765` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-wide-complete.png` | `f134062f45e8654d24fec61173d79809cf6183e84b58271a5aa1b934fa30d707` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-wide-initial.png` | `85170239d6ad150dd6d5938cf23241863a94bb6647338a18fdb6d062c712b8f9` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-wide-returned.png` | `259d1090e5038567f37a65168a8894627a26093262871b2d9eca6e9c4c74bdd9` |
+| `plugins/dsh-contract-copilot/docs/acceptance/2026-12-12-review-queue/11g-wide-source.png` | `7d9a8f22c3f5883c08212a6f2583fe29d1058472c80ec41c74794c256b9e409d` |

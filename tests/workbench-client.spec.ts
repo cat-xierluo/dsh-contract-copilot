@@ -3,30 +3,32 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { ContractCopilotClient, type WorkbenchConnection } from '../src/client/api.ts'
+import { placeCommentMark } from '../src/client/WordEnginePane.tsx'
+import { workbenchVisualCss } from '../src/client/workbench-visual.ts'
+import { isDuplicateCommentText } from '../src/client/decision-model.ts'
 import {
   adjacentPaneId,
+  DELIVERY_SECTIONS,
   DIALOG_FOCUS_POLICY,
   DSH_THEME_TOKENS,
-  downloadLinkStyle,
   escapeClosesDialog,
   FOCUSABLE_SELECTOR,
   historyDotStyle,
   insDelCss,
-  isNarrowWidth,
-  NARROW_BREAKPOINT_PX,
   NARROW_TABS,
-  narrowMediaQuery,
-  narrowTabStyle,
   OPERATIONS_SECTIONS,
   PAPER_COLOR_STYLE_KEYS,
   progressBarStyle,
   railButtonStyle,
+  readersShareLayout,
+  recordShortId,
   S,
-  sessionRowStyle,
   statusDotStyle,
   viewButton,
-  WIDE_COLUMN_SECTIONS,
-  WORKBENCH_SECTIONS,
+  workbenchTier,
+  wordStyleText,
+  wordFontStack,
+  wordLayoutFor,
   wrapIndex,
   WORD_VIEW_HOLDER_CLASS,
   NAVIGATOR_RESET_INPUTS,
@@ -53,6 +55,8 @@ import {
   commentBodyExcerpt,
   commentAriaLabel,
   commentOpenUpdate,
+  commentParagraphGroups,
+  splitSelectedCommentGroup,
   activateCommentFromTarget,
   enhanceWordCommentMarkers,
   executeNavigationRequest,
@@ -60,6 +64,7 @@ import {
   WORD_COMMENT_MARKER_GLYPH,
 } from '../src/client/Workbench.tsx'
 import {
+  WORD_VIEW_ACTIVATABLE_SELECTOR,
   WORD_VIEW_PLACEHOLDER_SELECTOR,
   type CommentNavigator,
   type NavElement,
@@ -137,16 +142,13 @@ const ALL_STYLES: Array<Record<string, unknown>> = [
   viewButton(true), viewButton(false),
   railButtonStyle(true, true), railButtonStyle(true, false), railButtonStyle(false, true), railButtonStyle(false, false),
   statusDotStyle(true, true), statusDotStyle(true, false), statusDotStyle(false, true), statusDotStyle(false, false),
-  sessionRowStyle(true), sessionRowStyle(false),
-  narrowTabStyle(true), narrowTabStyle(false),
   progressBarStyle(true, false, false), progressBarStyle(false, true, true), progressBarStyle(false, false, false),
   historyDotStyle(true), historyDotStyle(false),
-  downloadLinkStyle('reviewed'), downloadLinkStyle('report'),
   commentRowStyle(true), commentRowStyle(false),
 ]
 
 function referencedTokens(): Set<string> {
-  const tokens = new Set<string>()
+  const tokens = new Set(Array.from(workbenchVisualCss.matchAll(/var\((--dsw-[a-z0-9-]+)/g), match => match[1]))
   for (const style of ALL_STYLES) {
     for (const value of styleStrings(style)) {
       for (const match of value.matchAll(/var\((--[a-z0-9-]+)/g)) tokens.add(match[1])
@@ -223,30 +225,70 @@ describe('workbench theme tokens', () => {
 })
 
 describe('workbench narrow layout control', () => {
-  it('reaches every section in the narrow tabs exactly as the wide columns do', () => {
-    const flat = (sections: readonly string[]): string[] => sections.flatMap(section => [...section])
-    expect(flat(WIDE_COLUMN_SECTIONS)).toEqual([...WORKBENCH_SECTIONS])
-    expect(flat(NARROW_TABS.map(tab => tab.sections))).toEqual([...WORKBENCH_SECTIONS])
-    const operationsTab = NARROW_TABS[NARROW_TABS.length - 1]
-    expect(operationsTab.sections).toEqual([...OPERATIONS_SECTIONS])
-    expect(WIDE_COLUMN_SECTIONS[WIDE_COLUMN_SECTIONS.length - 1]).toEqual([...OPERATIONS_SECTIONS])
-    for (const tab of NARROW_TABS) expect(tab.sections.length).toBeGreaterThan(0)
+  it('gives same-name records a short stable identity without replacing the full id', () => {
+    expect(recordShortId('sample-a')).toBe('sample-a')
+    expect(recordShortId('03f7a91c-2f9e-4c4a-8f3f-9d4b6a1c2e3f')).toBe('03f7a91c…2e3f')
+    expect(recordShortId(' another-record ')).toBe('another-record')
+    expect(recordShortId('软件采购合同-20261211101403')).toBe('20261211-101403')
+    expect(recordShortId('软件采购合同-20261212101403')).not.toBe(recordShortId('软件采购合同-20261211101403'))
+    expect(recordShortId('软件采购合同-20261211101403-2')).not.toBe(recordShortId('软件采购合同-20261211101403-3'))
+  })
+  it('puts delivered files first while keeping all review sections reachable', () => {
+    expect(DELIVERY_SECTIONS[0]).toBe('deliverables')
+    expect([...DELIVERY_SECTIONS].sort()).toEqual([...OPERATIONS_SECTIONS].sort())
+    expect(NARROW_TABS.map(tab => tab.id)).toEqual(['document', 'operations'])
   })
 
-  it('engages at or below the 900px breakpoint and stays wide above it', () => {
-    expect(NARROW_BREAKPOINT_PX).toBe(900)
-    expect(isNarrowWidth(899)).toBe(true)
-    expect(isNarrowWidth(900)).toBe(true)
-    expect(isNarrowWidth(901)).toBe(false)
-    expect(narrowMediaQuery()).toBe('(max-width: 900px)')
+  it('selects columns using the area left after the host sidebar takes space', () => {
+    expect(workbenchTier(820)).toBe('narrow')
+    expect(workbenchTier(840)).toBe('narrow')
+    expect(workbenchTier(841)).toBe('wide')
+    expect(workbenchTier(1279)).toBe('wide')
+    expect(workbenchTier(1280)).toBe('wide')
+    expect(workbenchTier(1281)).toBe('dock')
+  })
+
+  it('reflows a narrow paper without forcing reflow when actual size is selected', () => {
+    expect(wordLayoutFor(460, false)).toBe('reading')
+    expect(wordLayoutFor(599, false)).toBe('reading')
+    expect(wordLayoutFor(600, false)).toBe('paper')
+    expect(wordLayoutFor(460, true)).toBe('paper')
+    expect(wordLayoutFor(599, false, 794)).toBe('reading')
+    expect(wordLayoutFor(600, false, 794)).toBe('reading')
+    expect(wordLayoutFor(755, false, 794)).toBe('paper')
+    expect(wordLayoutFor(600, false, 600)).toBe('paper')
   })
 
   it('moves between panes with wrapping arrow-key navigation', () => {
-    expect(adjacentPaneId('tasks', 1)).toBe('document')
     expect(adjacentPaneId('document', 1)).toBe('operations')
-    expect(adjacentPaneId('operations', 1)).toBe('tasks')
-    expect(adjacentPaneId('tasks', -1)).toBe('operations')
+    expect(adjacentPaneId('operations', 1)).toBe('document')
+    expect(adjacentPaneId('document', -1)).toBe('operations')
     expect(adjacentPaneId('operations', -1)).toBe('document')
+  })
+
+  it('does not carry a pixel scroll position across the engine layout boundary', () => {
+    // Page layout and continuous reflow place the same clause at different offsets;
+    // only readers that share a layout may restore a saved scroll top.
+    expect(readersShareLayout('engine', 'flow')).toBe(false)
+    expect(readersShareLayout('flow', 'engine')).toBe(false)
+    expect(readersShareLayout('flow', 'pages')).toBe(true)
+    expect(readersShareLayout('pages', 'flow')).toBe(true)
+  })
+
+  it('gives neighboring paragraphs usable comment marks even near the viewport edge', () => {
+    const mark = { left: 90, top: 15, width: 20 }
+    expect(placeCommentMark(mark, [{ ...mark, top: 10 }], 80)?.top).toBe(33)
+    expect(placeCommentMark({ ...mark, top: 59 }, [{ ...mark, top: 56 }], 80)?.top).toBe(33)
+    expect(placeCommentMark(mark, [{ left: 0, width: 20, top: 10 }], 80)?.top).toBe(15)
+    expect(placeCommentMark(mark, [{ ...mark, top: 0 }], 21)).toBeUndefined()
+  })
+
+  it('does not save engine probe offsets as the reading position', () => {
+    const source = readFileSync(new URL('../src/client/WordEnginePane.tsx', import.meta.url), 'utf8')
+    const handler = source.split('\n').find(line => line.includes('onScrollPosition(event.currentTarget.scrollTop)'))
+    expect(handler).toContain('!probing.current')
+    expect(source).toContain('probing.current = true')
+    expect(source).toContain('probing.current = false')
   })
 })
 
@@ -297,12 +339,42 @@ describe('workbench comment navigation', () => {
   it('开启批注渲染并显式固定 docx class（引用气泡 .docx-comment-ref 依赖该插值）', () => {
     const options = wordRenderOptions()
     expect(options.renderComments).toBe(true)
+    expect(options.renderFootnotes).toBe(true)
     expect(options.className).toBe('docx')
   })
 
   it('两种视图的挂载点带可导航的 holder class', () => {
     expect(WORD_VIEW_HOLDER_CLASS).toBe('ccp-docx-word')
     expect(SIMPLE_VIEW_HOLDER_CLASS).toBe('ccp-doc ccp-docx-simple')
+  })
+
+  it('gives Chinese text the East Asian face Word pairs with the declared Latin font', () => {
+    const latinOnly = wordFontStack('Calibri')
+    expect(latinOnly.startsWith('Calibri, "SimSun"')).toBe(true)
+    expect(latinOnly).toContain('"Songti SC"')
+    expect(wordFontStack(latinOnly)).toBe(latinOnly)
+  })
+
+  it('keeps declared families first and adds local equivalents for office fonts', () => {
+    const fangSong = wordFontStack("'Times New Roman', '仿宋_GB2312'")
+    expect(fangSong.startsWith("'Times New Roman', '仿宋_GB2312', ")).toBe(true)
+    expect(fangSong).toContain('"STFangsong"')
+    expect(fangSong).not.toContain('SimSun')
+    expect(wordFontStack('"PingFang SC"')).toBe('"PingFang SC"')
+    expect(wordFontStack('')).toBe('')
+    expect(Object.keys(wordRenderOptions()).sort()).toEqual(['className', 'experimental', 'ignoreLastRenderedPageBreak', 'renderChanges', 'renderComments', 'renderFootnotes', 'useBase64URL'])
+  })
+
+  it('extends font families inside the renderer style sheet and leaves other rules intact', () => {
+    const css = '.docx_title{font-family:Calibri;font-size:26pt;color:#1d1d1b}.docx p{font-family:"PingFang SC";margin:0}.docx b{font-family:Cambria !important}'
+    const rewritten = wordStyleText(css)
+    expect(rewritten).toContain('.docx_title{font-family: Calibri, "SimSun"')
+    expect(rewritten).toContain(';font-size:26pt;color:#1d1d1b}')
+    expect(rewritten).toContain('.docx p{font-family: "PingFang SC";margin:0}')
+    expect(rewritten).toMatch(/\.docx b\{font-family: Cambria, "SimSun"[^}]* !important\}/)
+    expect(wordStyleText(rewritten)).toBe(rewritten)
+    const embeddedFont = '@font-face{font-family:InternalWordFont;src:url(data:font/ttf;base64,UEs)}'
+    expect(wordStyleText(embeddedFont)).toBe(embeddedFont)
   })
 
   /**
@@ -317,6 +389,45 @@ describe('workbench comment navigation', () => {
     if (line === undefined) throw new Error(`Workbench 源码应渲染 ${marker}`)
     return line
   }
+
+  it('批注在当前复核区内展开，不再隐藏决定区或取消条款定位', () => {
+    // 015 起批注只保留一套入口：文内已有批注时不再向复核区传第二份目录。
+    expect(workbenchSourceLine('commentPanel={!commentsInDocument && showingComments')).toContain('renderComments()')
+    // 文内批注区有界滚动，展开全文不挤走决定区。
+    const inDocument = workbenchSourceLine('{commentsInDocument && showingComments ?')
+    expect(inDocument).toContain('maxHeight')
+    expect(inDocument).toContain('overflow')
+    expect(workbenchSourceLine('draftAnchor={expectedVariant')).not.toContain('showingComments')
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    expect(source).not.toContain('showingComments ? { display: \'none\'')
+    expect(source).not.toContain('showingComments ? <div className="ccp-comments-panel"')
+    // 交付/窄窗的备用入口与文内入口互斥，同一时刻只渲染一处批注全文。
+    expect(workbenchSourceLine('showingComments ? renderComments() : null}')).toContain('!commentsInDocument')
+  })
+
+  it('只在接受当前 Host 快照后清除断线提示（新 Host 或过期响应保持未同步状态）', () => {
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    const start = source.indexOf('const loadList = async')
+    const end = source.indexOf('void loadList()', start)
+    const loadList = source.slice(start, end)
+    expect(loadList).toContain('latestWorkbench.current.adoptFirstSession(data)')
+    expect(loadList).toContain("adoption === 'new-host'")
+    expect(loadList.indexOf("adoption === 'new-host'")).toBeLessThan(loadList.indexOf('setOffline(false)'))
+    expect(loadList).toContain('const request = sync.begin()')
+    expect(loadList.match(/sync.canReportFailure\(request\)/g)).toHaveLength(2)
+    expect(source).toContain('client.setWriteGuard(() => hostChangePendingRef.current || identityUnconfirmedRef.current)')
+    expect(source).toContain('setDecisionCache(new Map())')
+    expect(source).toContain('followupDrafts.current.clear()')
+    expect(workbenchSourceLine('busy={commandBlocked || busyAgent} returnTarget=')).toContain('followups={followupDrafts.current}')
+    expect(source).toContain('updateHostChangePending(true)')
+    expect(source).toContain('updateHostChangePending(false)')
+    expect(source).toContain("setLiveUpdatesLost(true)")
+    expect(source).toContain("setLiveUpdatesLost(false)")
+    const snapshotStart = source.indexOf("events.addEventListener('snapshot'")
+    const snapshotEnd = source.indexOf("events.addEventListener('session'", snapshotStart)
+    const snapshot = source.slice(snapshotStart, snapshotEnd)
+    expect(snapshot.indexOf("if (adoption !== 'adopted') return")).toBeLessThan(snapshot.indexOf('setOffline(false)'))
+  })
 
   it('word 与 simple 两个挂载点 div 都接到 holder ref（接线丢失即导航静默失效）', () => {
     expect(workbenchSourceLine('className={WORD_VIEW_HOLDER_CLASS}')).toContain('ref={wordHolder}')
@@ -453,6 +564,20 @@ describe('session 激活的导航状态清理', () => {
   })
 })
 
+describe('paragraph comment groups', () => {
+  it('expands every comment in the selected paragraph and groups the rest without guessing', () => {
+    const first: DocComment = { ...exactComment, id: '1', anchor: { status: 'exact', paragraphIndex: 4, quote: '验收' } }
+    const second: DocComment = { ...first, id: '2', text: '同段第二条批注' }
+    const elsewhere: DocComment = { ...first, id: '3', anchor: { status: 'exact', paragraphIndex: 8, quote: '保密' } }
+    const unlocated: DocComment = { ...fallbackComment, id: '4', anchor: { status: 'fallback', reason: 'orphan-comment' } }
+    const split = splitSelectedCommentGroup([first, second, elsewhere, unlocated], '2')
+    expect(split.selectedGroup.map(comment => comment.id)).toEqual(['1', '2'])
+    expect(split.otherGroups.map(group => group.map(comment => comment.id))).toEqual([['3'], ['4']])
+    expect(commentParagraphGroups([first, second, elsewhere, unlocated])).toHaveLength(3)
+    expect(splitSelectedCommentGroup([first, second], 'missing').selectedGroup).toEqual([])
+  })
+})
+
 describe('侧栏批注条目：全量渲染与可访问名称', () => {
   const many: DocComment[] = Array.from({ length: 13 }, (_, index) => ({
     id: String(index + 1),
@@ -493,16 +618,16 @@ describe('侧栏批注条目：全量渲染与可访问名称', () => {
 
 describe('侧栏打开批注：选中与导航请求同帧更新', () => {
   it('打开即选中该条目，并生成 seq 递增的导航请求以支持重复点击', () => {
-    const first = commentOpenUpdate({}, exactComment)
+    const first = commentOpenUpdate(0, exactComment)
     expect(first.selectedCommentId).toBe('7')
     expect(first.navigationRequest).toEqual({ comment: exactComment, seq: 1 })
-    const second = commentOpenUpdate({ navigationRequest: first.navigationRequest }, exactComment)
+    const second = commentOpenUpdate(first.navigationRequest.seq, exactComment)
     expect(second.selectedCommentId).toBe('7')
     expect(second.navigationRequest.seq).toBe(2)
   })
 
   it('改点另一条批注时选中态跟随点击目标', () => {
-    const next = commentOpenUpdate({ navigationRequest: { comment: exactComment, seq: 5 } }, fallbackComment)
+    const next = commentOpenUpdate(5, fallbackComment)
     expect(next.selectedCommentId).toBe('9')
     expect(next.navigationRequest.comment).toBe(fallbackComment)
     expect(next.navigationRequest.seq).toBe(6)
@@ -522,6 +647,10 @@ describe('正文反向命中后的侧栏批注匹配', () => {
 
   it('无命中返回 undefined', () => {
     expect(findDocCommentByRefId([exactComment, fallbackComment], 'word', '404')).toBeUndefined()
+  })
+  it('拒绝同一文档中不可区分的重复批注 ID', () => {
+    const duplicate = { ...exactComment, anchorId: 'different-anchor' }
+    expect(findDocCommentByRefId([exactComment, duplicate], 'word', '7')).toBeUndefined()
   })
 })
 
@@ -581,8 +710,8 @@ function enhanceFakeRoot(markers: readonly ReturnType<typeof enhanceFakeMarker>[
   }
 }
 
-describe('enhanceWordCommentMarkers：run 样式占位升级为批注入口', () => {
-  it('只按占位选择器查询，可解析的占位获得按钮语义、可达名称与入口字形', () => {
+describe('enhanceWordCommentMarkers：为 Word 批注入口添加键盘语义', () => {
+  it('可解析的占位获得按钮语义、可达名称与入口字形', () => {
     const selectors: string[] = []
     const ariaLabel = '查看这条批注'
     const marker = enhanceFakeMarker('end of comment #0')
@@ -590,7 +719,7 @@ describe('enhanceWordCommentMarkers：run 样式占位升级为批注入口', ()
 
     const enhanced = enhanceWordCommentMarkers(root, ariaLabel)
 
-    expect(selectors).toEqual([WORD_VIEW_PLACEHOLDER_SELECTOR])
+    expect(selectors).toEqual([WORD_VIEW_ACTIVATABLE_SELECTOR])
     expect(enhanced).toBe(1)
     expect(marker.attrs).toEqual({
       role: 'button',
@@ -599,6 +728,15 @@ describe('enhanceWordCommentMarkers：run 样式占位升级为批注入口', ()
       title: ariaLabel,
     })
     expect(marker.textContent).toBe(WORD_COMMENT_MARKER_GLYPH)
+  })
+
+  it('原生引用气泡获得相同的可达名称并保留渲染器的内容', () => {
+    const marker = enhanceFakeMarker('comment #7 by Reviewer', '已有入口')
+    marker.attrs.class = 'docx-comment-ref'
+
+    expect(enhanceWordCommentMarkers(enhanceFakeRoot([marker], []), '查看批注')).toBe(1)
+    expect(marker.attrs).toMatchObject({ role: 'button', tabindex: '0', 'aria-label': '查看批注' })
+    expect(marker.textContent).toBe('已有入口')
   })
 
   it('不可解析的占位（无相邻节点/错误邻接）保持原样且不计数，不制造死按钮', () => {
@@ -705,8 +843,8 @@ describe('word 占位入口样式：限定在 Word 视图容器内', () => {
   })
 
   it('提供键盘焦点环与指针反馈，颜色走 DSH 主题 token', () => {
-    expect(insDelCss).toContain('.ccp-docx-word .docx_commentreference:focus-visible')
-    expect(insDelCss).toContain('cursor: pointer')
+    expect(insDelCss).toContain('.ccp-docx-word :is(.docx-comment-ref, .docx_commentreference):focus-visible')
+    expect(insDelCss).toContain('cursor:pointer')
     expect(insDelCss).toContain('var(--dsw-alias-state-business-primary')
   })
 })
@@ -754,5 +892,50 @@ describe('批注导航短暂高亮：跳转目标在两个视图上都可见', (
       expect(rule.body).toContain('background:')
       expect(rule.body).toContain('outline:')
     }
+  })
+})
+
+describe('批注与风险说明去重', () => {
+  it('仅隐藏空白差异的完全同文，不同意见继续呈现', () => {
+    expect(isDuplicateCommentText('验收前须提交报告。', '验收前须提交报告。')).toBe(true)
+    expect(isDuplicateCommentText('验收前 须提交\n报告。', '验收前须提交报告。')).toBe(true)
+    expect(isDuplicateCommentText('验收前无须提交报告。', '验收前须提交报告。')).toBe(false)
+    expect(isDuplicateCommentText('now here', 'nowhere')).toBe(false)
+    expect(isDuplicateCommentText('验收前须提交报告。')).toBe(false)
+  })
+})
+
+describe('Word 版式为默认文档视图', () => {
+  const workbench = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+  const pages = readFileSync(new URL('../src/client/ReviewPages.tsx', import.meta.url), 'utf8')
+
+  it('正文区太窄时使用同版连续阅读，核对分页按需打开', () => {
+    expect(workbench).toContain("useState<DocumentMode>('auto')")
+    expect(workbench).toContain("const engineView = !pageView && activeReader === 'engine'")
+    expect(workbench).toContain("const pageView = documentMode === 'pages' && Boolean(documentSession?.preflight)")
+    expect(workbench).toContain("onUseContinuous={() => switchReader('flow')}")
+    expect(workbench).toContain("onClose={() => switchReader('auto')}")
+  })
+
+  it('页图按纸面连续呈现，并保留切回连续阅读与复制本页文字', () => {
+    expect(pages).toContain('data-layout-page={i + 1}')
+    expect(pages).toContain("t('pages.flow')")
+    expect(pages).toContain("t('pages.copyPage')")
+    expect(pages).toContain("t('pages.of', { page, total: images.length })")
+  })
+
+  it('同一稿件版本的页图缓存，重复打开不再等待排版', () => {
+    expect(pages).toContain('const pageCache = new Map')
+    expect(pages).toContain('PAGE_CACHE_LIMIT = 4')
+    expect(pages).toContain('cachedPages(cacheKey, target)')
+  })
+})
+
+describe('分页渲染串行', () => {
+  it('后到请求等待前一次排版，而不是以 busy 失败', () => {
+    const source = readFileSync(new URL('../src/review-pages.ts', import.meta.url), 'utf8')
+    expect(source).toContain('let rendering: Promise<unknown> = Promise.resolve()')
+    expect(source).toContain('await Promise.race([previous.catch(() => undefined), aborted])')
+    expect(source).not.toContain('Unavailable or busy')
   })
 })

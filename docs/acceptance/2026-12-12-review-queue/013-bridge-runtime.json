@@ -1,0 +1,37 @@
+{
+  "task": "CC-DSH-013-A",
+  "status": "PASS",
+  "scope": "actual Contract Copilot Host + actual SuitAgent adapter and run store",
+  "runRoot": "/private/tmp/cc013-bridge-VcgZVc",
+  "caseId": "241013",
+  "runId": "handoff.241013.20261213T010000Z.a1b2c3",
+  "sessionId": "双插件合成合同-20261213031203",
+  "clientSha256": "d5f6d2970c95f87371a759e42e9b69bc5734f5b372e2374d8f236403a92c362a",
+  "hostSha256": "fbb6363a44844a43b67ceda3837f1c7efa4de8d62804a8c023393ba77ee3e3fe",
+  "bridgeSourceSha256": "e53244181e1813cddef19cad33c7680f3d584b56096c55d2015abaa2755467df",
+  "adapterSha256": "e9d28fb6e0991550728760eb0afc8c28411da35915dcbb5dc9a8f4d2aaceb6ba",
+  "methodVersion": "handoff@013b+bridge.e5324418",
+  "runStatus": "completed",
+  "planHash": "55e6a803ec36c67a6ca60820ade64a0c6c70e4c9f6e0eacb206b0b10f9b73698",
+  "approvedPlanHash": "99f9fb2841dcfd6f73821c79c127be52249ee3ef31a0be17635a47afda38b6c8",
+  "reviewedHash": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+  "reportHash": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+  "manifestPath": "/private/tmp/cc013-bridge-VcgZVc/case/suitagent-derivatives/handoff/handoff.241013.20261213T010000Z.a1b2c3/manifest.json",
+  "manifestSha256": "d8ebd544a22d402efbf26faae55f22abb2b4ff0272cf11fefbc698a12fbcc5a7",
+  "checks": {
+    "actualSubmitAndStableReturn": true,
+    "planFindingsOutputsReturned": true,
+    "manifestAwaitingOriginalApproval": true,
+    "internalNotesAndMaterialsExcluded": true,
+    "independentSnapshots": true,
+    "recordBytesUnchanged": true,
+    "unknownSessionRejected": true,
+    "approvalMethodAbsent": true,
+    "methodVersionMatchesCandidate": true
+  },
+  "limitations": [
+    "Run ledger uses an in-memory storage domain; manifest, plan and findings snapshots use real files.",
+    "The adapter and Contract Copilot provider run in one Node process. DSH ctx.get registration is a separate host concern.",
+    "Synthetic DOCX and records only; no model call, production Profile or customer material."
+  ]
+}

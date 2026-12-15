@@ -1,0 +1,1831 @@
+{
+  "task": "CC-DSH-015-LONG",
+  "candidateOid": "cc49468bff0c4ee0dd76a5b27b1a7e8902ec563a",
+  "target": "<plugin-worktree>",
+  "checks": {
+    "recordsListed": true,
+    "identity": true,
+    "structure": true,
+    "crossPageLocate": true,
+    "searchAcrossPages": true,
+    "lastPageJump": true,
+    "denseMarks": true,
+    "boundary599": true,
+    "boundary600": true,
+    "boundary601": true,
+    "shortHeight": true,
+    "stages": true,
+    "reducedMotion": true,
+    "keyboardLong": true,
+    "perf": true,
+    "requestsObserved": true,
+    "noFailures": true
+  },
+  "events": [
+    {
+      "check": "recordsListed",
+      "status": true,
+      "evidence": {
+        "listed": [
+          "long-delivered",
+          "long-intake",
+          "long-partial",
+          "long-review",
+          "delivered-fixture",
+          "partial-fixture",
+          "report-only-fixture",
+          "sample-a"
+        ],
+        "expectedIds": [
+          "long-review",
+          "long-partial",
+          "long-delivered",
+          "long-intake"
+        ]
+      }
+    },
+    {
+      "check": "identity",
+      "status": true,
+      "evidence": {
+        "head": "cc49468bff0c4ee0dd76a5b27b1a7e8902ec563a",
+        "tree": "12472525551cdc44f07569bcfa886392b74bc472",
+        "module": "a142327ff82d18dcaa3d2c17cc587350af4dea53a1c046e24cef4048ee943f0e",
+        "expected": "a142327ff82d18dcaa3d2c17cc587350af4dea53a1c046e24cef4048ee943f0e"
+      }
+    },
+    {
+      "check": "structure",
+      "status": true,
+      "evidence": {
+        "pages": 23,
+        "pageIndices": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ],
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        },
+        "footnotes": [
+          "1 脚注一：本合同所称交付批次以双方书面确认的排期为准。",
+          "2 脚注二：本合同所列价款为含税总价，税率变化时双方按法律另行协商调整。",
+          "3 脚注三：附件一所列指标以自然月为统计周期，不含双方书面确认的计划内维护窗口。"
+        ],
+        "commentAnchors": 0,
+        "bodyChars": 9496,
+        "totalPages": 23,
+        "commentsListed": 12
+      }
+    },
+    {
+      "check": "crossPageLocate",
+      "status": true,
+      "evidence": {
+        "risks": [
+          {
+            "id": "R001",
+            "page": "6",
+            "hits": 1,
+            "visible": true,
+            "hit": true,
+            "inComment": false,
+            "inTable": false,
+            "text": "甲方应当在设备交付并具备测试条件后组织验收，乙方应当配合提供必要的测试环境与数据，验收结论按照下列标准确定：软件交付后五个工作日内未提出异议的，视为验收合格。涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。"
+          },
+          {
+            "id": "R002",
+            "page": "5",
+            "hits": 1,
+            "visible": true,
+            "hit": true,
+            "inComment": false,
+            "inTable": false,
+            "text": "本合同项下价款的支付安排由本条约定，乙方应当在甲方完成相应交付与查验手续后按照下述节点请求付款：合同签署后三十日内支付全款。尾款在书面验收通过、收到合规发票后支付。"
+          },
+          {
+            "id": "R003",
+            "page": "9",
+            "hits": 1,
+            "visible": true,
+            "hit": true,
+            "inComment": false,
+            "inTable": false,
+            "text": "双方应当对履约过程中知悉的对方信息承担保密义务，保密义务的范围、期限与例外按照下列约定确定：双方对履约过程中获取的全部信息永久保密。区分商业秘密和其他保密信息，分别约定保密期限。"
+          },
+          {
+            "id": "R004",
+            "page": "20",
+            "hits": 1,
+            "visible": true,
+            "hit": true,
+            "inComment": false,
+            "inTable": true,
+            "text": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。月度可用率不低于 99.99%，连续两个月未达标的，甲方有权解除附件一。"
+          }
+        ],
+        "scrollAfterLast": 18089
+      }
+    },
+    {
+      "check": "searchAcrossPages",
+      "status": true,
+      "evidence": {
+        "query": "SLA",
+        "results": [
+          "附件一 服务级别协议（SLA）",
+          "本合同所称“SaaS”“SLA”与“Uptime”等英文缩写，其含义分别为软件即服务、服务级别协议与系统可用率；除上下文另有说明外，英文术语与中文表述具有同等效力，附件中的英文表述按同一原则解释。1"
+        ],
+        "pages": [
+          "0",
+          "2"
+        ]
+      }
+    },
+    {
+      "check": "lastPageJump",
+      "status": true,
+      "evidence": {
+        "topPage": "22",
+        "totalPages": 23
+      }
+    },
+    {
+      "check": "denseMarks",
+      "status": true,
+      "evidence": {
+        "entries": 12,
+        "available": true,
+        "marks": [
+          {
+            "id": "0",
+            "rect": {
+              "left": 1052.5,
+              "top": 457.59375,
+              "right": 1072.5,
+              "bottom": 477.59375
+            },
+            "visible": true,
+            "hit": true
+          },
+          {
+            "id": "1",
+            "rect": {
+              "left": 1075.5,
+              "top": 457.59375,
+              "right": 1095.5,
+              "bottom": 477.59375
+            },
+            "visible": true,
+            "hit": true
+          },
+          {
+            "id": "2",
+            "rect": {
+              "left": 1052.5,
+              "top": 520.59375,
+              "right": 1072.5,
+              "bottom": 540.59375
+            },
+            "visible": true,
+            "hit": true
+          },
+          {
+            "id": "3",
+            "rect": {
+              "left": 1052.5,
+              "top": 581.59375,
+              "right": 1072.5,
+              "bottom": 601.59375
+            },
+            "visible": true,
+            "hit": true
+          },
+          {
+            "id": "4",
+            "rect": {
+              "left": 1052.5,
+              "top": 643.59375,
+              "right": 1072.5,
+              "bottom": 663.59375
+            },
+            "visible": true,
+            "hit": true
+          },
+          {
+            "id": "5",
+            "rect": {
+              "left": 1052.5,
+              "top": 705.59375,
+              "right": 1072.5,
+              "bottom": 725.59375
+            },
+            "visible": true,
+            "hit": true
+          }
+        ],
+        "overlaps": [],
+        "unreachable": []
+      }
+    },
+    {
+      "check": "boundary599",
+      "status": true,
+      "evidence": {
+        "readerWidth": 600,
+        "hits": 1,
+        "visible": true,
+        "hit": true,
+        "font": {
+          "insert": 30.3046875,
+          "delete": 14
+        }
+      }
+    },
+    {
+      "check": "boundary600",
+      "status": true,
+      "evidence": {
+        "readerWidth": 601,
+        "hits": 1,
+        "visible": true,
+        "hit": true,
+        "font": {
+          "insert": 30.3359375,
+          "delete": 14
+        }
+      }
+    },
+    {
+      "check": "boundary601",
+      "status": true,
+      "evidence": {
+        "readerWidth": 601,
+        "hits": 1,
+        "visible": true,
+        "hit": true,
+        "font": {
+          "insert": 30.3359375,
+          "delete": 14
+        }
+      }
+    },
+    {
+      "check": "shortHeight",
+      "status": true,
+      "evidence": {
+        "buttons": [
+          {
+            "text": "按建议处理",
+            "disabled": false,
+            "visible": true,
+            "clickable": true
+          },
+          {
+            "text": "仅批注",
+            "disabled": false,
+            "visible": true,
+            "clickable": true
+          },
+          {
+            "text": "仅意见书",
+            "disabled": false,
+            "visible": true,
+            "clickable": true
+          },
+          {
+            "text": "排除本项",
+            "disabled": false,
+            "visible": true,
+            "clickable": true
+          }
+        ],
+        "hits": [
+          {
+            "text": "本合同项下价款的支付安排由本条约定，乙方应当在甲方完成相应交付与查验手续后按照下述节点请求付款：合同签署后三十日内支付全款。尾款在书面验收通过、收到合规发票后支付。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "5",
+            "inTable": false,
+            "font": {
+              "insert": 32.0390625,
+              "delete": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "stages",
+      "status": true,
+      "evidence": {
+        "stages": [
+          {
+            "id": "long-intake",
+            "expected": "合同原件",
+            "label": "合同原件",
+            "notice": "第 2 步 · 候审双稿审查设置已确认，尚未开始分析。"
+          },
+          {
+            "id": "long-partial",
+            "expected": "待复核修订稿",
+            "label": "待复核修订稿",
+            "notice": "第 2 步 · 候审双稿分析未完成。可按已确认的设置重新分析。",
+            "partialNotice": true
+          },
+          {
+            "id": "long-delivered",
+            "expected": "正式审查稿",
+            "label": "正式审查稿",
+            "notice": "",
+            "sourceLabel": "合同原件",
+            "returnedLabel": "正式审查稿"
+          }
+        ]
+      }
+    },
+    {
+      "check": "reducedMotion",
+      "status": true,
+      "evidence": {
+        "matches": true,
+        "running": 0,
+        "hits": [
+          {
+            "text": "甲方应当在设备交付并具备测试条件后组织验收，乙方应当配合提供必要的测试环境与数据，验收结论按照下列标准确定：软件交付后五个工作日内未提出异议的，视为验收合格。涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。",
+            "paper": true,
+            "inComment": false,
+            "visible": true,
+            "hit": true,
+            "page": "6",
+            "inTable": false,
+            "font": {
+              "insert": 32.0390625,
+              "delete": 32.0390625
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "keyboardLong",
+      "status": true,
+      "evidence": {
+        "commentVisible": true,
+        "focusInComments": true
+      }
+    },
+    {
+      "check": "perf",
+      "status": true,
+      "evidence": {
+        "coldOpenMs": 4707,
+        "locateMs": [
+          204,
+          17,
+          16,
+          17
+        ],
+        "longTasks": {
+          "count": 62,
+          "maxMs": 718
+        },
+        "totalPages": 23
+      }
+    },
+    {
+      "check": "requestsObserved",
+      "status": true,
+      "evidence": [
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.events",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "phase": "normal",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache",
+          "refetched": true,
+          "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-intake&kind=source&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-partial&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=source&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.document",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+          "status": 200,
+          "phase": "normal",
+          "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.state",
+          "status": 200,
+          "phase": "normal"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+          "status": 200,
+          "phase": "normal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "url": "dsh-app://app/api/contract-copilot.detail",
+          "status": 200,
+          "phase": "normal"
+        }
+      ]
+    },
+    {
+      "check": "noFailures",
+      "status": true,
+      "evidence": []
+    }
+  ],
+  "screenshots": [
+    "wide.png",
+    "narrow.png"
+  ],
+  "requests": [
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.events",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/index.js",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "phase": "normal",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache",
+      "refetched": true,
+      "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-intake&kind=source&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-partial&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=source&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-delivered&kind=reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.document",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.engine/docx_wasm_bg.wasm",
+      "status": 200,
+      "phase": "normal",
+      "bodyError": "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.state",
+      "status": 200,
+      "phase": "normal"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.download?sessionId=long-review&kind=draft-reviewed&expectedHostId=750986c1-626c-4deb-aabb-c24ec8951a19&documentSha256=f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36&draftId=long-draft",
+      "status": 200,
+      "phase": "normal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "dsh-app://app/api/contract-copilot.detail",
+      "status": 200,
+      "phase": "normal"
+    }
+  ],
+  "errors": [],
+  "aborted": [],
+  "startedAt": "2026-12-14T14:20:44.916Z",
+  "candidate": {
+    "commit": "cc49468bff0c4ee0dd76a5b27b1a7e8902ec563a",
+    "tree": "12472525551cdc44f07569bcfa886392b74bc472",
+    "status": [],
+    "disk": {
+      "lib/client.js": "875c516cb8b84223783319a83b134e258c9a2814d4a90d478908e325f7e4f333",
+      "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    "builtAt": "2026-12-14T14:21:05.012Z"
+  },
+  "gitStatus": [],
+  "disk": {
+    "lib/client.js": "875c516cb8b84223783319a83b134e258c9a2814d4a90d478908e325f7e4f333",
+    "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+    "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+    "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+    "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+  },
+  "fixtures": {
+    "files": {
+      "source": {
+        "path": "<long-run>/fixture-long/source.docx",
+        "sha256": "2e73415fa63c55918b825705b05925dbf9577cd70098407201c0a031b506dbc6",
+        "bytes": 47677
+      },
+      "reviewed": {
+        "path": "<long-run>/fixture-long/reviewed.docx",
+        "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "bytes": 49441
+      },
+      "report": {
+        "path": "<long-run>/fixture-long/report.docx",
+        "sha256": "c85083814eb15e8c5937bb394d86ca0c79cd1fcb6e3c5cdca151eea38bdb2b3b",
+        "bytes": 40852
+      },
+      "plan": {
+        "path": "<long-run>/fixture-long/plan.json",
+        "sha256": "eff6af141e6cc3ca35338f719b1eb1f4781e19cfc583f1176a779815de2c6e0d",
+        "bytes": 5797
+      }
+    },
+    "footnotes": [
+      "脚注一：本合同所称交付批次以双方书面确认的排期为准。",
+      "脚注二：本合同所列价款为含税总价，税率变化时双方按法律另行协商调整。",
+      "脚注三：附件一所列指标以自然月为统计周期，不含双方书面确认的计划内维护窗口。"
+    ],
+    "comments": [
+      {
+        "id": 0,
+        "text": "总价口径已核对，但建议在附件中拆分明细，便于按批次验收分摊价款。"
+      },
+      {
+        "id": 1,
+        "text": "请确认保修期年限与备件更换价格是否确已包含在总价之中。"
+      },
+      {
+        "id": 2,
+        "text": "付款节点早于交付与验收，与本所标准条款不一致，建议后移。"
+      },
+      {
+        "id": 3,
+        "text": "付款申请的时限与触发条件需要与验收结论挂钩。"
+      },
+      {
+        "id": 4,
+        "text": "建议明确暂缓支付的期限上限与解除条件。"
+      },
+      {
+        "id": 5,
+        "text": "质保金比例可谈，但需与整体价款谈判空间一并考虑。"
+      },
+      {
+        "id": 6,
+        "text": "一级故障的响应时限需要与附件一的扣减规则对应。"
+      },
+      {
+        "id": 7,
+        "text": "三级故障的响应时限与考核方式需要与附件二节点一致。"
+      },
+      {
+        "id": 8,
+        "text": "建议明确公有领域的判定标准与举证责任归属。"
+      },
+      {
+        "id": 9,
+        "text": "销毁应当出具书面销毁确认并由双方签署。"
+      },
+      {
+        "id": 10,
+        "text": "外部提示：本条与附件一服务期的衔接需业务确认，不对应具体风险项。"
+      },
+      {
+        "id": 11,
+        "text": "外部提示：本附件的考核口径需业务确认，不对应具体风险项。"
+      }
+    ],
+    "tables": [
+      {
+        "index": 1,
+        "rows": 9,
+        "columns": 5
+      },
+      {
+        "index": 2,
+        "rows": 25,
+        "columns": 4
+      },
+      {
+        "index": 3,
+        "rows": 7,
+        "columns": 4
+      }
+    ],
+    "expectedPages": 18,
+    "risks": {
+      "R001": "软件交付后五个工作日内未提出异议的，视为验收合格。",
+      "R002": "合同签署后三十日内支付全款。",
+      "R003": "双方对履约过程中获取的全部信息永久保密。",
+      "R004": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。"
+    },
+    "estimatedPages": 21,
+    "commentIds": [
+      10,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      6,
+      7,
+      11
+    ],
+    "footnoteIds": [
+      1,
+      2,
+      3
+    ],
+    "tableCount": 3,
+    "targets": {
+      "R001": "软件交付后五个工作日内未提出异议的，视为验收合格。",
+      "R002": "合同签署后三十日内支付全款。",
+      "R003": "双方对履约过程中获取的全部信息永久保密。",
+      "R004": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。"
+    },
+    "model": {
+      "meta": {
+        "contractName": "智能设备采购与全生命周期服务合同",
+        "contractNo": "DSH-2026-SYNTH-015",
+        "partyA": "海泽数字（示例）",
+        "partyB": "智能装备（示例）",
+        "signDate": "2026年12月14日",
+        "author": "合成审查人｜合成机构",
+        "reviewDate": "2026-12-14T09:00:00+08:00",
+        "revisionDate": "2026-12-14T09:10:00+08:00"
+      },
+      "clauses": [
+        {
+          "no": 1,
+          "title": "第1条 定义与解释 / Definitions",
+          "paras": [
+            "本合同所称“智能设备”，指乙方按照本合同附件一载明的型号、配置与数量交付并完成安装调试的硬件设备及其配套软件许可；未列入附件一的设备不属于本合同标的范围。",
+            "本合同所称“SaaS”“SLA”与“Uptime”等英文缩写，其含义分别为软件即服务、服务级别协议与系统可用率；除上下文另有说明外，英文术语与中文表述具有同等效力，附件中的英文表述按同一原则解释。",
+            "本合同所称“验收合格”，指向甲方指定的验收人员依第5条出具书面验收确认；沉默、逾期未提出异议或者系统处于试运行状态，均不构成验收合格，乙方亦不得据此主张付款条件已经成就。",
+            "本合同所称“工作日”，指中华人民共和国法定工作日，不含法定节假日及双休日；涉及期限计算的，期限自次一工作日起算，期限届满日为非工作日的，顺延至其后的第一个工作日。"
+          ],
+          "items": [
+            "（一）交付批次：指附件一载明的批次编号与对应交付窗口，双方另有书面确认的，以书面确认为准。",
+            "（二）缺陷：指设备或软件在功能、性能或安全方面不符合本合同及附件约定。"
+          ],
+          "bullets": [
+            "设备序列号、初始口令与出厂配置由乙方在交付时一并移交，并登记造册。",
+            "本条定义适用于本合同正文与全部附件，附件另有约定的从其约定。"
+          ],
+          "footnotes": [
+            {
+              "id": 1,
+              "at": 1
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "title": "第2条 合同范围 / Scope",
+          "paras": [
+            "乙方按照本合同及附件的约定，向甲方提供智能设备的供货、安装调试、系统集成、运维支持与全生命周期服务，并负责提供实现上述目的所必需的全部技术文件与管理配合。",
+            "除本合同另有明确约定外，本合同项下服务由一次性交付与持续服务两部分构成；持续服务的期限、频次与响应要求以附件一服务级别协议为准，附件一未约定的事项适用合同正文。",
+            "甲方有权就本合同项下服务的履行情况提出书面异议，乙方应当在收到异议之日起十日内书面答复并说明后续处理措施；逾期未答复的，甲方有权按照第12条主张违约责任。",
+            "未经甲方书面同意，乙方不得将本合同项下的主要义务转由第三方履行；经同意分包的，乙方仍就分包部分向甲方承担全部责任，分包协议的内容不得对抗甲方。"
+          ],
+          "items": [
+            "（一）超出本合同范围的需求，双方应当另行签署书面变更文件，明确价款、工期与验收标准。",
+            "（二）乙方提供的替代方案，其性能指标不得低于附件约定，且不得增加甲方的使用与维护成本。"
+          ],
+          "bullets": [
+            "本合同的构成文件包括正文、附件、双方签署的变更文件与书面确认件。"
+          ],
+          "comments": [
+            {
+              "id": 10,
+              "at": 1,
+              "anchor": "一次性交付与持续服务两部分构成",
+              "text": "外部提示：本条与附件一服务期的衔接需业务确认，不对应具体风险项。"
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "title": "第3条 设备清单与交付计划 / Equipment and Delivery",
+          "paras": [
+            "本条所列设备的名称、型号、数量与交付批次以下表为准，乙方应当按照载明的批次顺序交付，不得擅自变更交付顺序，也不得以采购困难为由减少供货范围。",
+            "交付地点为甲方指定地点；乙方负责卸货、搬运与就位，并承担交付过程中因乙方原因造成的损坏与灭失责任，交付完毕前设备毁损灭失的风险由乙方承担。",
+            "乙方应当在每一批次交付前三个工作日向甲方提交发货通知，载明设备清单、预计到场时间与随货单证清单；未按期通知导致甲方无法接货的，交付期限相应顺延。",
+            "设备运抵甲方指定地点后，双方应当共同清点数量与外观并签署交接单；交接单仅证明数量与外观，不免除乙方依本合同承担的质量保证责任与迟延交付责任。"
+          ],
+          "items": [
+            "（一）因甲方场地、仓储条件或第三方原因导致交付延误的，乙方应当在两个工作日内书面告知并提供相应证明。",
+            "（二）交付批次中部分设备经检验不合格的，乙方应当在五日内完成更换或补足，并承担由此产生的运输、拆装与停工费用。"
+          ],
+          "bullets": [
+            "包装应当符合运输与仓储要求，包装箱内应当附有装箱清单、随机资料与保修凭证。"
+          ],
+          "table": {
+            "header": [
+              "序号",
+              "设备名称",
+              "型号",
+              "数量",
+              "交付批次"
+            ],
+            "widths": [
+              800,
+              2800,
+              2200,
+              1000,
+              2272
+            ],
+            "rows": [
+              [
+                "1",
+                "边缘采集网关",
+                "EG-200",
+                "4",
+                "第一批"
+              ],
+              [
+                "2",
+                "机架式服务器",
+                "SR-420",
+                "6",
+                "第一批"
+              ],
+              [
+                "3",
+                "智能巡检终端",
+                "MT-110",
+                "12",
+                "第二批"
+              ],
+              [
+                "4",
+                "温湿度传感器",
+                "TH-08",
+                "40",
+                "第二批"
+              ],
+              [
+                "5",
+                "工业交换机",
+                "IS-24",
+                "8",
+                "第三批"
+              ],
+              [
+                "6",
+                "数据采集模块",
+                "DA-16",
+                "10",
+                "第三批"
+              ],
+              [
+                "7",
+                "机柜及配套线缆",
+                "RK-100",
+                "7",
+                "第三批"
+              ],
+              [
+                "8",
+                "备品备件包",
+                "SP-KIT",
+                "2",
+                "第三批"
+              ]
+            ],
+            "cellRevisions": [
+              {
+                "row": 2,
+                "column": 4,
+                "inserted": "（含安装与联调）"
+              }
+            ]
+          }
+        },
+        {
+          "no": 4,
+          "title": "第4条 价款与支付 / Price and Payment",
+          "paras": [
+            "本合同项下设备与服务价款为人民币玖佰捌拾陆万元整（￥9,860,000.00），为含税总价，包含设备货款、运输、安装、调试、培训及保修期内的全部费用，除双方另有书面约定外不得另行计取。",
+            "本合同项下价款的支付安排由本条约定，乙方应当在甲方完成相应交付与查验手续后按照下述节点请求付款：合同签署后三十日内支付全款。",
+            "乙方应当在每批次设备完成交付并经初步查验合格后十个工作日内提交付款申请，甲方在收到合规发票及完整付款资料后三十日内支付相应批次价款，并按第13条处理逾期责任。",
+            "因乙方原因导致发票不合规、被税务机关认定为异常凭证的，甲方有权暂缓支付相应款项且不构成逾期付款；乙方补齐合规票据后，甲方应当自补齐之日起按前款期限支付。"
+          ],
+          "items": [
+            "（一）质保金为合同价款的百分之五，于质保期届满且无未决索赔时三十日内无息支付。",
+            "（二）乙方账户信息变更的，应当提前十个工作日书面通知并提供加盖公章的变更函件，否则由此造成的损失由乙方承担。"
+          ],
+          "bullets": [
+            "甲方以银行转账方式付款的，款项到达乙方指定账户之日视为付款完成。"
+          ],
+          "footnotes": [
+            {
+              "id": 2,
+              "at": 0
+            }
+          ],
+          "comments": [
+            {
+              "id": 0,
+              "at": 0,
+              "anchor": "为含税总价",
+              "text": "总价口径已核对，但建议在附件中拆分明细，便于按批次验收分摊价款。"
+            },
+            {
+              "id": 1,
+              "at": 0,
+              "anchor": "包含设备货款、运输、安装、调试、培训及保修期内的全部费用",
+              "text": "请确认保修期年限与备件更换价格是否确已包含在总价之中。"
+            },
+            {
+              "id": 2,
+              "at": 1,
+              "anchor": "合同签署后三十日内支付全款。",
+              "text": "付款节点早于交付与验收，与本所标准条款不一致，建议后移。"
+            },
+            {
+              "id": 3,
+              "at": 2,
+              "anchor": "十个工作日内提交付款申请",
+              "text": "付款申请的时限与触发条件需要与验收结论挂钩。"
+            },
+            {
+              "id": 4,
+              "at": 3,
+              "anchor": "暂缓支付相应款项",
+              "text": "建议明确暂缓支付的期限上限与解除条件。"
+            },
+            {
+              "id": 5,
+              "at": 4,
+              "anchor": "百分之五",
+              "text": "质保金比例可谈，但需与整体价款谈判空间一并考虑。"
+            }
+          ],
+          "revision": {
+            "type": "replace",
+            "at": 1,
+            "target": "合同签署后三十日内支付全款。",
+            "inserted": "尾款在书面验收通过、收到合规发票后支付。"
+          }
+        },
+        {
+          "no": 5,
+          "title": "第5条 验收 / Acceptance",
+          "paras": [
+            "甲方应当自设备交付之日起十日内组织验收，并可以要求乙方提供必要的测试环境、测试数据与技术支持；乙方应当配合并保证验收条件具备，验收费用由乙方承担。",
+            "甲方应当在设备交付并具备测试条件后组织验收，乙方应当配合提供必要的测试环境与数据，验收结论按照下列标准确定：软件交付后五个工作日内未提出异议的，视为验收合格。",
+            "验收不合格的，乙方应当在甲方指定的合理期限内完成整改并重新提交验收；重新验收不免除乙方的违约责任，连续两次验收不合格的，甲方有权解除本合同。",
+            "涉及生产环境上线的项目，乙方应当提交完整的测试报告与安全评估结论，经甲方采购及信息安全负责人书面确认后方可完成验收，未经确认擅自上线的责任由乙方承担。"
+          ],
+          "items": [
+            "（一）验收标准以附件二交付里程碑与考核表为准，未列入的以行业通行标准及本合同目的为准。",
+            "（二）甲方逾期未完成验收的，视为乙方交付符合约定，但甲方仍应当在发现缺陷后合理期限内通知乙方。"
+          ],
+          "bullets": [
+            "验收确认应当以书面形式作出并由双方授权代表签署，口头确认不作为验收依据。"
+          ],
+          "revision": {
+            "type": "replace",
+            "at": 1,
+            "target": "软件交付后五个工作日内未提出异议的，视为验收合格。",
+            "inserted": "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。"
+          }
+        },
+        {
+          "no": 6,
+          "title": "第6条 实施与部署 / Implementation",
+          "paras": [
+            "乙方应当指派具备相应经验的项目经理与实施工程师负责本合同项下的部署工作，并在开工前向甲方提交项目实施计划、实施人员名单与进场安排，经甲方确认后执行。",
+            "实施过程应当在甲方指定的测试环境先行完成，验证通过后方可进入生产环境；未经甲方书面同意不得在生产环境直接部署，因部署方案缺陷导致的问题由乙方负责整改。",
+            "乙方应当自行承担实施过程中所需的工具、许可与差旅费用，除本合同另有约定外不再另行计取；甲方提供的场地、电源与网络条件不构成乙方的免责事由。",
+            "因乙方实施原因造成甲方业务中断的，乙方应当立即处置并按附件一服务级别协议承担相应责任，同时向甲方提交中断时长、影响范围与整改措施的书面报告。"
+          ],
+          "items": [
+            "（一）实施期间的临时停机应当提前三个工作日提出书面申请，说明影响范围、回滚方案与恢复时间。",
+            "（二）乙方应当在部署完成后出具部署记录、配置清单与回滚脚本，并作为验收资料一并提交。"
+          ],
+          "bullets": [
+            "实施所形成的过程文档，其知识产权归属依第10条处理。"
+          ]
+        },
+        {
+          "no": 7,
+          "title": "第7条 培训与知识转移 / Training",
+          "paras": [
+            "乙方应当为甲方提供不少于两轮的操作与运维培训，地点由甲方指定，课时、教材与讲师资质由双方在实施计划中确认，培训对象由甲方在开课前十个工作日书面提出。",
+            "培训应当覆盖设备的日常操作、常见故障处置、巡检要点与工单处理流程，并提供可重复使用的操作手册与视频录像，教材以中文提供并同时提供可编辑的源文件。",
+            "甲方指定的运维人员应当参加培训并通过考核；因人员变动需要重复培训的，乙方应当在合理期限内再次提供，费用由乙方承担，甲方人员变动不构成免除义务的理由。",
+            "乙方应当在质保期届满前完成一次完整的知识转移，包括系统架构说明、账号与密钥交接、第三方联系清单与应急预案，并保证移交后的技术咨询在三个月内持续可用。"
+          ],
+          "items": [
+            "（一）培训签到、考核记录与教材交付清单应当作为验收资料的一部分。",
+            "（二）甲方有权对培训效果提出书面意见，乙方应当在十日内补充安排。"
+          ],
+          "bullets": [
+            "培训期间产生的差旅与食宿费用已包含在合同价款之中。"
+          ]
+        },
+        {
+          "no": 8,
+          "title": "第8条 保密 / Confidentiality",
+          "paras": [
+            "双方应当对履约过程中知悉的对方信息承担保密义务，保密义务的范围、期限与例外按照下列约定确定：双方对履约过程中获取的全部信息永久保密。",
+            "前款约定不影响接收方依法律法规或者有权机关要求披露的义务，但接收方应当在法律允许的范围内及时通知披露方，并将披露范围限于被要求的部分。",
+            "保密信息不包括接收方在披露前已经合法知悉、已进入公有领域或者独立开发形成的信息；接收方对此应当留存相应证明，无法留存的由接收方承担举证不能的后果。",
+            "双方应当将保密义务延伸至各自的员工、分包商与顾问，并促使其承担不低于本条约定的保密义务；接收方的分包商违反保密义务的，视为接收方自身违约。"
+          ],
+          "items": [
+            "（一）保密期限届满或者合同终止的，接收方应当按对方要求返还或者销毁保密信息，但法律要求留存的除外。",
+            "（二）因接收方违约披露保密信息给对方造成损失的，接收方应当承担相应赔偿责任。"
+          ],
+          "bullets": [
+            "涉及个人信息处理的保密信息，接收方应当同时遵守第9条及适用的个人信息保护规定。"
+          ],
+          "comments": [
+            {
+              "id": 8,
+              "at": 2,
+              "anchor": "已进入公有领域",
+              "text": "建议明确公有领域的判定标准与举证责任归属。"
+            },
+            {
+              "id": 9,
+              "at": 4,
+              "anchor": "返还或者销毁",
+              "text": "销毁应当出具书面销毁确认并由双方签署。"
+            }
+          ],
+          "revision": {
+            "type": "replace",
+            "at": 0,
+            "target": "双方对履约过程中获取的全部信息永久保密。",
+            "inserted": "区分商业秘密和其他保密信息，分别约定保密期限。"
+          }
+        },
+        {
+          "no": 9,
+          "title": "第9条 数据安全与个人信息保护（含数据本地化存储、跨境传输限制、安全事件分级通报、年度审计配合义务与责任承担）/ Data Protection",
+          "paras": [
+            "乙方在提供服务过程中仅得为履行本合同之目的处理甲方数据，不得超出该目的使用、出售或者向任何第三方提供，亦不得将甲方数据用于其自身的经营分析或者对外宣传。",
+            "涉及甲方业务数据的存储应当限定在甲方指定的境内机房，未经甲方书面同意不得将数据传输、存储或处理至境外；甲方另有书面要求的，按其指定的区域与机房执行。",
+            "发生或者可能发生数据泄露、篡改、丢失的，乙方应当在二十四小时内书面通知甲方，并按甲方要求配合处置、调查与整改；逾期未通知导致损失扩大的，对扩大部分承担责任。",
+            "乙方应当接受甲方每年不超过一次的合规审计，配合提供权限管理记录、访问日志与漏洞修复证据；审计发现的问题，乙方应当在甲方指定的期限内整改并书面回复。"
+          ],
+          "items": [
+            "（一）乙方委托第三方处理甲方数据的，应当事先取得甲方书面同意，并使该第三方承担不低于本条约定的义务。",
+            "（二）合同终止后，乙方应当在三十日内删除或者匿名化全部甲方数据，并出具书面处理情况说明。"
+          ],
+          "bullets": [
+            "本条所称数据包括甲方业务数据、日志数据与因服务产生的派生数据。"
+          ]
+        },
+        {
+          "no": 10,
+          "title": "第10条 知识产权 / Intellectual Property",
+          "paras": [
+            "甲方在本合同签订前已经拥有的软件、硬件、文档与数据，其知识产权仍归甲方或者相应权利人所有，乙方因履行本合同而接触上述资料不产生任何权利转移。",
+            "乙方为履行本合同专门开发并交付给甲方的定制软件、配置脚本与文档，其知识产权归甲方所有，乙方保留其既有通用技术的权利，但不得以此为由限制甲方自主使用。",
+            "乙方保证交付成果不侵犯任何第三方的知识产权；因交付成果引发第三方主张的，乙方应当负责处理并承担全部责任，甲方因此产生的合理费用由乙方赔偿。",
+            "乙方使用的开源组件应当遵守其许可证要求，并在交付时向甲方提供完整的开源清单与许可证文本；含有限制性许可证的组件，乙方应当在交付前书面提示甲方。"
+          ],
+          "items": [
+            "（一）乙方应当促使其人员与分包商就交付成果向甲方作出相应的权利转让或授权。",
+            "（二）甲方对乙方通用技术的使用，不受本条所有权归属条款的限制。"
+          ],
+          "bullets": [
+            "甲方对交付成果享有为自身业务目的而修改、复制、委托第三方运维的权利。"
+          ]
+        },
+        {
+          "no": 11,
+          "title": "第11条 保证与承诺 / Representations",
+          "paras": [
+            "乙方保证其具备签订与履行本合同所需的全部资质、许可与授权，且签署本合同已获得内部有效批准，本合同对其构成合法、有效且可执行的义务。",
+            "乙方保证交付设备为全新且未使用的合格产品，其所有权完整，不存在抵押、留置或者其他权利负担，亦不以融资租赁、售后回租等方式设定权利负担。",
+            "乙方保证其提供的软件不存在已知的、会导致系统无法按约定运行的重大缺陷，并已通过必要的测试与安全评估，交付时应当一并提供测试报告。",
+            "双方互相保证在签署与履行本合同过程中所作的陈述与提供的信息真实、准确、完整，且不存在重大遗漏；任何一方违反本款约定的，对方有权解除本合同并要求赔偿。"
+          ],
+          "items": [
+            "（一）任何一方违反本条约定并给对方造成损失的，应当承担赔偿责任。",
+            "（二）本条保证不因甲方已知悉相关情形而被排除。"
+          ],
+          "bullets": [
+            "本条约定与第13条责任限制并列适用，但故意或重大过失情形除外。"
+          ]
+        },
+        {
+          "no": 12,
+          "title": "第12条 违约责任 / Liability",
+          "paras": [
+            "任何一方不履行或者不适当履行本合同义务，给对方造成损失的，应当承担继续履行、采取补救措施与赔偿损失等违约责任，对方有权要求其实际履行。",
+            "乙方逾期交付的，每逾期一日应当按照合同价款的万分之五向甲方支付违约金；逾期超过三十日的，甲方有权解除本合同并要求乙方赔偿因此产生的全部损失。",
+            "乙方交付的设备不符合约定质量标准的，应当负责修理、更换或者退货，并承担由此产生的合理费用；同一缺陷在质保期内发生两次以上的，甲方有权要求更换整机。",
+            "一方违反第8条保密义务的，应当承担守约方因此遭受的全部损失，包括但不限于调查费、律师费与诉讼费用；构成犯罪的，依法承担刑事责任。"
+          ],
+          "items": [
+            "（一）违约金不足以弥补对方实际损失的，违约方应当就差额部分继续赔偿。",
+            "（二）守约方主张违约责任应当提供相应的证据材料。"
+          ],
+          "bullets": [
+            "甲方逾期付款的，按照同期全国银行间同业拆借中心公布的贷款市场报价利率计算资金占用损失。"
+          ]
+        },
+        {
+          "no": 13,
+          "title": "第13条 责任限制 / Limitation of Liability",
+          "paras": [
+            "除本条第2款另有约定外，任何一方在本合同项下的累计赔偿责任，以甲方在违约发生前十二个月内已经支付的合同价款为限；本款不限制前款排除情形的适用。",
+            "因故意或者重大过失、人身伤害、侵犯第三方知识产权、违反保密义务或者违反数据保护义务导致的损失，不受前款限额限制，对方可以主张全部实际损失。",
+            "任何一方均不对间接损失、利润损失、商誉损失或者数据损失承担责任，但前款情形除外；本款所称间接损失包括对方停工、转售与替代采购所发生的费用。",
+            "本条责任限制不因本合同被认定为无效或者被撤销而受影响，亦不因甲方未行使或者迟延行使任何权利而被视为放弃相应的抗辩，该条亦不因双方另有口头约定而被排除。"
+          ],
+          "items": [
+            "（一）双方确认本合同价款已反映本条责任限制所对应的风险分配。",
+            "（二）一方主张适用本条限制的，应当举证证明损失属于前款排除情形之外。"
+          ],
+          "bullets": [
+            "本条不限制任一方寻求禁令救济或者知识产权保护的权利。"
+          ]
+        },
+        {
+          "no": 14,
+          "title": "第14条 合同期限与终止 / Term and Termination",
+          "paras": [
+            "本合同自双方法定代表人或者授权代表签字并加盖公章之日起生效，有效期为三十六个月；期满前任何一方未提出书面异议的，本合同按原条件继续履行。",
+            "服务期届满前三十日，双方应当就续期事宜进行书面确认；未书面确认的，本合同于服务期届满之日终止，届满前已发生但未结算的费用仍应当结清。",
+            "一方发生重大违约且在收到书面催告后十五日内未予纠正的，另一方有权解除本合同并要求赔偿损失；催告应当说明违约事实、依据条款与纠正期限。",
+            "本合同解除或者终止后，乙方的质保与服务支持义务在第14条约定范围内继续有效，尚未完成的交付与培训事项不因合同解除而免除，双方应当另行确认交接清单。"
+          ],
+          "items": [
+            "（一）因不可抗力导致合同目的无法实现的，任何一方均有权解除合同并互不承担违约责任。",
+            "（二）解除通知自送达对方之日起生效，双方应当配合完成交接。"
+          ],
+          "bullets": [
+            "保密、数据保护与责任限制条款在本合同终止后继续有效。"
+          ]
+        },
+        {
+          "no": 15,
+          "title": "第15条 争议解决 / Dispute Resolution",
+          "paras": [
+            "本合同的订立、效力、解释、履行与争议解决均适用中华人民共和国法律；本条不排除甲方住所地法院的管辖，亦不影响双方通过谈判解决争议的权利。",
+            "因本合同发生的争议，双方应当先行友好协商；协商不成的，任何一方均可以向甲方所在地有管辖权的人民法院提起诉讼，诉讼期间本合同继续履行。",
+            "争议解决期间，除争议事项外，双方仍应当继续履行本合同的其他约定，任何一方不得以争议尚未解决为由单方中止履行或者拒绝配合验收。",
+            "本合同的变更、补充应当采用书面形式，并经双方授权代表签署后生效；仅通过邮件、即时通讯作出的单方意思表示不构成对本条的修改。"
+          ],
+          "items": [
+            "（一）双方确认本合同及其附件构成完整协议，取代此前就同一事项达成的一切口头或书面约定。",
+            "（二）本合同部分条款被认定无效的，不影响其余条款的效力。"
+          ],
+          "bullets": [
+            "争议解决方式经双方协商一致的，可以书面变更为仲裁。"
+          ]
+        },
+        {
+          "no": 16,
+          "title": "第16条 通知 / Notices",
+          "paras": [
+            "本合同项下的通知应当以书面形式作出，并通过专人递送、快递或者双方确认的电子方式送达；仅以口头方式作出的通知不发生本条项下的效力。",
+            "通知自专人递送之日、快递签收之日或者电子方式发送之日的次一工作日起生效；因接收方原因导致退回或者拒收的，自退回之日起视为送达。",
+            "一方变更通知地址或者联系方式的，应当提前五个工作日书面通知对方；未通知的，原地址仍视为有效送达地址，由此产生的后果由变更方承担。",
+            "涉及解除、索赔与价款调整的通知，应当同时抄送双方项目负责人；仅向项目负责人送达而未向合同首部地址送达的，不发生前款送达效力。"
+          ],
+          "items": [
+            "（一）电子方式通知的发送记录与系统回执，视为送达凭证。",
+            "（二）双方确认在合同首部载明的联系人为有效通知接收人。"
+          ],
+          "bullets": [
+            "本合同首部记载的联系信息与乙方开票信息应保持一致。"
+          ]
+        },
+        {
+          "no": 17,
+          "title": "第17条 其他约定 / Miscellaneous",
+          "paras": [
+            "本合同正本一式肆份，甲乙双方各执贰份，具有同等法律效力；附件与本合同正本具有同等效力，双方签署的变更文件亦为本合同的组成部分。",
+            "本合同的附件包括附件一服务级别协议、附件二交付里程碑与考核表，以及双方签署的变更文件；附件与正文不一致的，以正文为准，除非正文明确指向该附件。",
+            "未经对方书面同意，任何一方不得将其在本合同项下的权利义务全部或者部分转让给第三方，但甲方指定其集团公司使用的除外，转让后受让方应当书面加入本合同。",
+            "本合同附件与正文不一致的，以正文为准；正文与投标文件不一致的，以双方签署的澄清文件为准，未签署的澄清记录不产生变更效力。"
+          ],
+          "items": [
+            "（一）双方指定的联络人及其联系方式，作为本合同首部内容确定。",
+            "（二）双方确认本合同条款已经过充分协商，并理解其法律后果。"
+          ],
+          "bullets": [
+            "本合同扫描件与原件具有同等效力。"
+          ],
+          "revision": {
+            "type": "delete",
+            "at": 0,
+            "target": "一式肆份，甲乙双方各执贰份，"
+          }
+        }
+      ],
+      "attachments": [
+        {
+          "title": "附件一 服务级别协议（SLA）",
+          "intro": [
+            "本附件约定持续服务的服务级别、可用率计算方式、故障分级与响应时限，是第4条、第6条与第12条的组成部分。",
+            "除本附件另有明确约定外，本附件未涉及的事项适用合同正文的相关约定。"
+          ],
+          "table": {
+            "header": [
+              "服务项",
+              "指标",
+              "目标值",
+              "未达标处理"
+            ],
+            "widths": [
+              2600,
+              2200,
+              1800,
+              2472
+            ],
+            "rows": [
+              [
+                "平台可用率",
+                "月度可用率",
+                "不低于 99.9%",
+                "按停机时长扣减服务费"
+              ],
+              [
+                "数据采集成功率",
+                "日采集成功率",
+                "不低于 99.8%",
+                "补采并出具原因报告"
+              ],
+              [
+                "工单响应",
+                "一级故障响应",
+                "15 分钟内响应",
+                "按合同价款万分之三扣减"
+              ],
+              [
+                "工单响应",
+                "二级故障响应",
+                "60 分钟内响应",
+                "按合同价款万分之二扣减"
+              ],
+              [
+                "工单响应",
+                "三级故障响应",
+                "4 小时内响应",
+                "书面说明并纳入月度考核"
+              ],
+              [
+                "数据备份",
+                "备份成功率",
+                "不低于 99.5%",
+                "恢复演练并追责"
+              ],
+              [
+                "安全漏洞修复",
+                "高危漏洞",
+                "7 日内完成修复",
+                "暂停相关服务并报告"
+              ],
+              [
+                "安全漏洞修复",
+                "中危漏洞",
+                "30 日内完成修复",
+                "纳入季度复盘"
+              ],
+              [
+                "版本升级",
+                "计划内升级窗口",
+                "每月一次",
+                "改期并顺延服务期"
+              ],
+              [
+                "版本升级",
+                "紧急安全升级",
+                "24 小时内",
+                "事后五个工作日内报告"
+              ],
+              [
+                "巡检服务",
+                "常规巡检频次",
+                "每季度一次",
+                "补做并出具报告"
+              ],
+              [
+                "巡检服务",
+                "重大活动保障",
+                "按需驻场",
+                "承担全部驻场费用"
+              ],
+              [
+                "备件供应",
+                "常用备件到位",
+                "48 小时内",
+                "承担临时替代成本"
+              ],
+              [
+                "备件供应",
+                "专用备件到位",
+                "15 日内",
+                "提供同等级替代方案"
+              ],
+              [
+                "数据导出",
+                "全量导出时长",
+                "4 小时内",
+                "顺延并书面说明"
+              ],
+              [
+                "权限审计",
+                "季度权限复核",
+                "每季度一次",
+                "限期整改并复核"
+              ],
+              [
+                "日志留存",
+                "操作日志留存",
+                "不少于 12 个月",
+                "补齐并说明缺口"
+              ],
+              [
+                "接口调用",
+                "接口成功率",
+                "不低于 99.6%",
+                "按比例折减服务费"
+              ],
+              [
+                "接口调用",
+                "接口并发能力",
+                "不低于 200 QPS",
+                "扩容并补偿服务期"
+              ],
+              [
+                "通知送达",
+                "重大事件通知",
+                "24 小时内",
+                "书面致歉并纳入考核"
+              ],
+              [
+                "文档更新",
+                "运维文档更新",
+                "每半年一次",
+                "补交并支付服务费 1%"
+              ],
+              [
+                "培训复训",
+                "关键岗位复训",
+                "每年一次",
+                "承担全部复训费用"
+              ],
+              [
+                "退出交接",
+                "退出期支持",
+                "不少于 60 日",
+                "按延长期限结算"
+              ],
+              [
+                "可用率解除机制",
+                "连续两个月未达标",
+                "解除附件一",
+                "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。"
+              ]
+            ]
+          },
+          "after": [
+            "可用率按自然月统计，计划内维护窗口不计入不可用时长；超出维护窗口的应当提前三个工作日书面通知甲方。",
+            "服务费按照季度结算，乙方应当在季度结束后的十五日内提交服务报告与结算单据。"
+          ],
+          "footnotes": [
+            {
+              "id": 3,
+              "at": 0
+            }
+          ],
+          "cellComments": [
+            {
+              "row": 2,
+              "column": 2,
+              "id": 6,
+              "anchor": "15 分钟内响应",
+              "text": "一级故障的响应时限需要与附件一的扣减规则对应。"
+            },
+            {
+              "row": 4,
+              "column": 2,
+              "id": 7,
+              "anchor": "4 小时内响应",
+              "text": "三级故障的响应时限与考核方式需要与附件二节点一致。"
+            }
+          ],
+          "cellRevisions": [
+            {
+              "row": 23,
+              "column": 3,
+              "type": "replace",
+              "target": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。",
+              "inserted": "月度可用率不低于 99.99%，连续两个月未达标的，甲方有权解除附件一。"
+            }
+          ]
+        },
+        {
+          "title": "附件二 交付里程碑与考核表",
+          "intro": [
+            "本附件用于确定交付节奏与阶段性考核结果，是第5条验收与第7条培训的依据。",
+            "里程碑因甲方场地或审批原因顺延的，双方应当书面确认顺延后的时间节点。"
+          ],
+          "table": {
+            "header": [
+              "里程碑",
+              "交付物",
+              "时间节点",
+              "考核方式"
+            ],
+            "widths": [
+              2400,
+              2400,
+              1800,
+              2472
+            ],
+            "rows": [
+              [
+                "方案确认",
+                "实施方案与排期表",
+                "合同生效后 15 日内",
+                "甲方书面确认"
+              ],
+              [
+                "到货验收",
+                "设备清单与交接单",
+                "第一批到货后 5 日内",
+                "双方清点签署"
+              ],
+              [
+                "安装完成",
+                "部署记录与配置清单",
+                "第二批到货后 20 日内",
+                "现场核验加测试报告"
+              ],
+              [
+                "联调通过",
+                "联调报告与缺陷清单",
+                "第二批到货后 30 日内",
+                "连续稳定运行 7 日"
+              ],
+              [
+                "培训完成",
+                "签到表与考核记录",
+                "安装完成后 15 日内",
+                "考核成绩不低于 80 分"
+              ],
+              [
+                "终验通过",
+                "验收报告与资产清单",
+                "全部批次到货后 45 日内",
+                "按第5条执行"
+              ]
+            ]
+          },
+          "after": [
+            "本附件所列考核方式不替代合同正文约定的验收标准，两者不一致的以正文为准。",
+            "因乙方原因导致里程碑逾期的，适用第12条违约责任的相关约定。"
+          ],
+          "comments": [
+            {
+              "id": 11,
+              "at": 0,
+              "anchor": null,
+              "text": "外部提示：本附件的考核口径需业务确认，不对应具体风险项。"
+            }
+          ]
+        }
+      ],
+      "signature": {
+        "title": "签署页",
+        "lines": [
+          "甲方（盖章）：海泽数字（示例）",
+          "授权代表（签字）：",
+          "职务：",
+          "日期：2026年12月14日",
+          "乙方（盖章）：智能装备（示例）",
+          "授权代表（签字）：",
+          "职务：",
+          "日期：2026年12月14日"
+        ]
+      },
+      "footnotes": [
+        {
+          "id": 1,
+          "text": "脚注一：本合同所称交付批次以双方书面确认的排期为准。"
+        },
+        {
+          "id": 2,
+          "text": "脚注二：本合同所列价款为含税总价，税率变化时双方按法律另行协商调整。"
+        },
+        {
+          "id": 3,
+          "text": "脚注三：附件一所列指标以自然月为统计周期，不含双方书面确认的计划内维护窗口。"
+        }
+      ],
+      "targets": {
+        "R001": "软件交付后五个工作日内未提出异议的，视为验收合格。",
+        "R002": "合同签署后三十日内支付全款。",
+        "R003": "双方对履约过程中获取的全部信息永久保密。",
+        "R004": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。"
+      }
+    }
+  },
+  "runtimeClientSha256": "a142327ff82d18dcaa3d2c17cc587350af4dea53a1c046e24cef4048ee943f0e",
+  "launcherExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-12-14T14:22:20.485Z",
+  "verdict": "PASS",
+  "failed": [],
+  "missing": [],
+  "firstFailure": null
+}

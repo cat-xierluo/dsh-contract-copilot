@@ -35,6 +35,87 @@ describe('normalizeContractKey', () => {
   })
 })
 
+import { readReviewGuidance } from '../src/skill-config.ts'
+
+describe('readReviewGuidance 合同类型路由', () => {
+  let skill: string
+  const generic = '## 三、框架\n通用框架\n\n## 九、工作流\n通用工作流'
+  const sale = '### 1) 买卖合同（`references/contract-types/01-sale/`）\n\n- 动产买卖合同'
+  const lease = '### 2) 租赁合同（`references/contract-types/02-lease/`）\n\n- 房产租赁合同'
+  const saleRow = '| 买卖合同 | 标的权属 -> 交付验收 |'
+  const routing = (saleSection = sale, leaseSection = lease) =>
+    `## 二、固定 12 类全量映射\n\n${saleSection}\n\n${leaseSection}\n\n## 三、起草路由速查\n\n| 买卖合同 | 起草交付包 |\n`
+  const priority = `## 二、12 类合同的优先审查顺序\n\n${saleRow}\n| 租赁合同 | 租期 |\n\n## 三、其他\n`
+
+  beforeEach(() => {
+    skill = mkdtempSync(path.join(tmpdir(), 'cc-guidance-'))
+    mkdirSync(path.join(skill, 'references'))
+    writeFileSync(path.join(skill, 'SKILL.md'), '## 三、框架\n通用框架\n\n## 四、其他\n\n## 九、工作流\n通用工作流\n\n## 十、其他\n')
+    writeFileSync(path.join(skill, 'references', 'contract-routing.md'), routing())
+    writeFileSync(path.join(skill, 'references', 'priority-clauses.md'), priority)
+  })
+
+  afterEach(() => rmSync(skill, { recursive: true, force: true }))
+
+  it('不传类型时保持通用指导逐字节一致', () => {
+    expect(readReviewGuidance(skill)).toBe(generic)
+  })
+
+  it('只附加所选类别小节和表格行', () => {
+    const result = readReviewGuidance(skill, 'sale')
+    expect(result).toContain('动产买卖合同')
+    expect(result).toContain(saleRow)
+    expect(result).not.toContain('### 2) 租赁合同')
+    expect(result).not.toContain('| 租赁合同 | 租期 |')
+    expect(result).not.toContain('起草交付包')
+  })
+
+  it('other 只返回通用指导', () => {
+    expect(readReviewGuidance(skill, 'other')).toBe(generic)
+  })
+
+  it('缺少路由文件时回退', () => {
+    rmSync(path.join(skill, 'references', 'contract-routing.md'))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it('旧版缺少优先审查文件时回退', () => {
+    rmSync(path.join(skill, 'references', 'priority-clauses.md'))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it('缺少类别小节或表格行时回退', () => {
+    writeFileSync(path.join(skill, 'references', 'contract-routing.md'), routing('', lease))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+    writeFileSync(path.join(skill, 'references', 'contract-routing.md'), routing())
+    writeFileSync(path.join(skill, 'references', 'priority-clauses.md'), priority.replace(saleRow, ''))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it.each(['contract-routing.md', 'priority-clauses.md'])('参考文件 %s 超过 256 KiB 时回退', (filename) => {
+    writeFileSync(path.join(skill, 'references', filename), 'x'.repeat(256 * 1024 + 1))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it('参考文件不是普通文件时回退', () => {
+    rmSync(path.join(skill, 'references', 'priority-clauses.md'))
+    mkdirSync(path.join(skill, 'references', 'priority-clauses.md'))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it('类别片段超限时整体回退', () => {
+    writeFileSync(path.join(skill, 'references', 'contract-routing.md'), routing(`${sale}\n${'长'.repeat(4_000)}`))
+    expect(readReviewGuidance(skill, 'sale')).toBe(generic)
+  })
+
+  it('不引入其他超长类别小节', () => {
+    writeFileSync(path.join(skill, 'references', 'contract-routing.md'), routing(sale, `${lease}\n${'伪'.repeat(10_000)}`))
+    const result = readReviewGuidance(skill, 'sale')
+    expect(result).toContain(saleRow)
+    expect(result).not.toContain('伪')
+  })
+})
+
 describe('expandHome', () => {
   it('展开 "~" 与 "~/x"', () => {
     expect(expandHome('~')).toBe(process.env.HOME)

@@ -1,6 +1,13 @@
-/** DSH 0.1.2 browser-client artifact configuration. */
+/** Browser-client artifact for the DSH 0.2.2-rc.5 module table. */
 
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'tsdown'
+
+const sharedUiKit = new URL('../../packages/dsh-ui-kit/lib/', import.meta.url)
+const uiKitAlias = existsSync(new URL('../package.json', sharedUiKit))
+  ? { '#dsh-ui-kit': fileURLToPath(sharedUiKit) }
+  : undefined
 
 const PACKAGE_ID = '@cat-xierluo/dsh-contract-copilot'
 
@@ -11,14 +18,17 @@ const CLIENT_EXTERNALS = new Set([
   'react-dom',
   'react-dom/client',
   '@deepseek-ai/cordis',
+  '@tanstack/react-virtual',
   '@deepseek-ai/dsh-client-store',
   '@deepseek-ai/dsh-client-ui-slots',
   '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-dockkit',
 ])
 
 export default defineConfig({
   name: `${PACKAGE_ID}/client`,
   entry: { client: 'src/client/index.tsx' },
+  alias: uiKitAlias,
   outDir: 'lib',
   target: 'es2024',
   format: 'cjs',

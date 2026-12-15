@@ -21,8 +21,6 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import type { SpawnSyncReturns } from 'node:child_process'
-import { unlinkSync, writeFileSync } from 'node:fs'
 import type { CommentAnchor, CommentAnchorFallbackReason, DocComment } from './workbench-protocol.ts'
 
 export type DocxComment = {
@@ -35,44 +33,37 @@ export type DocxComment = {
  * 用 python3 zipfile 抽取 document.xml + comments.xml；stderr 抛错。
  * pythonExecutable 可通过 Config.workbench.pythonExecutable 覆盖（默认 python3）。
  *
- * 实现：把脚本写进临时文件后用 `python3 <tmpfile> <docx>` 调用——避免
- * -c 在多行结构里 `;` 分隔造成的语法坑。返回时删临时文件。
+ * 新工作台传入已核对指纹的字节，旧记录仍可传文件路径。
  */
-export function extractDocxParts(docxPath: string, pythonExecutable: string): { documentXml: string; commentsXml: string } {
+export function extractDocxParts(source: string | Buffer, pythonExecutable: string): { documentXml: string; commentsXml: string } {
   const script = [
-    'import sys, zipfile',
-    'z = zipfile.ZipFile(sys.argv[1])',
+    'import io, json, sys, zipfile',
+    'z = zipfile.ZipFile(sys.argv[1] if len(sys.argv) > 1 else io.BytesIO(sys.stdin.buffer.read()))',
     'def safe(name):',
     '    try:',
-    '        return z.read(name).decode("utf-8")',
+    '        raw = z.read(name)',
+    '        return raw.decode("utf-16" if raw.startswith((b"\\xff\\xfe", b"\\xfe\\xff")) else "utf-8-sig")',
     '    except KeyError:',
     '        return ""',
-    'sys.stdout.write("===DOC===\\n" + safe("word/document.xml"))',
-    'sys.stdout.write("\\n===COM===\\n" + safe("word/comments.xml"))',
+    'sys.stdout.buffer.write(json.dumps(dict(documentXml=safe("word/document.xml"), commentsXml=safe("word/comments.xml")), ensure_ascii=False).encode("utf-8"))',
   ].join('\n')
-  const tmpScript = `${process.env.TMPDIR ?? '/tmp'}/cc-docx-${process.pid}-${Date.now()}.py`
-  writeFileSync(tmpScript, script, 'utf8')
-  let child: SpawnSyncReturns<string>
-  try {
-    child = spawnSync(pythonExecutable, [tmpScript, docxPath], {
-      encoding: 'utf-8',
-      maxBuffer: 32 * 1024 * 1024,
-    })
-  } finally {
-    try { unlinkSync(tmpScript) } catch { /* 清理失败不影响 */ }
-  }
+  const fromPath = typeof source === 'string'
+  const child = spawnSync(pythonExecutable, ['-I', '-c', script, ...(fromPath ? [source] : [])], {
+    input: fromPath ? undefined : source,
+    encoding: 'utf-8',
+    maxBuffer: 32 * 1024 * 1024,
+    timeout: 10_000,
+  })
   if (child.status !== 0) {
     throw new Error(`contract-copilot workbench: python 抽取 DOCX 失败（exit ${child.status ?? 'null'}）: ${child.stderr?.slice(0, 200) ?? ''}`)
   }
-  const out = child.stdout
-  const docIdx = out.indexOf('===DOC===')
-  const comIdx = out.indexOf('===COM===')
-  if (docIdx < 0 || comIdx < 0) {
+  const parts = JSON.parse(child.stdout) as { documentXml?: unknown; commentsXml?: unknown }
+  if (typeof parts.documentXml !== 'string' || typeof parts.commentsXml !== 'string') {
     throw new Error('contract-copilot workbench: DOCX 抽取输出格式异常')
   }
   return {
-    documentXml: out.slice(docIdx + '===DOC==='.length, comIdx).replace(/^\n/, ''),
-    commentsXml: out.slice(comIdx + '===COM==='.length).replace(/^\n/, ''),
+    documentXml: parts.documentXml,
+    commentsXml: parts.commentsXml,
   }
 }
 

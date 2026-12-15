@@ -1,6 +1,6 @@
 /** Deterministic no-browser tests for the comment navigation controller (CC-V4-005). */
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   commentAttributeSelector,
   commentIdFromActivatedElement,
@@ -947,6 +947,24 @@ describe('commentIdFromActivatedElement', () => {
 
 const ANCHOR: CommentAnchor = { commentId: '7' }
 
+describe('风险项原文定位', () => {
+  it('唯一匹配时滚动，重复或空引用时清除旧高亮且不跳转', () => {
+    const fake = createFakeEnvironment({ root: null })
+    const root = buildPreviewDoc(fake)
+    const first = { textContent: '验收标准  与签字人' } as NavElement
+    const second = { textContent: '验收标准 与签字人' } as NavElement
+    let paragraphs = [first]
+    const navigator = createCommentNavigator({ ...fake.env, querySelectorAll: () => paragraphs })
+    expect(navigator.navigateQuote(root, '验收标准 与签字人')).toBe('found')
+    expect(navigator.activeFlashElement).toBe(first)
+    paragraphs = [first, second]
+    expect(navigator.navigateQuote(root, '验收标准 与签字人')).toBe('ambiguous')
+    expect(navigator.navigateQuote(root, '   ')).toBe('missing')
+    expect(navigator.activeFlashElement).toBeNull()
+    expect(fake.ops.filter(op => op.op === 'scroll:center')).toHaveLength(1)
+  })
+})
+
 describe('createCommentNavigator 生命周期', () => {
   it('命中：滚动居中 → 不聚焦（默认）→ 加高亮 → 定时器到期摘除', () => {
     const fake = createFakeEnvironment({ root: null })
@@ -1066,5 +1084,23 @@ describe('createCommentNavigator 生命周期', () => {
 describe('createDomNavigationEnvironment', () => {
   it('node 环境下构造不触雷（未访问 document 前不抛错）', () => {
     expect(typeof createDomNavigationEnvironment).toBe('function')
+  })
+
+  it('checks the current motion preference on each document jump', () => {
+    let reduced = false
+    const matchMedia = vi.fn(() => ({ matches: reduced }))
+    const scrollIntoView = vi.fn()
+    const environment = createDomNavigationEnvironment({ defaultView: { matchMedia } } as unknown as Document)
+    const target = { scrollIntoView } as unknown as NavElement
+
+    environment.scrollIntoView(target, { block: 'center' })
+    reduced = true
+    environment.scrollIntoView(target, { block: 'center' })
+
+    expect(matchMedia).toHaveBeenLastCalledWith('(prefers-reduced-motion: reduce)')
+    expect(scrollIntoView.mock.calls).toEqual([
+      [{ behavior: 'smooth', block: 'center' }],
+      [{ behavior: 'instant', block: 'center' }],
+    ])
   })
 })

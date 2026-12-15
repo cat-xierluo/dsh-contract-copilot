@@ -5,6 +5,7 @@ import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import { makePageCloser, registerPluginPage } from '#dsh-ui-kit/pluginPage.mjs'
 import { ContractCopilotClient } from './api.ts'
 import { browserLocale, t } from './locale.ts'
 import { ContractPanelIcon, WorkbenchPage } from './Workbench.tsx'
@@ -16,25 +17,17 @@ export const inject = ['slots', 'connection', 'layout']
 export function apply(ctx: ClientContext): void {
   const connection = ctx.get('connection') as ConnectionHandle
   const client = new ContractCopilotClient(connection)
-  const layout = ctx.layout
+  const panelId = 'contract-copilot'
   const panelLabel = t(browserLocale(), 'workbench.railLabel')
-  const close = (): void => {
-    layout.selectPanel(null)
-    requestAnimationFrame(() => {
-      const launcher = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
-        .find(button => button.getAttribute('aria-label') === panelLabel)
-      launcher?.focus()
-    })
-  }
-  ctx.slots.inject('main', () => ctx.slots.register({
-    name: 'main',
-    key: 'contract-copilot',
-    inject: () => ({ client, onClose: close }),
-  }, WorkbenchPage))
-  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-    name: 'sidebar.panellist',
-    id: 'contract-copilot',
+  const close = makePageCloser(ctx.layout, panelLabel)
+  const page = registerPluginPage(ctx, {
+    id: panelId,
+    key: panelId,
     order: 40,
     label: panelLabel,
-  }, ContractPanelIcon))
+    Page: WorkbenchPage,
+    Icon: ContractPanelIcon,
+    makeProps: () => ({ client, onClose: close }),
+  })
+  ctx.effect(() => page.dispose)
 }

@@ -1,0 +1,477 @@
+{
+  "task": "CC-DSH-015",
+  "date": "2026-12-14",
+  "environment": "isolated Desktop 0.2.2-rc.5, synthetic sample-a, observations only",
+  "sourceRevision": "07d0a0e9660e40769df6e8e66633e66fd2a0536c",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "clientFileSha256": "1fa263b1147d527131da7ac74f5eefcf009f10051a61d7490c52c4304aacaee7",
+  "servedModuleSha256": "e03bbbd412aa9ed38e8ae2f9f06439d8e6eb25bbb22950641af46392591177d0",
+  "hostApiDiskSha256": "dd62d3ade7b4cc7616d5fbf67dce0ab5b1e4659d45e3997b0b79fa635d3d40a1",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "sharedBaseline": {
+    "sameReviewedSample": true,
+    "sameAsar": true
+  },
+  "drag": {
+    "selected": "乙方负责软件交付",
+    "start": true,
+    "end": true
+  },
+  "riskPicker": {
+    "before": {
+      "finding": "R001",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "payment": {
+      "finding": "R002",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "confidentiality": {
+      "finding": "R003",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "trackedFragmentsAtPayment": [
+      {
+        "pageIndex": "0",
+        "kind": "deletion",
+        "start": "软件交付后五个工作日内未提出异议的，视为",
+        "top": 163,
+        "bottom": 173
+      },
+      {
+        "pageIndex": "0",
+        "kind": "insertion",
+        "start": "涉及生产环境上线的项目，供应商应提交测试报告，由采",
+        "top": 163,
+        "bottom": 186
+      },
+      {
+        "pageIndex": "0",
+        "kind": "deletion",
+        "start": "合格",
+        "top": 175,
+        "bottom": 186
+      },
+      {
+        "pageIndex": "2",
+        "kind": "deletion",
+        "start": "合同签署后三十日内",
+        "top": 1396,
+        "bottom": 1407
+      },
+      {
+        "pageIndex": "2",
+        "kind": "insertion",
+        "start": "尾款在书面验收通过、收到合规发票后",
+        "top": 1396,
+        "bottom": 1407
+      },
+      {
+        "pageIndex": "2",
+        "kind": "deletion",
+        "start": "全款",
+        "top": 1396,
+        "bottom": 1407
+      },
+      {
+        "pageIndex": "3",
+        "kind": "deletion",
+        "start": "双方对履约过程中获取的全部",
+        "top": 2056,
+        "bottom": 2066
+      },
+      {
+        "pageIndex": "3",
+        "kind": "insertion",
+        "start": "区分商业秘密和其他保密",
+        "top": 2056,
+        "bottom": 2066
+      },
+      {
+        "pageIndex": "3",
+        "kind": "deletion",
+        "start": "永久",
+        "top": 2056,
+        "bottom": 2066
+      },
+      {
+        "pageIndex": "3",
+        "kind": "insertion",
+        "start": "，分别约定",
+        "top": 2056,
+        "bottom": 2066
+      },
+      {
+        "pageIndex": "3",
+        "kind": "insertion",
+        "start": "期限",
+        "top": 2056,
+        "bottom": 2079
+      }
+    ]
+  },
+  "comment": {
+    "card0": {
+      "finding": "R003",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [
+        [
+          "软件交付后五个工作日内未提出异议的，视为",
+          true,
+          true
+        ]
+      ],
+      "commentMode": "reading",
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "其他批注（2）",
+        "仅批注"
+      ]
+    },
+    "paymentFromPanel": {
+      "finding": "R003",
+      "scrollTop": 1036,
+      "scrollLimit": 1890,
+      "highlight": [
+        [
+          "合同签署后三十日内",
+          true,
+          true
+        ]
+      ],
+      "commentMode": "reading",
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "其他批注（2）",
+        "仅批注"
+      ]
+    },
+    "reclickAfterScrollToTop": {
+      "finding": "R003",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "commentMode": "reading",
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "其他批注（2）",
+        "仅批注"
+      ]
+    },
+    "cardTabIndex": [
+      {
+        "id": "0",
+        "tabIndex": -1
+      },
+      {
+        "id": "1",
+        "tabIndex": -1
+      },
+      {
+        "id": "2",
+        "tabIndex": -1
+      }
+    ],
+    "comment": "业务确认上线前需完成联署测试，生产环境验收须留档。",
+    "active": "R003",
+    "caption": "批注阅读 · 未切换当前审查项",
+    "decisionHeading": "本项决定\n撤回到待定\n按建议处理\n仅批注\n仅意见书\n排除本项\n← 上一项\n下一待审项 →",
+    "unsentChoice": [
+      [
+        "R001",
+        "第 4 条 · 验收　待决定\n验收标准与签字人未明确"
+      ],
+      [
+        "R002",
+        "第 5 条 · 付款　待决定\n付款触发早于验收"
+      ],
+      [
+        "R003",
+        "第 8 条 · 保密　仅批注\n保密义务期限未约定"
+      ]
+    ],
+    "undo": [
+      [
+        "R001",
+        "第 4 条 · 验收　待决定\n验收标准与签字人未明确"
+      ],
+      [
+        "R002",
+        "第 5 条 · 付款　待决定\n付款触发早于验收"
+      ],
+      [
+        "R003",
+        "第 8 条 · 保密　待决定\n保密义务期限未约定"
+      ]
+    ]
+  },
+  "returnFromOriginal": {
+    "before": {
+      "finding": "R003",
+      "scrollTop": 840,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "original": {
+      "finding": "R003",
+      "scrollTop": 0,
+      "scrollLimit": 1945,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        677
+      ],
+      "visibleActions": [
+        "返回审查项",
+        "返回审查稿",
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "after": {
+      "finding": "R003",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    }
+  },
+  "returnFromOtherRecord": {
+    "before": {
+      "finding": "R002",
+      "scrollTop": 400,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    },
+    "after": {
+      "finding": "R002",
+      "scrollTop": 0,
+      "scrollLimit": 1890,
+      "highlight": [],
+      "viewerSize": [
+        627,
+        732
+      ],
+      "visibleActions": [
+        "核对原文条款 ↗",
+        "仅批注"
+      ]
+    }
+  },
+  "zoomWithComment": {
+    "1230x820": {
+      "active": "R003",
+      "insertMedian": 10.5,
+      "samples": 39,
+      "bodyWidth": 627,
+      "zoom": "57.326587833719366",
+      "scroll": 0,
+      "overflow": 0
+    },
+    "1000x620": {
+      "active": "R003",
+      "insertMedian": 11,
+      "samples": 39,
+      "bodyWidth": 634,
+      "zoom": "57.96659758624894",
+      "scroll": 0,
+      "overflow": 0
+    },
+    "460x620": {
+      "active": "R003",
+      "insertMedian": 7.5,
+      "samples": 39,
+      "bodyWidth": 435,
+      "zoom": "39.772034621479946",
+      "scroll": 0,
+      "overflow": 0
+    }
+  },
+  "narrowOperations": {
+    "choicesHitAtCenter": 4,
+    "actions": [
+      "稿件与设置",
+      "核对原文条款 ↗",
+      "仅批注"
+    ]
+  },
+  "failureCopy": {
+    "change": "Exclude docx_wasm_bg.wasm from isolated copy and its manifest",
+    "error": "Failed to execute 'compile' on 'WebAssembly': HTTP status code is not ok",
+    "buttons": [],
+    "deskButtons": [],
+    "pages": 0,
+    "requests": [
+      {
+        "url": "index.js",
+        "status": 200
+      },
+      {
+        "url": "chunk-JZ7WEDY3.js",
+        "status": 200
+      },
+      {
+        "url": "chunk-TMXZ7SSW.js",
+        "status": 200
+      },
+      {
+        "url": "docx_wasm_bg.wasm",
+        "status": 404
+      },
+      {
+        "url": "src-53S7JWW5-KYZBTO5S.js",
+        "status": 200
+      }
+    ]
+  },
+  "runs": {
+    "audit": {
+      "collectorExit": 0,
+      "launcherExit": 0,
+      "documentRequests": [
+        "reviewed",
+        "draft-reviewed",
+        "source",
+        "draft-reviewed"
+      ],
+      "localScreenshots": [
+        {
+          "name": "drag.png",
+          "sha256": "2e76b099d444dccfa2534f1c343ad86214ca3bd1400fc2d54bdeafe30d4dd3a7"
+        },
+        {
+          "name": "source.png",
+          "sha256": "46d1f824b4b48dcab06b7e411227a1fe710e369febc0944f0bf310fa05cbe83f"
+        },
+        {
+          "name": "width-460.png",
+          "sha256": "a062174c6011514104e96347e6030b8b41a5c02caf57cf66d1bf144fcb0b7007"
+        }
+      ]
+    },
+    "detail": {
+      "collectorExit": 0,
+      "launcherExit": 0,
+      "documentRequests": [
+        "reviewed",
+        "draft-reviewed",
+        "reviewed",
+        "draft-reviewed"
+      ],
+      "localScreenshots": [
+        {
+          "name": "secrets.png",
+          "sha256": "9bdf50aa218a42a8ae31575ffcb16ace80fbda6d48e8331b70696038f7a9c345"
+        },
+        {
+          "name": "paymentFromPanel.png",
+          "sha256": "c7998acf5f52a0dd3863ca85c5d96a6519cfcc6bf45078045f84c623701baa22"
+        }
+      ]
+    },
+    "decision": {
+      "collectorExit": 0,
+      "launcherExit": 0,
+      "documentRequests": [
+        "reviewed",
+        "draft-reviewed"
+      ],
+      "localScreenshots": [
+        {
+          "name": "local-only.png",
+          "sha256": "581af919862bfb3d5352cb5629bebdf12c52f25b7fcd0a448c56fbec7b562111"
+        },
+        {
+          "name": "small.png",
+          "sha256": "39af781a90eb732921484f3b613c72da77152a7692d96861bbcc40c22379f832"
+        }
+      ]
+    },
+    "failure": {
+      "collectorExit": 0,
+      "launcherExit": 0,
+      "documentRequests": [
+        "reviewed",
+        "draft-reviewed"
+      ],
+      "localScreenshots": [
+        {
+          "name": "missingwasm.png",
+          "sha256": "c6d1ce82169fc5f8d2b7bae62b2bfc4eb37b0902354103d5075144db6e35277a"
+        }
+      ]
+    }
+  }
+}

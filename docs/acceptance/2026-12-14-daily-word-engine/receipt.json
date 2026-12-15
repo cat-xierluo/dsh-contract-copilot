@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "engineMounted": true,
+    "textSelectable": true,
+    "noBitmap": true,
+    "commentsInGutter": true,
+    "trackedRendered": true,
+    "cardInGutter": true,
+    "cardOpensPanel": true,
+    "anchoredCardFlashesClause": true,
+    "quoteCardFlashesClause": true,
+    "panelCommentFlashesClause": true,
+    "fallbackCardOpensPanel": true,
+    "fallbackCardDoesNotGuess": true
+  },
+  "console": [
+    "WebSocket connection to 'ws://127.0.0.1:9230/ingest' failed: ",
+    "WebSocket connection to 'ws://127.0.0.1:9230/ingest' failed: "
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "/private/tmp/cc015-daily-20261214/evidence/01-shell.png",
+    "/private/tmp/cc015-daily-20261214/evidence/02-record-open.png",
+    "/private/tmp/cc015-daily-20261214/evidence/03-engine-wide.png",
+    "/private/tmp/cc015-daily-20261214/evidence/04-card-to-panel.png",
+    "/private/tmp/cc015-daily-20261214/evidence/05-quote-comment-to-doc.png",
+    "/private/tmp/cc015-daily-20261214/evidence/06-panel-to-doc.png",
+    "/private/tmp/cc015-daily-20261214/evidence/07-fallback-comment.png"
+  ],
+  "engineRequests": [],
+  "measured": {
+    "pages": 1,
+    "customCards": 4,
+    "tracked": 8,
+    "bitmap": 0,
+    "selectedLength": 10,
+    "sample": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+    "cardRect": {
+      "x": 519,
+      "y": 145,
+      "w": 184,
+      "h": 50
+    },
+    "scrollTop": 0,
+    "scrollHeight": 746,
+    "clientHeight": 746
+  },
+  "cardId": "1",
+  "panelExcerpt": "批注阅读 · 未切换当前审查项\n合成验收审查员\n12/13 16:38:36\n风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告、载明具名负责人并书面确认的要求冲突；五日内难以完成测试，瑕疵将被视为合格。改法：改为甲方收到交付物及测试报告后组织验收，经甲方具名负责人书面确认方视为通过，未经",
+  "finishedAt": "2026-12-13T23:58:37.755Z",
+  "verdict": "PASS"
+}

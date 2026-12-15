@@ -6,15 +6,17 @@
  */
 
 import { existsSync, unlinkSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import type { PluginConfig } from '../config.ts'
 import { compactUndefinedDeep } from '../json.ts'
 import { assertApprovedPlan } from '../plan-review.ts'
+import { readReviewSourceBytes, removeReviewRun, renderReviewDocuments, ReviewDraftError } from '../review-draft.ts'
 import { runApplyCli } from '../python-bridge.ts'
 import type { BridgeKind } from '../python-bridge.ts'
-import type { SessionState, SessionStore } from '../session.ts'
+import type { ContractSession, IntakeData, SessionState, SessionStore } from '../session.ts'
 
 type ApplyValue = {
   sessionId: string
@@ -73,7 +75,13 @@ export function registerApplyTool(ctx: Context, config: PluginConfig, store: Ses
       if (intake === undefined || session.planPath === undefined) {
         throw new Error('contract-copilot: session 数据不完整（intake/plan 缺失），请重新走 intake → analyze')
       }
-      assertApprovedPlan(session)
+      const plan = assertApprovedPlan(session)
+      if (session.preflight) {
+        if (!exec.agent || String(exec.agent.id) !== session.dshSessionId || session.automation?.status !== 'running-delivery') {
+          throw new Error('请从当前审查记录启动定稿。')
+        }
+        return applyWorkbenchDelivery(config, store, session, intake, plan, exec.signal)
+      }
 
       const dir = store.artifactsDir(session.id)
       const outputDocx = path.join(dir, `${session.contractName}_reviewed.docx`)
@@ -130,4 +138,56 @@ export function registerApplyTool(ctx: Context, config: PluginConfig, store: Ses
       })
     },
   }))
+}
+
+async function applyWorkbenchDelivery(
+  config: PluginConfig,
+  store: SessionStore,
+  session: ContractSession,
+  intake: IntakeData,
+  plan: Buffer,
+  signal: AbortSignal,
+): Promise<ApplyValue> {
+  signal.throwIfAborted()
+  const source = readReviewSourceBytes(session)
+  const approvedPlan = session.planReview
+  const root = path.join(store.artifactsDir(session.id), `delivery-${randomUUID()}`)
+  store.transition(session.id, 'contract_copilot_apply', 'applying', target => { target.outputs = {} })
+  const current = (): ContractSession | undefined => {
+    const latest = store.get(session.id)
+    return latest?.state === 'applying' && latest.planReview === approvedPlan
+      && latest.dshSessionId === session.dshSessionId && latest.automation?.status === 'running-delivery' ? latest : undefined
+  }
+  const retry = (message: string): void => {
+    if (!current()) return
+    store.transition(session.id, 'contract_copilot_apply', 'plan_ready', (target) => {
+      if (target.automation) target.automation = { ...target.automation, error: message }
+    })
+  }
+  let keep = false
+  try {
+    const { result, outputs } = await renderReviewDocuments(config, intake, session.contractName, root, source, plan, 'delivery', signal)
+    signal.throwIfAborted()
+    const latest = current()
+    if (!latest) throw new ReviewDraftError('delivery-changed', '审查记录已更新，请重新打开本轮记录。')
+    readReviewSourceBytes(latest)
+    assertApprovedPlan(latest)
+    if (outputs) {
+      store.transition(session.id, 'contract_copilot_apply', 'applied', target => { target.outputs = outputs })
+      keep = true
+      return { sessionId: session.id, kind: 'success', exitCode: result.exitCode, guidance: KIND_GUIDANCE.success }
+    }
+    const guidance = result.kind === 'partial' ? '有审查项未能写入正式稿。请复核或重新分析后再定稿。'
+      : result.kind === 'rejected' ? '正式稿未通过完整性检查。请补齐审查依据后重新分析。'
+        : '正式稿生成失败。可以按现有批准结果重试。'
+    retry(guidance)
+    return compactUndefinedDeep({ sessionId: session.id, kind: result.kind, exitCode: result.exitCode, stats: result.parsed.stats, guidance })
+  } catch (error) {
+    const guidance = signal.aborted ? '已停止生成正式稿，可再次定稿。'
+      : error instanceof ReviewDraftError ? error.message : '正式稿生成未完成或双件不齐，可以重试。'
+    retry(guidance)
+    return { sessionId: session.id, kind: signal.aborted ? 'aborted' : 'error', exitCode: null, guidance }
+  } finally {
+    if (!keep) removeReviewRun(root)
+  }
 }

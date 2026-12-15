@@ -1,0 +1,205 @@
+{
+  "task": "CC-DSH-013-D1",
+  "mode": "browser-host+native",
+  "candidate": {
+    "clientSha256": "d5f6d2970c95f87371a759e42e9b69bc5734f5b372e2374d8f236403a92c362a",
+    "hostSha256": "fbb6363a44844a43b67ceda3837f1c7efa4de8d62804a8c023393ba77ee3e3fe",
+    "appAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+    "packageVersion": "0.6.0"
+  },
+  "checks": {
+    "instanceIdsDistinct": true,
+    "host0WrongHostRejected": true,
+    "host0OwnHostAccepted": true,
+    "host0WrongWriteBlocked": true,
+    "host0WrongWriteNoDiskChange": true,
+    "host1WrongHostRejected": true,
+    "host1OwnHostAccepted": true,
+    "host1WrongWriteBlocked": true,
+    "host1WrongWriteNoDiskChange": true,
+    "lateStaleReadRejected": true,
+    "lateCurrentReadAccepted": true,
+    "browserOwnDetail": true,
+    "browserOwnDocument": true,
+    "browserOwnDownload": true,
+    "browserCrossIdentityRejected": true,
+    "browserCrossDocumentRejected": true,
+    "browserCrossDownloadRejected": true,
+    "otherInstanceWriteAccepted": true,
+    "firstInstanceNotCrossWritten": true,
+    "hostStopped": true,
+    "coldRestartSameSessionBytes": true,
+    "coldRestartStateHostChanged": true,
+    "coldRestartDetailReadable": true,
+    "coldRestartBytesUnchangedAfterRead": true,
+    "staleAfterRestartBlocked": true,
+    "staleAfterRestartNoDiskChange": true,
+    "nativeInstanceIdsDistinct": true,
+    "nativeOwnDetail": true,
+    "nativeOwnWrite": true,
+    "nativeCrossDetailBlocked": true,
+    "nativeCrossWriteBlocked": true,
+    "nativeRecordVisible": true,
+    "nativeRecordAfter": true,
+    "nativeNarrowChoices": true,
+    "nativeNoOverflow": true
+  },
+  "failures": [],
+  "notVerified": [],
+  "browser": {
+    "initial": {
+      "expectedHostId": "baaa657a-0f76-40e9-9ceb-feb7b4ddcafe",
+      "actualHostId": "baaa657a-0f76-40e9-9ceb-feb7b4ddcafe",
+      "detail": {
+        "status": 200,
+        "ok": true,
+        "contractName": "软件采购与实施合同"
+      },
+      "document": {
+        "status": 200,
+        "ok": true,
+        "variant": "draft"
+      },
+      "download": {
+        "status": 200,
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      },
+      "pageErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "cross": {
+      "expectedHostId": "9ac17fc1-e0bc-49eb-92c1-2c25e40fa9c9",
+      "actualHostId": "baaa657a-0f76-40e9-9ceb-feb7b4ddcafe",
+      "detail": {
+        "status": 200,
+        "ok": false,
+        "code": "contract-copilot/host-mismatch"
+      },
+      "document": {
+        "status": 200,
+        "ok": false,
+        "code": "contract-copilot/host-mismatch"
+      },
+      "download": {
+        "status": 409,
+        "contentType": null
+      },
+      "pageErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: Failed to load resource: the server responded with a status of 409 (Conflict)"
+      ]
+    }
+  },
+  "coldRestart": {
+    "instanceBefore": "baaa657a-0f76-40e9-9ceb-feb7b4ddcafe",
+    "instanceAfter": "eec5f367-1edb-4e88-ae24-863fb61e42a2"
+  },
+  "native": [
+    {
+      "name": "a",
+      "ownHostId": "3c2ebe72-9181-43aa-8bab-5f16b80d798a",
+      "otherHostId": "2936dfea-56d9-484c-85f5-646c0795f60d",
+      "own": {
+        "detail": {
+          "status": 200,
+          "ok": true,
+          "contractName": "软件采购与实施合同"
+        },
+        "write": {
+          "status": 200,
+          "ok": true
+        },
+        "restore": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "cross": {
+        "detail": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        },
+        "write": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        },
+        "restore": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        }
+      },
+      "recordVisible": false,
+      "recordAfter": true,
+      "runDisabled": null,
+      "layout": {
+        "wide": {
+          "width": 1000,
+          "overflow": 0,
+          "choices": 4
+        },
+        "narrow": {
+          "width": 460,
+          "overflow": 0,
+          "choices": 4
+        }
+      }
+    },
+    {
+      "name": "b",
+      "ownHostId": "2936dfea-56d9-484c-85f5-646c0795f60d",
+      "otherHostId": "3c2ebe72-9181-43aa-8bab-5f16b80d798a",
+      "own": {
+        "detail": {
+          "status": 200,
+          "ok": true,
+          "contractName": "软件采购与实施合同"
+        },
+        "write": {
+          "status": 200,
+          "ok": true
+        },
+        "restore": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "cross": {
+        "detail": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        },
+        "write": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        },
+        "restore": {
+          "status": 200,
+          "ok": false,
+          "code": "contract-copilot/host-mismatch"
+        }
+      },
+      "recordVisible": false,
+      "recordAfter": true,
+      "runDisabled": null,
+      "layout": {
+        "wide": {
+          "width": 1000,
+          "overflow": 0,
+          "choices": 4
+        },
+        "narrow": {
+          "width": 460,
+          "overflow": 0,
+          "choices": 4
+        }
+      }
+    }
+  ],
+  "status": "PASS"
+}

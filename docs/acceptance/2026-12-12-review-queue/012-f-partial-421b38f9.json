@@ -1,0 +1,47 @@
+{
+  "task": "CC-DSH-012-F",
+  "mode": "official isolated Desktop partial-draft recovery",
+  "clientSha256": "421b38f933a7ca4cd1f99f9dfd2ad27348df1abb2b5b2ad11cc352c56bebdda0",
+  "hostSha256": "0ee2e4c5f4b5fc3151180b83b639cb1ae6b26f92f47d179c2eccfe76661dbaed",
+  "documentRuntimeEqualsDisk": true,
+  "fixture": "partial status and failed count are injected; DOCX itself is the prior synthetic draft",
+  "before": {
+    "id": "partial-draft",
+    "status": "partial",
+    "stats": {
+      "applied": 2,
+      "failed": 1,
+      "skipped": 0,
+      "reportOnly": 0
+    },
+    "message": "合成部分失败：第 3 项修订未写入，需补齐后重试。"
+  },
+  "beforeUi": {
+    "width": 1000,
+    "height": 620,
+    "notice": "双稿已生成，部分修改未成功应用。请对照原文逐项复核，或重新生成候审稿。",
+    "stats": "成功 2 · 失败 1 · 仅意见书 0",
+    "retryInitialVisible": true,
+    "decisionButtons": 4,
+    "reviewDecisionSelected": true
+  },
+  "after": {
+    "id": "11dd8ab3-4e54-42f2-bf3d-8036cbb59373",
+    "status": "ready",
+    "stats": {
+      "applied": 3,
+      "failed": 0,
+      "skipped": 0,
+      "reportOnly": 0
+    },
+    "message": null,
+    "hasReviewed": true,
+    "hasReport": true,
+    "hashes": {
+      "reviewed": "0c7b3d593d41def08f1d692cc002808a21fea48ada68cf11a1096950d2e6c14d",
+      "report": "22962a260be78b426429e24cafd4826eb042a1071298754ec614a972256cdf0e"
+    }
+  },
+  "newDraftId": true,
+  "scope": "Partial status was seeded in the isolated profile. The user-triggered retry ran the real Skill and generated both candidate DOCX files. No formal approval in this probe."
+}

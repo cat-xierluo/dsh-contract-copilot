@@ -35,7 +35,7 @@ afterEach(() => {
 })
 
 function agentFixture(id = 'contract-agent'): AgentFixture {
-  const idle = Promise.withResolvers<void>()
+  let idle = Promise.withResolvers<void>()
   const followup = vi.fn()
   const cancel = vi.fn(() => { idle.resolve() })
   const dispose = vi.fn(async () => {})
@@ -51,7 +51,12 @@ function agentFixture(id = 'contract-agent'): AgentFixture {
     followup,
     cancel,
     dispose,
-    settle: idle.resolve,
+    // 结算一次后续写会再次 await whenIdle()，所以每次结算后重新武装下一轮。
+    settle: () => {
+      const current = idle
+      idle = Promise.withResolvers<void>()
+      current.resolve()
+    },
   }
 }
 
@@ -59,9 +64,11 @@ function context(fixture: AgentFixture, options: { readonly live?: boolean } = {
   readonly ctx: Context
   readonly create: ReturnType<typeof vi.fn>
   readonly resume: ReturnType<typeof vi.fn>
+  readonly emit: (sessionId: string, event: unknown) => void
 } {
   const create = vi.fn(async () => fixture.handle)
   const resume = vi.fn(async () => fixture.handle)
+  const listeners: Array<(session: unknown, event: unknown) => void> = []
   const ctx = {
     agents: {
       get: vi.fn(() => options.live === true ? fixture.agent : undefined),
@@ -71,8 +78,16 @@ function context(fixture: AgentFixture, options: { readonly live?: boolean } = {
     agentDefaultModel: {
       currentSelection: () => ({ provider: 'fixture-provider', model: 'fixture-model' }),
     },
+    on: vi.fn((name: string, listener: (session: unknown, event: unknown) => void) => {
+      if (name === 'session/event') listeners.push(listener)
+    }),
   } as unknown as Context
-  return { ctx, create, resume }
+  return {
+    ctx, create, resume,
+    emit: (sessionId, event) => {
+      for (const listener of [...listeners]) listener({ id: SessionId(sessionId) }, event)
+    },
+  }
 }
 
 function rejectingContext(fixture: AgentFixture): {
@@ -93,6 +108,7 @@ function rejectingContext(fixture: AgentFixture): {
     agentDefaultModel: {
       currentSelection: () => ({ provider: 'fixture-provider', model: 'fixture-model' }),
     },
+    on: vi.fn(),
   } as unknown as Context
   return { ctx, create, resume }
 }
@@ -236,6 +252,90 @@ describe('ContractAgentCoordinator', () => {
     fixture.settle()
     await settled
     expect(coordinator.isBusy(session.id)).toBe(false)
+    await coordinator.dispose()
+  })
+
+  it('continues once when a truncated analysis turn never submitted the plan', async () => {
+    const session = store.create(path.join(root, 'contract.docx'), 'contract')
+    const fixture = agentFixture()
+    const runtime = context(fixture)
+    const coordinator = new ContractAgentCoordinator(runtime.ctx, store)
+
+    await coordinator.runAnalysis(session.id)
+    const settled = coordinator.whenSettled(session.id)
+
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 1, reason: { kind: 'max-tokens' } } })
+    fixture.settle()
+
+    await vi.waitFor(() => expect(fixture.followup).toHaveBeenCalledTimes(2))
+    expect(fixture.followup.mock.calls[1]?.[0]).toMatchObject({
+      content: [{ type: 'text', text: expect.stringContaining('直接调用 contract_copilot_analyze') }],
+    })
+    expect(store.get(session.id)?.automation?.status).toBe('running-analysis')
+
+    pendingPlan(session.id)
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 2, reason: { kind: 'completed' } } })
+    fixture.settle()
+    await settled
+
+    expect(store.get(session.id)?.automation?.status).toBe('waiting-decisions')
+    await coordinator.dispose()
+  })
+
+  it('reports a truncation-specific failure when the single continuation also stalls', async () => {
+    const session = store.create(path.join(root, 'contract.docx'), 'contract')
+    const fixture = agentFixture()
+    const runtime = context(fixture)
+    const coordinator = new ContractAgentCoordinator(runtime.ctx, store)
+
+    await coordinator.runAnalysis(session.id)
+    const settled = coordinator.whenSettled(session.id)
+
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 1, reason: { kind: 'max-tokens' } } })
+    fixture.settle()
+    await vi.waitFor(() => expect(fixture.followup).toHaveBeenCalledTimes(2))
+
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 2, reason: { kind: 'max-tokens' } } })
+    fixture.settle()
+    await settled
+
+    expect(fixture.followup).toHaveBeenCalledTimes(2)
+    expect(store.get(session.id)?.automation).toMatchObject({ status: 'failed' })
+    expect(store.get(session.id)?.automation?.error).toContain('长度上限')
+    await coordinator.dispose()
+  })
+
+  it('does not continue when the turn ended without truncation', async () => {
+    const session = store.create(path.join(root, 'contract.docx'), 'contract')
+    const fixture = agentFixture()
+    const runtime = context(fixture)
+    const coordinator = new ContractAgentCoordinator(runtime.ctx, store)
+
+    await coordinator.runAnalysis(session.id)
+    const settled = coordinator.whenSettled(session.id)
+
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } })
+    fixture.settle()
+    await settled
+
+    expect(fixture.followup).toHaveBeenCalledOnce()
+    expect(store.get(session.id)?.automation?.status).toBe('failed')
+    expect(store.get(session.id)?.automation?.error).not.toContain('长度上限')
+    await coordinator.dispose()
+  })
+
+  it('does not continue a truncated turn after the user cancels', async () => {
+    const session = store.create(path.join(root, 'contract.docx'), 'contract')
+    const fixture = agentFixture()
+    const runtime = context(fixture)
+    const coordinator = new ContractAgentCoordinator(runtime.ctx, store)
+
+    await coordinator.runAnalysis(session.id)
+    runtime.emit('contract-agent', { type: 'turn/end', data: { turn: 1, reason: { kind: 'max-tokens' } } })
+    await coordinator.cancel(session.id)
+
+    expect(fixture.followup).toHaveBeenCalledOnce()
+    expect(store.get(session.id)?.automation?.status).toBe('idle')
     await coordinator.dispose()
   })
 

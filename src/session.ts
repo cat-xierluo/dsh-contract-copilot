@@ -6,7 +6,7 @@
  * 状态机与转换规则见设计稿 §5.2。
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, linkSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { normalizeContractKey } from './paths.ts'
@@ -44,7 +44,7 @@ export class SessionStore {
   private currentId: string | undefined
 
   constructor(private readonly dir: string) {
-    mkdirSync(dir, { recursive: true })
+    mkdirSync(dir, { recursive: true, mode: 0o700 })
   }
 
   /** 订阅状态变更（transition/save/create）。返回 disposer。 */
@@ -76,7 +76,7 @@ export class SessionStore {
   }
 
   /** 新建 session（state=created）并设为当前。 */
-  create(contractPath: string, contractName: string): ContractSession {
+  create(contractPath: string, contractName: string, preflight?: ContractSession['preflight']): ContractSession {
     const now = new Date().toISOString()
     const id = this.composeId(contractName, now)
     const session: ContractSession = {
@@ -85,6 +85,7 @@ export class SessionStore {
       contractPath,
       contractKey: normalizeContractKey(contractName),
       contractName,
+      ...(preflight === undefined ? {} : { preflight }),
       state: 'created',
       outputs: {},
       progressCounter: 0,
@@ -93,16 +94,52 @@ export class SessionStore {
       createdAt: now,
       updatedAt: now,
     }
+    this.persist(session)
     this.sessions.set(id, session)
     this.currentId = id
-    this.persist(session)
     this.emit(session)
     return session
+  }
+
+  /** A retry can open the same supplemental round without changing its progress. */
+  createReviewRound(session: ContractSession): ContractSession {
+    const existing = this.get(session.id)
+    if (existing) return existing
+    try {
+      this.persist(session, true)
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+        const created = this.get(session.id)
+        if (created) return created
+      }
+      throw error
+    }
+    this.sessions.set(session.id, session)
+    this.emit(session)
+    return session
+  }
+
+  importDirectory(): string {
+    return path.join(this.dir, `source-${randomUUID()}`)
+  }
+
+  forAgent(dshSessionId: string): ContractSession | undefined {
+    const session = this.current()
+    if (session?.dshSessionId === dshSessionId) return session
+    for (const candidate of this.sessions.values()) {
+      if (candidate.dshSessionId === dshSessionId && this.get(candidate.id) === candidate) return candidate
+    }
   }
 
   get(id: string): ContractSession | undefined {
     if (existsSync(this.deletedFile(id))) return undefined
     return this.sessions.get(id) ?? this.loadFromDisk(id)
+  }
+
+  readSnapshot(id: string): ContractSession | undefined {
+    if (existsSync(this.deletedFile(id))) return undefined
+    const session = this.readPersisted(id, false)
+    return existsSync(this.deletedFile(id)) ? undefined : session
   }
 
   /** 当前活跃 session（pre-step 进度注入读取）。 */
@@ -118,14 +155,17 @@ export class SessionStore {
   transition(id: string, tool: string, to: SessionState, mutate?: (session: ContractSession) => void): ContractSession {
     const session = this.get(id)
     if (session === undefined) throw new Error(`contract-copilot: session 不存在: ${id}`)
-    const from = session.state
-    session.state = to
-    session.progressCounter += 1
-    session.updatedAt = new Date().toISOString()
-    session.history.push({ at: session.updatedAt, tool, from, to })
-    mutate?.(session)
-    this.sessions.set(id, session)
-    this.persist(session)
+    const at = nextUpdateTime(session.updatedAt)
+    const updated: ContractSession = {
+      ...session, state: to, progressCounter: session.progressCounter + 1, updatedAt: at,
+      history: [...session.history, { at, tool, from: session.state, to }],
+    }
+    mutate?.(updated)
+    this.persist(updated)
+    for (const key of Object.keys(session) as Array<keyof ContractSession>) {
+      if (!(key in updated)) delete (session as Partial<ContractSession>)[key]
+    }
+    Object.assign(session, updated)
     this.emit(session)
     return session
   }
@@ -133,9 +173,10 @@ export class SessionStore {
   /** 只改数据不动状态（如 lastInjectedCounter 回写）。 */
   save(session: ContractSession): void {
     this.assertLive(session.id)
-    session.updatedAt = new Date().toISOString()
+    const at = nextUpdateTime(this.sessions.get(session.id)?.updatedAt)
+    this.persist({ ...session, updatedAt: at })
+    session.updatedAt = at
     this.sessions.set(session.id, session)
-    this.persist(session)
     this.emit(session)
   }
 
@@ -143,7 +184,7 @@ export class SessionStore {
   artifactsDir(id: string): string {
     this.assertLive(id)
     const dir = path.join(this.dir, id)
-    mkdirSync(dir, { recursive: true })
+    mkdirSync(dir, { recursive: true, mode: 0o700 })
     return dir
   }
 
@@ -245,14 +286,16 @@ export class SessionStore {
     return candidate
   }
 
-  private loadFromDisk(id: string): ContractSession | undefined {
+  private readPersisted(id: string, quarantineCorrupt: boolean): ContractSession | undefined {
     const file = this.sessionFile(id)
     if (!existsSync(file)) return undefined
     let session: ContractSession
     try {
       session = JSON.parse(readFileSync(file, 'utf8')) as ContractSession
     } catch (error) {
-      // §6.4：改名留证，按 created 空态重建，调用方明示发生过损坏重建
+      if (!quarantineCorrupt) {
+        throw new Error(`contract-copilot: session 文件损坏（${id}），请检查原记录。`, { cause: error })
+      }
       const corrupt = `${file}.corrupt-${Date.now()}`
       renameSync(file, corrupt)
       throw new Error(
@@ -260,24 +303,58 @@ export class SessionStore {
         { cause: error },
       )
     }
-    if (session.version !== 1) {
-      throw new Error(`contract-copilot: session 版本不支持（${id}, version=${String(session.version)}）`)
+    if (!session || typeof session !== 'object' || session.version !== 1) {
+      throw new Error(`contract-copilot: session 版本不支持（${id}, version=${String(session?.version)}）`)
+    }
+    if (session.id !== id) {
+      throw new Error(`contract-copilot: session 身份不匹配（${id}）`)
+    }
+    return session
+  }
+
+  private loadFromDisk(id: string): ContractSession | undefined {
+    const session = this.readPersisted(id, true)
+    if (!session) return undefined
+    if (session.preflight) {
+      const interruptedDraft = session.draft?.status === 'rendering'
+      const interruptedDelivery = session.state === 'applying' || session.state === 'applied'
+      const interruptedAgent = session.automation?.status === 'running-analysis' || session.automation?.status === 'running-delivery'
+      if (interruptedDraft && session.draft) {
+        session.draft = { ...session.draft, status: 'failed', message: '待审批稿生成已中断，可重试。' }
+      }
+      if (interruptedDelivery) {
+        session.state = 'plan_ready'
+        session.outputs = {}
+      }
+      if (interruptedAgent && session.automation) {
+        session.automation = session.state === 'delivered' ? { ...session.automation, status: 'delivered' }
+          : { ...session.automation, status: 'failed', error: '上次审查因宿主退出而中断，可从此处重试。' }
+      }
+      if (interruptedDraft || interruptedDelivery || interruptedAgent) {
+        session.updatedAt = nextUpdateTime(session.updatedAt)
+        this.persist(session)
+      }
     }
     this.sessions.set(id, session)
     return session
   }
 
   /** 原子写：临时文件 + rename，避免半写状态被下一次加载读到。 */
-  private persist(session: ContractSession): void {
+  private persist(session: ContractSession, createOnly = false): void {
     this.assertLive(session.id)
     const file = this.sessionFile(session.id)
-    const tmp = `${file}.tmp`
-    writeFileSync(tmp, `${JSON.stringify(session, null, 2)}\n`, 'utf8')
+    const tmp = `${file}.${randomUUID()}.tmp`
     try {
-      renameSync(tmp, file)
-    } catch (error) {
-      unlinkSync(tmp)
-      throw error
+      writeFileSync(tmp, `${JSON.stringify(session, null, 2)}\n`, { encoding: 'utf8', mode: 0o600, flag: 'wx' })
+      if (createOnly) linkSync(tmp, file)
+      else renameSync(tmp, file)
+    } finally {
+      try { unlinkSync(tmp) } catch { /* Preserve the write error or published record. */ }
     }
   }
+}
+
+function nextUpdateTime(previous?: string): string {
+  const previousMs = Date.parse(previous ?? '')
+  return new Date(Math.max(Date.now(), Number.isFinite(previousMs) ? previousMs + 1 : 0)).toISOString()
 }

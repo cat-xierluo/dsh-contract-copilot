@@ -22,7 +22,7 @@ const STATE_LABELS: Record<SessionState, string> = {
 const NEXT_HINTS: Record<SessionState, string> = {
   created: '下一步：补齐立场/审查目的/口径后重新调 contract_copilot_intake',
   intake_done: '下一步：读 references 后调 contract_copilot_analyze 提交 findings',
-  plan_ready: '下一步：调 contract_copilot_list_findings 供用户检视，或直接 contract_copilot_apply',
+  plan_ready: '下一步：在工作台复核稿件。计划正式获批后才调用 contract_copilot_apply',
   applying: '正在执行，请等待当前 tool 调用返回',
   applied: '下一步：调 contract_copilot_finalize 收集交付物',
   partial: '下一步：读归档执行日志定位失败项，修 plan 重跑或带失败清单 finalize',

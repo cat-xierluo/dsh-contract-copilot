@@ -1,0 +1,32 @@
+{
+  "task": "CC-DSH-012-A",
+  "candidatePackageVersion": "0.6.0",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "expectedHostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "status": "failed",
+  "candidateClientSha256": "635085a7a4e227f0a5458b0ba50690911badccbcb19d11f39f29e1b8ce183f55",
+  "candidateHostSha256": "0ee2e4c5f4b5fc3151180b83b639cb1ae6b26f92f47d179c2eccfe76661dbaed",
+  "commentMatrixReviewedSha256": "e1fb0b032ec23f688f2678d4bd59aa0182748db6ec4a9e42479fdbb9b341a49c",
+  "wide": {
+    "mode": "candidate-comment-matrix",
+    "side": "wide",
+    "exit": 1,
+    "error": "Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".ccp-docx-word ins\").first to be visible\n",
+    "traceback": "Traceback (most recent call last):\n  File \"plugins/dsh-contract-copilot/scripts/verify-review-012-a.py\", line 712, in run_side\n    open_workbench(page, record_id)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"plugins/dsh-contract-copilot/scripts/verify-review-012-a.py\", line 416, in open_workbench\n    page.locator('.ccp-docx-word ins').first.wait_for(timeout=30000)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/lib/python3.14/site-packages/playwright/sync_api/_generated.py\", line 18670, in wait_for\n    self._sync(self._impl_obj.wait_for(timeout=timeout, state=state))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/lib/python3.14/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"/opt/homebrew/lib/python3.14/site-packages/playwright/_impl/_locator.py\", line 723, in wait_for\n    await self._frame.wait_for_selector(\n        self._selector, strict=True, timeout=timeout, state=state\n    )\nplaywright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".ccp-docx-word ins\").first to be visible\n\n",
+    "visibleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）\n海泽数字（示例）　·　甲方　·　待逐项复核　·　分析轮次 1\n已决定 0/4\n审查记录\n审查知识库\n✕\n暂时无法预览文档\n\n无法读取 DOCX。请检查文件格式，以及 Python 是否可用。\n\n重新读取\n第 4 条 · 验收 · 待决定\n第 5 条 · 付款 · 待决定\n第 8 条 · 保密 · 待决定\n全文事项 · 待决定\n待决定 4\n稿件与设置\n第 4 条 · 验收\n高风险 · P0\n验收标准与签字人未明确\n\n业务确认上线前需完成联署测试，生产环境验收须留档。\n\n涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。\n查看审查依据 · 1\n依据：业务确认邮件 · 来自本案材料 M1\nM1 · 邮件 · 已确认\n核对原文条款 ↗\n等级与内部备注\n案内追问\n本项决定\n撤回到待定\n按建议处理\n仅批注\n仅意见书\n排除本项\n← 上一项\n下一待审项 →"
+  },
+  "runtime": {
+    "pluginRoot": "plugins/dsh-contract-copilot",
+    "pluginSource": "driver-checkout",
+    "gitHead": "8a7a9f6329d1041d2517499a03439127672f5a00",
+    "isolation": "fresh DSH_HOME, Electron user data, process HOME, sessions and workspace",
+    "modelAdapters": "disabled"
+  }
+}

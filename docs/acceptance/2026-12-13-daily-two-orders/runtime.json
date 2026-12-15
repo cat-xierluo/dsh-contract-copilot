@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-13",
+  "profile": "desktop",
+  "app": "DeepSeek Harness 0.2.2-rc.5",
+  "candidate": "97214b7808a1b55f0d099970fa010ed19f07d594",
+  "release": "0.6.0-97214b78",
+  "clientSha256": "c2cc572f092240d151e562ac0a38d24ab56fbe944f23a38d08f9ec7a62511e2d",
+  "agentCoordinatorSha256": "862026a50604bfbe3368a9138bbadc07552d3e1ba6c711f14c92054c1f432e10",
+  "analyzeToolSha256": "3cdf24533b0f81637619f5c7beb5957e05b63fd28dae7b034dd37379f8d6a188",
+  "orders": [
+    {
+      "record": "第一单合成软件采购-20261213072627",
+      "state": "delivered",
+      "automation": "delivered",
+      "reviewState": "approved",
+      "decisions": 10,
+      "stats": {
+        "applied": 4,
+        "failed": 0,
+        "skipped": 0,
+        "reportOnly": 6
+      },
+      "selectedRules": [],
+      "ruleCitations": {},
+      "reviewedDocx": {
+        "bytes": 47124,
+        "sha256": "a8dc4ba9d3dcfb5cba99931c17fec51039340f054b97ffddbe75f41f7978b068",
+        "insertions": 5,
+        "deletions": 3,
+        "comments": 4,
+        "containsInternalMailLabel": false,
+        "hashMatchesRecord": true
+      },
+      "reportDocx": {
+        "bytes": 13128,
+        "sha256": "4f86f9b9c74b711be52bb48f71a167bb9b7be80d9b2c53c6a73a274298242edd",
+        "insertions": 0,
+        "deletions": 0,
+        "comments": 0,
+        "containsInternalMailLabel": false,
+        "hashMatchesRecord": true
+      }
+    },
+    {
+      "record": "第二单合成软件采购-20261213081059",
+      "state": "delivered",
+      "automation": "delivered",
+      "reviewState": "approved",
+      "decisions": 10,
+      "stats": {
+        "applied": 5,
+        "failed": 0,
+        "skipped": 0,
+        "reportOnly": 5
+      },
+      "selectedRules": [
+        {
+          "id": "23a4b23d-9ad1-4e24-a834-cce53f97fe10",
+          "revision": 1,
+          "title": "软件验收标准（Desktop 验收）"
+        }
+      ],
+      "ruleCitations": {
+        "R003": [
+          {
+            "id": "23a4b23d-9ad1-4e24-a834-cce53f97fe10",
+            "revision": 1
+          }
+        ]
+      },
+      "reviewedDocx": {
+        "bytes": 46410,
+        "sha256": "f85706f5eb0f74fc8a93ca5fd14948bb6205ddf8d19f90906e9b74a291549e90",
+        "insertions": 0,
+        "deletions": 0,
+        "comments": 5,
+        "containsInternalMailLabel": false,
+        "hashMatchesRecord": true
+      },
+      "reportDocx": {
+        "bytes": 14120,
+        "sha256": "110af551ae96ca2cd4c62097003923baed9ba7824e2946b73955c4917b089205",
+        "insertions": 0,
+        "deletions": 0,
+        "comments": 0,
+        "containsInternalMailLabel": false,
+        "hashMatchesRecord": true
+      }
+    }
+  ]
+}

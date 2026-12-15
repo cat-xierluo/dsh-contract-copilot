@@ -24,6 +24,8 @@ import { registerListFindingsTool } from './tools/list-findings.ts'
 import { registerResumeTool } from './tools/resume.ts'
 import { SessionStore } from './session.ts'
 import { createSuitagentBridge, SUITAGENT_BRIDGE_SERVICE } from './suitagent-bridge.ts'
+import { prepareDraft } from './review-draft.ts'
+import { readReviewGuidance } from './skill-config.ts'
 
 export const name = 'contract-copilot'
 export const inject = ['tools', 'agents', 'agentDefaultModel']
@@ -37,6 +39,8 @@ export function apply(ctx: Context, raw: PluginConfig): void {
   const coordinator = new ContractAgentCoordinator(ctx, store, {
     pythonExecutable: config.pythonExecutable,
     analysisContractTextMaxChars: config.workbench.analysisContractTextMaxChars,
+    renderDraft: (session, sourcePlanHash, signal) => prepareDraft(config, store, session, sourcePlanHash, signal),
+    readGuidance: (contractType) => readReviewGuidance(config.skillRoot, contractType),
   })
   ctx.effect(() => () => coordinator.dispose())
 
@@ -67,10 +71,10 @@ export function apply(ctx: Context, raw: PluginConfig): void {
 
   if (config.injectProgress) {
     // 能力 C：每步注入审查进度（幂等：仅状态变化后注入一次）
-    ctx.on('agent/pre-step', async ({ signal }, next): Promise<PreStepDecision> => {
+    ctx.on('agent/pre-step', async ({ agent, signal }, next): Promise<PreStepDecision> => {
       const decision = await next()
       if (decision.kind === 'reject' || signal.aborted) return decision
-      const session = store.current()
+      const session = store.forAgent(String(agent.id))
       if (session === undefined || !progressChangedSinceLastInjection(session)) return decision
       session.lastInjectedCounter = session.progressCounter
       store.save(session)

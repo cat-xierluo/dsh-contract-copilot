@@ -32,7 +32,7 @@ document.querySelector('#wide').onclick=()=>document.querySelector('#shell').sty
 document.querySelector('#narrow').onclick=()=>document.querySelector('#shell').style.gridTemplateColumns='200px 600px';
 document.querySelector('#theme').onclick=()=>document.body.toggleAttribute('data-ds-dark-theme');
 </script><script src="/client.js"></script><script>
-loaded.apply({get:name=>name==='connection'?connection:undefined,layout:{selectPanel},slots:{inject:(_name,callback)=>callback(),register:(options,component)=>{registrations.push({options,component});return ()=>{}}}});
+loaded.apply({effect:setup=>setup(),get:name=>name==='connection'?connection:undefined,layout:{selectPanel},slots:{inject:(_name,callback)=>callback(),register:(options,component)=>{registrations.push({options,component});return ()=>{}}}});
 const panel=registrations.find(x=>x.options.name==='sidebar.panellist');
 if(registrations.some(x=>x.options.name==='sidebar.footer.action')||!panel)throw Error('Wrong entry placement');
 const launcher=document.createElement('button');launcher.setAttribute('aria-label',panel.options.label);launcher.dataset.key=panel.options.id;launcher.textContent=panel.options.label;launcher.onclick=()=>selectPanel(panel.options.id);document.querySelector('nav').append(launcher);selectPanel(null);

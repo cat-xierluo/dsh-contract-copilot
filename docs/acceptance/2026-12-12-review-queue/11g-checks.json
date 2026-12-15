@@ -1,0 +1,355 @@
+{
+  "bundle": {
+    "clientSha256": "32805e1ae9fe18268f7b195cd8f0fb7a627cf21319493f566dbd3eace160ca16",
+    "servedModuleSha256": "f4476209fbd4199dc4b11c3154e1d62115683bd2993a1f65efd357d533d33d86",
+    "diskModuleSha256": "f4476209fbd4199dc4b11c3154e1d62115683bd2993a1f65efd357d533d33d86"
+  },
+  "initial": {
+    "rows": [
+      {
+        "id": "ccp-finding-R001",
+        "text": "R001 · 默示验收期限\nP1\n待决定\n⌃",
+        "expanded": "true"
+      },
+      {
+        "text": "R002 · 交付记录缺失\nP2\n待决定\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌄",
+        "expanded": "false"
+      }
+    ],
+    "header": "逐项复核\n已决定 0/3\n全部按建议\n全部 3\n待决定 3",
+    "progress": "0",
+    "footer": "已决定 0/3\n还有 3 项待决定\n上一项\n下一未决定",
+    "active": "ccp-panel-document",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "afterR001": {
+    "rows": [
+      {
+        "id": "ccp-finding-R001",
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌃",
+        "expanded": "true"
+      },
+      {
+        "text": "R002 · 交付记录缺失\nP2\n待决定\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌄",
+        "expanded": "false"
+      }
+    ],
+    "header": "逐项复核\n已决定 1/3未提交\n全部按建议\n全部 3\n待决定 2",
+    "progress": "1",
+    "footer": "已决定 1/3\n未提交\n还有 2 项待决定\n上一项\n下一未决定",
+    "active": "ccp-panel-document",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "atR002": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R002",
+        "text": "R002 · 交付记录缺失\nP2\n待决定\n⌃",
+        "expanded": "true"
+      },
+      {
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌄",
+        "expanded": "false"
+      }
+    ],
+    "header": "逐项复核\n已决定 1/3未提交\n全部按建议\n全部 3\n待决定 2",
+    "progress": "1",
+    "footer": "已决定 1/3\n未提交\n还有 2 项待决定\n上一项\n下一未决定",
+    "active": "ccp-finding-R002",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "source": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R002",
+        "text": "R002 · 交付记录缺失\nP2\n待决定\n⌃",
+        "expanded": "true"
+      },
+      {
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌄",
+        "expanded": "false"
+      }
+    ],
+    "header": "逐项复核\n已决定 1/3未提交\n全部按建议\n全部 3\n待决定 2",
+    "progress": "1",
+    "footer": "已决定 1/3\n未提交\n还有 2 项待决定\n上一项\n下一未决定",
+    "active": "",
+    "doc": "合同原件",
+    "sourceBar": "正在核对原文 · R002\n交付记录缺失\n返回审查项\n返回审查稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书\n查看修订稿",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "returned": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R002",
+        "text": "R002 · 交付记录缺失\nP2\n待决定\n⌃",
+        "expanded": "true"
+      },
+      {
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌄",
+        "expanded": "false"
+      }
+    ],
+    "header": "逐项复核\n已决定 1/3未提交\n全部按建议\n全部 3\n待决定 2",
+    "progress": "1",
+    "footer": "已决定 1/3\n未提交\n还有 2 项待决定\n上一项\n下一未决定",
+    "active": "ccp-finding-R002",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "atR003": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "✓\nR002 · 交付记录缺失\nP2\n仅批注\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R003",
+        "text": "R003 · 付款前提不清\nP1\n待决定\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 2/3未提交\n全部按建议\n全部 3\n待决定 1",
+    "progress": "2",
+    "footer": "已决定 2/3\n未提交\n还有 1 项待决定\n上一项\n下一未决定",
+    "active": "ccp-finding-R003",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "nextDisabled": true,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "complete": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "✓\nR002 · 交付记录缺失\nP2\n仅批注\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R003",
+        "text": "✓\nR003 · 付款前提不清\nP1\n忽略\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 3/3未提交\n全部按建议\n全部 3\n待决定 0",
+    "progress": "3",
+    "footer": "已决定 3/3\n未提交\n全部审查项已决定",
+    "omissionSummary": "将排除 1 项风险",
+    "active": "ccp-finding-R003",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "finalDisabled": true,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "omissionConfirmed": true,
+  "pendingFilter": {
+    "rows": [
+      {
+        "id": "ccp-finding-R003",
+        "text": "✓\nR003 · 付款前提不清\nP1\n忽略\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 3/3未提交\n全部按建议\n全部 3\n待决定 0",
+    "progress": "3",
+    "footer": "已决定 3/3\n未提交\n全部审查项已决定",
+    "omissionSummary": "将排除 1 项风险",
+    "active": "",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "finalDisabled": false,
+    "overflowX": 0,
+    "tier": "wide",
+    "pluginWidth": 1230
+  },
+  "narrow": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "✓\nR002 · 交付记录缺失\nP2\n仅批注\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R003",
+        "text": "✓\nR003 · 付款前提不清\nP1\n忽略\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 3/3未提交\n全部按建议\n全部 3\n待决定 0",
+    "progress": "3",
+    "footer": "已决定 3/3\n未提交\n全部审查项已决定",
+    "omissionSummary": "将排除 1 项风险",
+    "active": "",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书\n查看修订稿",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "finalDisabled": false,
+    "overflowX": 0,
+    "tier": "narrow",
+    "pluginWidth": 459,
+    "operationsTab": "true"
+  },
+  "narrowReturned": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "✓\nR002 · 交付记录缺失\nP2\n仅批注\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R003",
+        "text": "✓\nR003 · 付款前提不清\nP1\n忽略\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 3/3未提交\n全部按建议\n全部 3\n待决定 0",
+    "progress": "3",
+    "footer": "已决定 3/3\n未提交\n全部审查项已决定",
+    "omissionSummary": "将排除 1 项风险",
+    "active": "ccp-finding-R003",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书\n查看修订稿",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "finalDisabled": false,
+    "overflowX": 0,
+    "tier": "narrow",
+    "pluginWidth": 724,
+    "operationsTab": "true"
+  },
+  "narrowReturnedDraft": true,
+  "darkEmulated": true,
+  "short": {
+    "rows": [
+      {
+        "text": "✓\nR001 · 默示验收期限\nP1\n按建议处理\n⌄",
+        "expanded": "false"
+      },
+      {
+        "text": "✓\nR002 · 交付记录缺失\nP2\n仅批注\n⌄",
+        "expanded": "false"
+      },
+      {
+        "id": "ccp-finding-R003",
+        "text": "✓\nR003 · 付款前提不清\nP1\n忽略\n⌃",
+        "expanded": "true"
+      }
+    ],
+    "header": "逐项复核\n已决定 3/3未提交\n全部按建议\n全部 3\n待决定 0",
+    "progress": "3",
+    "footer": {
+      "top": 477,
+      "bottom": 509,
+      "visible": true
+    },
+    "omissionSummary": "将排除 1 项风险",
+    "active": "ccp-tab-operations",
+    "doc": "待复核修订稿",
+    "pendingStrip": "本轮待审批成果\n待审批\n修订稿\n意见书\n查看修订稿",
+    "pendingLinks": [
+      "修订稿↓",
+      "意见书↓"
+    ],
+    "finalDisabled": false,
+    "overflowX": 0,
+    "tier": "narrow",
+    "pluginWidth": 724,
+    "operationsTab": "true"
+  }
+}

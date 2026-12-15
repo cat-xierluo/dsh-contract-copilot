@@ -26,8 +26,8 @@ if (sessions.ok) { /* sessions.value.sessions */ } else { /* sessions.error.code
 
 | 桥面方法 | 入参 | 出参 `value` | 底层端点 |
 |---|---|---|---|
-| `listSessions()` | — | `WorkbenchState`（`{ sessions: SessionBrief[] }`，最近 30 条） | `state` |
-| `getSession(sessionId)` | `sessionId: string` | `SessionDetail`（`{ session, findings }` 全量只读视图） | `detail` |
+| `listSessions()` | — | 会话标识、名称、阶段、更新时间、自动化阶段、补料标识和列表版本。沿用最近 30 条与删除记录标识 | `state` |
+| `getSession(sessionId)` | `sessionId: string` | `{ session, findings }`。会话含标识、名称、原件路径、阶段、更新时间、阶段历史、计划投影和成果 | `detail` |
 | `submitIntake({ contractPath, answers? })` | 见 §2 | `SubmitIntakeResult`（`sessionId`/`contractName`/`missing`/`nextStep` + `answersStaged`） | `start`，有答案时再 `answers` |
 | `getPlan(sessionId)` | `sessionId: string` | `PlanSnapshot`（`sessionId`/`state`/`findingsCount` + `sourcePlanHash`?/`approvedPlanHash`?/`reviewStatus`?） | `detail`（只读投影） |
 | `getFindings(sessionId)` | `sessionId: string` | `FindingsView`（`sessionId`/`state`/`findings[]`） | `detail`（只读投影） |
@@ -63,6 +63,9 @@ if (sessions.ok) { /* sessions.value.sessions */ } else { /* sessions.error.code
 - **`document` 不进桥面**：DOCX→HTML 渲染属工作台数据面（内嵌浏览器消费）。
 - **`recheck` 不进桥面**：改指向新版合同属工作台交付回路。
 - **不直读私有存储**：全部数据经 `handleWorkbenchRpc`；不 import `SessionStore`、不 stat 产物、不读 `<sessionsDir>/<id>.json`（共享存储域不是公开面）。
+- 跨插件计划保留状态、指纹、风险项和批准历史。当前及历史决定保留风险项标识、处理方式、等级和批准记录。律师内部备注、案内追问、内部材料、来源映射和前置设置留在工作台。
+- 发现只传风险标识、内容、位置、等级、建议、动作、适合展示的条文、批注和文字依据。兼容旧计划的风险标题、条款和建议别名。旧记录的任意扩展字段和结构化 Word 选择器留在原案。成果保留两份文书路径、摘要与统计，归档目录留在原案。
+- 列表、详情、计划、发现与成果按桥协议构造独立对象。工作台仍可读取完整记录。这个字段边界限制结构化数据的传递，报告、批注或条文中的业务措辞仍由原审查人复核。
 - **`planPath` 不在投影内**：`detail` 视图不含该字段，桥面不补读。消费方若需计划文件路径，用 `sourcePlanHash` 绑定（G6 语义边界：plan 双 sha256 门不绑合同字节）。
 - **不传输字节**：`downloadInfo` 只给元信息；字节级完整性（sha256/size）由消费方自算，字节传输仍属工作台鉴权 fetch 路由。
 - **无事件面**：桥面是请求-响应，无订阅（G3 未闭合）。
@@ -75,3 +78,5 @@ if (sessions.ok) { /* sessions.value.sessions */ } else { /* sessions.error.code
 - 回执登记：`getPlan` 取 `sourcePlanHash` + `findingsCount`（SuitAgent 侧仍自算合同字节 `sha256` 入 `inputHash`，补偿 G6）。
 - 终产物：律师在原工作台 approve 后，用 `getOutputs` 读 `reviewedDocx`/`reportDocx`/`stats` 路径与 `getPlan.approvedPlanHash`；`downloadInfo` 取文件名/可用性。**桥面不能、也不应被用来完成批准。**
 - 幂等/隔离：桥面无自身会话态，session id 由本插件 composeId 生成；消费方需按 `sessionId` 登记来源引用。
+
+013-A 对照了 SuitAgent 的稳定态轮询、计划版本核对、发现结果、成果和下载元信息消费者。各方法名称和所需字段保留。真实双插件宿主中的方法版本回执与回案另行验收。

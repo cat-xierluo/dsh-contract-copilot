@@ -1,0 +1,44 @@
+{
+  "task": "CC-DSH-012-F",
+  "mode": "reconnect-only probe on existing isolated delivered record",
+  "clientSha256": "421b38f933a7ca4cd1f99f9dfd2ad27348df1abb2b5b2ad11cc352c56bebdda0",
+  "recordId": "两单甲软件采购与实施合同-20261212101419",
+  "offline": {
+    "visible": true,
+    "kind": "load-error",
+    "text": "工作台连接失败：Failed to fetch"
+  },
+  "recovery": {
+    "cleared": true,
+    "waitedSeconds": 10.1,
+    "requestsAfterOnline": {
+      "state": 3,
+      "events": 1,
+      "otherRpc": 11
+    },
+    "errorText": ""
+  },
+  "newHostNoPriorWarning": {
+    "warningVisible": true,
+    "pausedVisible": false,
+    "clearedAfterUnroute": true
+  },
+  "newHostDuringDegraded": {
+    "pausedBefore": true,
+    "warningVisible": true,
+    "pausedVisible": false,
+    "clearedAfterUnroute": true
+  },
+  "lateOldPoll": {
+    "warningKept": true,
+    "clearedAfterUnroute": true
+  },
+  "after": {
+    "sameSession": true,
+    "sameDocumentLabel": true,
+    "reviewedHashUnchanged": true,
+    "reportHashUnchanged": true
+  },
+  "status": "passed",
+  "scope": "Browser network offline/online, routed new-Host responses, and a held older poll released after a newer poll. No Host restart."
+}

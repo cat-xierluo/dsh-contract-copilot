@@ -1,0 +1,365 @@
+{
+  "wide": {
+    "pageCount": 1,
+    "pageRects": [
+      [
+        1053,
+        1363
+      ]
+    ],
+    "textLeaves": 30,
+    "selectableLen": 12,
+    "selectedSample": "风险：“所有成果”“无条",
+    "canvasCount": 0,
+    "imgCount": 0,
+    "commentCards": 4,
+    "commentIds": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "changeCards": 0,
+    "acceptButtons": 0,
+    "comments": [
+      {
+        "id": 0,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交",
+        "anchor": ""
+      },
+      {
+        "id": 1,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告",
+        "anchor": "乙方交付"
+      },
+      {
+        "id": 2,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+        "anchor": ""
+      },
+      {
+        "id": 3,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：仅约定期限“永久有效”，未界定保密信息范围、例外情形（已公开、合法取得、依",
+        "anchor": ""
+      }
+    ],
+    "status": "已载入 · 4 条批注",
+    "zoom": "129.03225806451613",
+    "viewerW": 1440,
+    "clip": {
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "clientW": 1440,
+      "scrollW": 1440,
+      "clientH": 894,
+      "scrollH": 1363
+    },
+    "bodyScrollW": 1440,
+    "innerW": 1440
+  },
+  "inline": {
+    "pageCount": 1,
+    "pageRects": [
+      [
+        1053,
+        1363
+      ]
+    ],
+    "textLeaves": 28,
+    "selectableLen": 12,
+    "selectedSample": "风险：“所有成果”“无条",
+    "canvasCount": 0,
+    "imgCount": 0,
+    "commentCards": 4,
+    "commentIds": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "changeCards": 0,
+    "acceptButtons": 0,
+    "comments": [
+      {
+        "id": 0,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交",
+        "anchor": ""
+      },
+      {
+        "id": 1,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告",
+        "anchor": "乙方交付"
+      },
+      {
+        "id": 2,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+        "anchor": ""
+      },
+      {
+        "id": 3,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：仅约定期限“永久有效”，未界定保密信息范围、例外情形（已公开、合法取得、依",
+        "anchor": ""
+      }
+    ],
+    "status": "已载入 · 4 条批注",
+    "zoom": "129.03225806451613",
+    "viewerW": 1440,
+    "clip": {
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "clientW": 1440,
+      "scrollW": 1440,
+      "clientH": 894,
+      "scrollH": 1363
+    },
+    "bodyScrollW": 1440,
+    "innerW": 1440
+  },
+  "noComments": {
+    "pageCount": 1,
+    "pageRects": [
+      [
+        1053,
+        1363
+      ]
+    ],
+    "textLeaves": 15,
+    "selectableLen": 12,
+    "selectedSample": "物及测试报告之日起十日内",
+    "canvasCount": 0,
+    "imgCount": 0,
+    "commentCards": 0,
+    "commentIds": [],
+    "changeCards": 0,
+    "acceptButtons": 0,
+    "comments": [
+      {
+        "id": 0,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交",
+        "anchor": ""
+      },
+      {
+        "id": 1,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告",
+        "anchor": "乙方交付"
+      },
+      {
+        "id": 2,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+        "anchor": ""
+      },
+      {
+        "id": 3,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：仅约定期限“永久有效”，未界定保密信息范围、例外情形（已公开、合法取得、依",
+        "anchor": ""
+      }
+    ],
+    "status": "已载入 · 4 条批注",
+    "zoom": "129.03225806451613",
+    "viewerW": 1440,
+    "clip": {
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "clientW": 1440,
+      "scrollW": 1440,
+      "clientH": 894,
+      "scrollH": 1363
+    },
+    "bodyScrollW": 1440,
+    "innerW": 1440
+  },
+  "narrow": {
+    "pageCount": 1,
+    "pageRects": [
+      [
+        336,
+        435
+      ]
+    ],
+    "textLeaves": 28,
+    "selectableLen": 12,
+    "selectedSample": "风险：“所有成果”“无条",
+    "canvasCount": 0,
+    "imgCount": 0,
+    "commentCards": 4,
+    "commentIds": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "changeCards": 0,
+    "acceptButtons": 0,
+    "comments": [
+      {
+        "id": 0,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交",
+        "anchor": ""
+      },
+      {
+        "id": 1,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告",
+        "anchor": "乙方交付"
+      },
+      {
+        "id": 2,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+        "anchor": ""
+      },
+      {
+        "id": 3,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：仅约定期限“永久有效”，未界定保密信息范围、例外情形（已公开、合法取得、依",
+        "anchor": ""
+      }
+    ],
+    "status": "已载入 · 4 条批注",
+    "zoom": "41.21863799283154",
+    "viewerW": 460,
+    "clip": {
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "clientW": 460,
+      "scrollW": 460,
+      "clientH": 676,
+      "scrollH": 676
+    },
+    "bodyScrollW": 460,
+    "innerW": 460
+  },
+  "mid": {
+    "pageCount": 1,
+    "pageRects": [
+      [
+        578,
+        748
+      ]
+    ],
+    "textLeaves": 28,
+    "selectableLen": 12,
+    "selectedSample": "风险：“所有成果”“无条",
+    "canvasCount": 0,
+    "imgCount": 0,
+    "commentCards": 4,
+    "commentIds": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "changeCards": 0,
+    "acceptButtons": 0,
+    "comments": [
+      {
+        "id": 0,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交",
+        "anchor": ""
+      },
+      {
+        "id": 1,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：交付后五日自动视为验收，不以检验和书面确认为条件，与甲方验收须提交测试报告",
+        "anchor": "乙方交付"
+      },
+      {
+        "id": 2,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：“所有成果”“无条件”范围不明，未明确源代码、文档等交付物及乙方在先成果、",
+        "anchor": ""
+      },
+      {
+        "id": 3,
+        "author": "合成验收审查员｜合同插件验收",
+        "text": "风险：仅约定期限“永久有效”，未界定保密信息范围、例外情形（已公开、合法取得、依",
+        "anchor": ""
+      }
+    ],
+    "status": "已载入 · 4 条批注",
+    "zoom": "70.78853046594982",
+    "viewerW": 790,
+    "clip": {
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "clientW": 790,
+      "scrollW": 790,
+      "clientH": 754,
+      "scrollH": 754
+    },
+    "bodyScrollW": 790,
+    "innerW": 790
+  },
+  "narrowCards": [
+    {
+      "id": "1",
+      "x": 586,
+      "y": 233,
+      "w": 209,
+      "h": 83,
+      "visible": false
+    },
+    {
+      "id": "3",
+      "x": 586,
+      "y": 336,
+      "w": 209,
+      "h": 70,
+      "visible": false
+    },
+    {
+      "id": "0",
+      "x": 586,
+      "y": 425,
+      "w": 209,
+      "h": 70,
+      "visible": false
+    },
+    {
+      "id": "2",
+      "x": 586,
+      "y": 488,
+      "w": 209,
+      "h": 70,
+      "visible": false
+    }
+  ],
+  "requestCount": 19,
+  "externalRequests": [],
+  "consoleErrors": [],
+  "sampledRequests": [
+    "127.0.0.1:4179/",
+    "127.0.0.1:4179/@vite/client",
+    "127.0.0.1:4179/src/main.jsx",
+    "127.0.0.1:4179/node_modules/.vite/deps/react.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/react-dom_client.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/@extend-ai_react-docx.js",
+    "127.0.0.1:4179/node_modules/.pnpm/@extend-ai+react-docx@file+..+erd+extend",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-WTEZGS64.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-BJ7B4R26.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-4ACRKMQT.js",
+    "127.0.0.1:4179/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/client",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-3AJOHE6G.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-4FYDAOWF.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/chunk-XR4IUKQO.js",
+    "127.0.0.1:4179/approval.docx",
+    "127.0.0.1:4179/node_modules/.pnpm/@extend-ai+react-docx@file+..+erd+extend",
+    "127.0.0.1:4179/favicon.ico",
+    "127.0.0.1:4179/node_modules/.vite/deps/src-Y76H6KYN-EPRHCL6G.js",
+    "127.0.0.1:4179/node_modules/.vite/deps/carlito-data-NFU3RWP4-V4TFJAHO.js"
+  ]
+}

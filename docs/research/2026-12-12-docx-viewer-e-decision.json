@@ -1,0 +1,212 @@
+{
+  "task": "CC-DSH-012-E",
+  "date": "2026-12-12",
+  "verdict": "NO_REPLACE_KEEP_CURRENT",
+  "scope": "isolated-browser-only",
+  "samples": {
+    "reviewedSha256": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "complexSha256": "d3e16aac2fd13136a616ba8c41927c0530fb05e704cca0c55dab03ee97563888"
+  },
+  "superdoc1476": {
+    "reviewedComments": 3,
+    "reviewedTrackChanges": 10,
+    "complexTrackChanges": 2,
+    "suggestedFitWidth": {
+      "reviewed": {
+        "660": {
+          "zoomPercent": 43
+        },
+        "460": {
+          "zoomPercent": 18
+        }
+      },
+      "complex": {
+        "660": {
+          "zoomPercent": 42
+        },
+        "460": {
+          "zoomPercent": 17
+        }
+      }
+    },
+    "externalRequests": 0,
+    "serviceWorkers": 0,
+    "pageErrors": 0,
+    "destroyRestartMs": 134,
+    "license": {
+      "package": "AGPL-3.0",
+      "docxEngine": "proprietary"
+    }
+  },
+  "decision": {
+    "replace": false,
+    "keepInteractiveReader": "docx-preview 0.4.0",
+    "keepPrecisePagination": "Microsoft Word read-only; LibreOffice explicit alternative",
+    "borrow": [
+      "structured comment and tracked-change identities",
+      "host-drawn adjacent review panel"
+    ]
+  },
+  "notVerified": [
+    "DSH production bundle integration",
+    "daily Desktop",
+    "complex-fixture Word pagination parity",
+    "DOCX write-back",
+    "long-lived memory and large-corpus performance",
+    "SuperDoc 2.39.0 runtime"
+  ],
+  "appliedFitRecheck": {
+    "inputs": {
+      "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+      "complex.docx": "d3e16aac2fd13136a616ba8c41927c0530fb05e704cca0c55dab03ee97563888",
+      "superdoc.min.js": "e3a25cc1221b9a59c55e09b06348335f761786163708505f0383c55dcba12d99",
+      "superdoc.css": "b87859a99f8c649c4f680d812cd7665795c9332fc20f59809ee55f5e59e0b725"
+    },
+    "runCount": 4,
+    "runs": [
+      {
+        "file": "reviewed.docx",
+        "comments": true,
+        "firstVisibleTextMs": 251.9,
+        "serviceWorkers": 0,
+        "widths": [
+          {
+            "width": 1260,
+            "appliedZoomPercent": 100,
+            "medianTextHeightPx": 19.0,
+            "pageWidthPx": 793.72,
+            "scrollWidthPx": 1260,
+            "pages": 3,
+            "commentCards": 10
+          },
+          {
+            "width": 660,
+            "appliedZoomPercent": 43,
+            "medianTextHeightPx": 8.17,
+            "pageWidthPx": 341.3,
+            "scrollWidthPx": 671,
+            "pages": 3,
+            "commentCards": 10
+          },
+          {
+            "width": 460,
+            "appliedZoomPercent": 18,
+            "medianTextHeightPx": 3.42,
+            "pageWidthPx": 142.87,
+            "scrollWidthPx": 467,
+            "pages": 3,
+            "commentCards": 10
+          }
+        ]
+      },
+      {
+        "file": "reviewed.docx",
+        "comments": false,
+        "firstVisibleTextMs": 248.1,
+        "serviceWorkers": 0,
+        "widths": [
+          {
+            "width": 1260,
+            "appliedZoomPercent": 100,
+            "medianTextHeightPx": 19.0,
+            "pageWidthPx": 793.72,
+            "scrollWidthPx": 1260,
+            "pages": 3,
+            "commentCards": 0
+          },
+          {
+            "width": 660,
+            "appliedZoomPercent": 83,
+            "medianTextHeightPx": 15.77,
+            "pageWidthPx": 658.79,
+            "scrollWidthPx": 677,
+            "pages": 3,
+            "commentCards": 0
+          },
+          {
+            "width": 460,
+            "appliedZoomPercent": 58,
+            "medianTextHeightPx": 11.02,
+            "pageWidthPx": 460.36,
+            "scrollWidthPx": 473,
+            "pages": 3,
+            "commentCards": 0
+          }
+        ]
+      },
+      {
+        "file": "complex.docx",
+        "comments": true,
+        "firstVisibleTextMs": 213.9,
+        "serviceWorkers": 0,
+        "widths": [
+          {
+            "width": 1260,
+            "appliedZoomPercent": 100,
+            "medianTextHeightPx": 17.0,
+            "pageWidthPx": 816,
+            "scrollWidthPx": 1260,
+            "pages": 1,
+            "commentCards": 2
+          },
+          {
+            "width": 660,
+            "appliedZoomPercent": 42,
+            "medianTextHeightPx": 7.14,
+            "pageWidthPx": 342.72,
+            "scrollWidthPx": 663,
+            "pages": 1,
+            "commentCards": 2
+          },
+          {
+            "width": 460,
+            "appliedZoomPercent": 17,
+            "medianTextHeightPx": 2.89,
+            "pageWidthPx": 138.72,
+            "scrollWidthPx": 460,
+            "pages": 1,
+            "commentCards": 2
+          }
+        ]
+      },
+      {
+        "file": "complex.docx",
+        "comments": false,
+        "firstVisibleTextMs": 207.2,
+        "serviceWorkers": 0,
+        "widths": [
+          {
+            "width": 1260,
+            "appliedZoomPercent": 100,
+            "medianTextHeightPx": 17.0,
+            "pageWidthPx": 816,
+            "scrollWidthPx": 1260,
+            "pages": 1,
+            "commentCards": 0
+          },
+          {
+            "width": 660,
+            "appliedZoomPercent": 81,
+            "medianTextHeightPx": 13.77,
+            "pageWidthPx": 660.96,
+            "scrollWidthPx": 661,
+            "pages": 1,
+            "commentCards": 0
+          },
+          {
+            "width": 460,
+            "appliedZoomPercent": 56,
+            "medianTextHeightPx": 9.52,
+            "pageWidthPx": 456.96,
+            "scrollWidthPx": 460,
+            "pages": 1,
+            "commentCards": 0
+          }
+        ]
+      }
+    ],
+    "blockedExternalRequests": 0,
+    "pageErrors": 0,
+    "exitCode": 0
+  }
+}

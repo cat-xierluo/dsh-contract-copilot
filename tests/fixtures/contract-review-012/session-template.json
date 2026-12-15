@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "id": "sample-a",
+  "contractPath": "source.docx",
+  "contractKey": "sample-software-012",
+  "contractName": "软件采购与实施合同",
+  "state": "plan_ready",
+  "intake": {
+    "partyRole": "甲方",
+    "reviewPurpose": "签约前把关",
+    "reviewIntensity": "常规",
+    "clientName": "海泽数字（示例）",
+    "editPolicy": "revise-first",
+    "reviewer": {
+      "author": "合成审查人",
+      "organization": "合成机构",
+      "confirmed": true
+    }
+  },
+  "planPath": "plan.json",
+  "planReview": {
+    "sourcePlanHash": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "sourceFindings": [
+      {
+        "id": "R001",
+        "risk": "验收标准与签字人未明确",
+        "severity": "P0",
+        "risk_level": "P0",
+        "target_text": "软件交付后五个工作日内未提出异议的，视为验收合格。",
+        "replacement_text": "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。",
+        "action": "replace",
+        "clause": "第 4 条 · 验收",
+        "severity_reason": "业务确认上线前需完成联署测试，生产环境验收须留档。",
+        "suggestion": "涉及生产环境上线的项目，供应商应提交测试报告，由采购及信息安全负责人书面确认后完成验收。",
+        "force_edit": true,
+        "comment": "业务确认上线前需完成联署测试，生产环境验收须留档。",
+        "legal_basis": "业务确认邮件 · 来自本案材料 M1",
+        "title": "验收标准与签字人未明确",
+        "description": "业务确认上线前需完成联署测试，生产环境验收须留档。"
+      },
+      {
+        "id": "R002",
+        "risk": "付款触发早于验收",
+        "severity": "P0",
+        "risk_level": "P0",
+        "target_text": "合同签署后三十日内支付全款。",
+        "replacement_text": "尾款在书面验收通过、收到合规发票后支付。",
+        "action": "replace",
+        "clause": "第 5 条 · 付款",
+        "severity_reason": "现有付款节点与交付和验收结果无明确关联。",
+        "suggestion": "尾款在书面验收通过、收到合规发票后支付。",
+        "force_edit": true,
+        "comment": "现有付款节点与交付和验收结果无明确关联。",
+        "legal_basis": "合同原文 · 第 5 条",
+        "title": "付款触发早于验收",
+        "description": "现有付款节点与交付和验收结果无明确关联。"
+      },
+      {
+        "id": "R003",
+        "risk": "保密义务期限未约定",
+        "severity": "P1",
+        "risk_level": "P1",
+        "target_text": "双方对履约过程中获取的全部信息永久保密。",
+        "replacement_text": "区分商业秘密和其他保密信息，分别约定保密期限。",
+        "action": "replace",
+        "clause": "第 8 条 · 保密",
+        "severity_reason": "条款将全部履约信息按同一长期保护条件处理。",
+        "suggestion": "区分商业秘密和其他保密信息，分别约定保密期限。",
+        "force_edit": true,
+        "comment": "条款将全部履约信息按同一长期保护条件处理。",
+        "legal_basis": "合同原文 · 第 8 条",
+        "title": "保密义务期限未约定",
+        "description": "条款将全部履约信息按同一长期保护条件处理。"
+      }
+    ],
+    "status": "awaiting-decisions",
+    "decisions": {},
+    "history": [
+      {
+        "kind": "plan-generated",
+        "at": "2026-12-09T04:36:38.505Z",
+        "planHash": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f"
+      }
+    ]
+  },
+  "preflight": {
+    "sourceHash": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "excerpt": "软件采购与实施合同",
+    "settings": {},
+    "partyA": "海泽数字（示例）",
+    "partyB": "软件供应商（示例）"
+  },
+  "draft": {
+    "reviewedDocx": "reviewed.docx",
+    "reportDocx": "report.docx",
+    "stats": {
+      "applied": 3,
+      "failed": 0,
+      "skipped": 0,
+      "reportOnly": 0
+    },
+    "hashes": {
+      "reviewed": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+      "report": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96"
+    },
+    "id": "sample-draft-a",
+    "sourcePlanHash": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "status": "ready"
+  },
+  "outputs": {},
+  "progressCounter": 2,
+  "lastInjectedCounter": 0,
+  "history": [],
+  "createdAt": "2026-12-09T04:36:38.505Z",
+  "updatedAt": "2026-12-12T04:20:00.000Z",
+  "reviewContext": {
+    "contractType": "sale",
+    "industry": "",
+    "materials": [
+      {
+        "id": "M1",
+        "kind": "email",
+        "source": "业务确认邮件",
+        "text": "业务确认上线前需完成联署测试，生产环境验收须留档。",
+        "status": "confirmed"
+      }
+    ],
+    "rules": []
+  },
+  "findingFollowups": [],
+  "findingEvidence": {
+    "sourcePlanHash": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "byFinding": {
+      "R001": {
+        "materialIds": [
+          "M1"
+        ],
+        "rules": []
+      }
+    }
+  }
+}

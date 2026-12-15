@@ -1,0 +1,43 @@
+{
+  "task": "CC-DSH-012-F",
+  "status": "PASS_WITH_NOT_VERIFIED",
+  "clientSha256": "44c86fd9ccef911bf945a6ecbfc7b10989342e07b19579fdccef1ba99e9458a9",
+  "hostSha256": "0ee2e4c5f4b5fc3151180b83b639cb1ae6b26f92f47d179c2eccfe76661dbaed",
+  "scope": "isolated browser; built plugin client; real Host handlers and Skill CLI; deterministic analysis substitute",
+  "exitCode": 0,
+  "servedClientMatchesDisk": true,
+  "sourceSha256": [
+    "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "18de6b6bd75ca23b26f5bb16d24255d03b909d6b7cf1755f1396bed6b721be05"
+  ],
+  "passed": [
+    "first and second distinct synthetic contracts reached approved final deliverables",
+    "first draft showed three comments, five insertions and six deletions",
+    "omitted finding blocked final generation until explicit confirmation",
+    "first experience was saved; second recommendation showed source, was unchecked by default and explicitly selected",
+    "selected rule was frozen in second contract",
+    "same-client opposite-side and other-client controls did not recommend the saved rule",
+    "saving a follow-up kept the review disclosure open",
+    "confirmed follow-up started a new round, reached final delivery and returned focus to original R001",
+    "both original final document hashes remained unchanged",
+    "two same-name records displayed distinct short identities",
+    "knowledge library returned focus; no visible workbench or library horizontal overflow",
+    "loopback listener and owned driver processes exited"
+  ],
+  "priorFailure": {
+    "clientSha256": "635085a7a4e227f0a5458b0ba50690911badccbcb19d11f39f29e1b8ce183f55",
+    "productIssue": "after saving a follow-up, the reviewed-clauses disclosure was remounted closed and the original position was lost",
+    "verifiedFix": "44c86 kept the disclosure open without the driver reopening it",
+    "driverIssues": [
+      "early trials loaded the bundle before ModuleLoader, passed injected props as children, dropped query parameters, or waited for pre-0.6 controls",
+      "an early follow-up locator populated the source instead of the answer"
+    ]
+  },
+  "notVerified": [
+    "real model content quality",
+    "native Desktop system file picker and window chrome",
+    "partial draft remediation",
+    "approved-plan delivery failure and retry",
+    "cold reconnect and restart"
+  ]
+}

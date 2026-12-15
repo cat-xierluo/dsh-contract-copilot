@@ -1,0 +1,1286 @@
+{
+  "task": "CC-DSH-012-A",
+  "candidatePackageVersion": "0.6.0",
+  "hostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "expectedHostAsarSha256": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+  "fixtures": {
+    "source.docx": "f9db673f64d3cadfae0757abbbe640bafbb88c552dbf16d92c6d2326209ec0f8",
+    "reviewed.docx": "cb305b17957ce8275ed7737ea5cd3c6a0e52a3b17fefedb2df5ed7d238a13a22",
+    "report.docx": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96",
+    "plan.json": "b77c6e49b27fd847a89f3e9b21567ecc10d85cebd14f37b0af5381459689d95f",
+    "session-template.json": "7a6bd13ea19006ff8ddc6fb2d9c9177c527a5283f3ccbd9817efb87a4450c1ce"
+  },
+  "status": "passed",
+  "candidateClientSha256": "44c86fd9ccef911bf945a6ecbfc7b10989342e07b19579fdccef1ba99e9458a9",
+  "candidateHostSha256": "0ee2e4c5f4b5fc3151180b83b639cb1ae6b26f92f47d179c2eccfe76661dbaed",
+  "wide": {
+    "mode": "candidate-warm",
+    "side": "wide",
+    "exit": 0,
+    "bundle": {
+      "file": "44c86fd9ccef911bf945a6ecbfc7b10989342e07b19579fdccef1ba99e9458a9",
+      "runtimeEqualsDisk": true,
+      "module": "2949de9757d74ac7bbe110ae84f8fe8b7eab1eea746213bb114b085d2a88c21b"
+    },
+    "largeCold": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "readerToolbar": {
+        "x": 497.5,
+        "y": 74.59375,
+        "width": 631.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": {
+        "x": 280.5,
+        "y": 66.59375,
+        "width": 207,
+        "height": 753.40625
+      },
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 298.5,
+        "y": 10,
+        "width": 864,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      }
+    },
+    "largeSwitched": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "readerToolbar": {
+        "x": 497.5,
+        "y": 74.59375,
+        "width": 631.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": {
+        "x": 280.5,
+        "y": 66.59375,
+        "width": 207,
+        "height": 753.40625
+      },
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 8 条 · 保密",
+      "currentTitle": "保密义务期限未约定",
+      "severity": "中风险 · P1",
+      "headerTitle": {
+        "x": 298.5,
+        "y": 10,
+        "width": 864,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R003"
+    },
+    "commentOpens": {
+      "comments": 1,
+      "decisionChoices": 4,
+      "activeFinding": "R001"
+    },
+    "commentEvidence": [
+      {
+        "selectedTextLength": 25,
+        "selectedTextRepeated": 1,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      },
+      {
+        "selectedTextLength": 0,
+        "selectedTextRepeated": 0,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      },
+      {
+        "selectedTextLength": 0,
+        "selectedTextRepeated": 0,
+        "selectedTextInsideButton": false,
+        "buttonCount": 1
+      }
+    ],
+    "activeAfterComment": "R001",
+    "wide": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 672,
+        "y": 72.59375,
+        "width": 316,
+        "height": 33,
+        "bottom": 105.59375
+      },
+      "readerToolbar": {
+        "x": 10,
+        "y": 74.59375,
+        "width": 639,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 660,
+        "y": 112.59375,
+        "width": 340,
+        "height": 527.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 524,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 660,
+        "y": 640,
+        "width": 340,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 118.59375,
+        "width": 639,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 127,
+        "detailHeight": 503,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -14.40625,
+        "detailHeight": 24.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R001"
+    },
+    "short": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 672,
+        "y": 72.59375,
+        "width": 316,
+        "height": 33,
+        "bottom": 105.59375
+      },
+      "readerToolbar": {
+        "x": 10,
+        "y": 74.59375,
+        "width": 639,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 660,
+        "y": 66.59375,
+        "width": 340,
+        "height": 553.40625,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 660,
+        "y": 112.59375,
+        "width": 340,
+        "height": 354.40625,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 524,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 660,
+        "y": 467,
+        "width": 340,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 118.59375,
+        "width": 639,
+        "height": 493.40625,
+        "bottom": 612
+      },
+      "reference": {
+        "detailY": 120,
+        "detailHeight": 343,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": -7.40625,
+        "detailHeight": 11.40625,
+        "firstChoiceY": 2
+      },
+      "active": "R001"
+    },
+    "narrow": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 62.25,
+        "bottom": 62.25
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 12,
+        "y": 115.25,
+        "width": 349,
+        "height": 33,
+        "bottom": 148.25
+      },
+      "readerToolbar": null,
+      "riskIndex": null,
+      "desk": {
+        "x": 0,
+        "y": 109.25,
+        "width": 460,
+        "height": 510.75,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 0,
+        "y": 155.25,
+        "width": 460,
+        "height": 311.75,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 152,
+        "height": 21.75,
+        "bottom": 31.75
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 467,
+        "width": 460,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "reference": {
+        "detailY": 158,
+        "detailHeight": 305,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": -2.75,
+        "detailHeight": 6.75,
+        "firstChoiceY": 2
+      },
+      "active": "R001"
+    },
+    "expanded": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1229.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": null,
+      "readerToolbar": {
+        "x": 497.5,
+        "y": 74.59375,
+        "width": 631.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": {
+        "x": 280.5,
+        "y": 66.59375,
+        "width": 207,
+        "height": 753.40625
+      },
+      "desk": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1140,
+        "y": 66.59375,
+        "width": 370,
+        "height": 573.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 298.5,
+        "y": 10,
+        "width": 864,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1140,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 497.5,
+        "y": 118.59375,
+        "width": 631.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "reference": {
+        "detailY": 69,
+        "detailHeight": 561,
+        "firstChoiceY": 683
+      },
+      "deltaFromReference": {
+        "detailY": -2.40625,
+        "detailHeight": 12.40625,
+        "firstChoiceY": 5
+      },
+      "active": "R001"
+    },
+    "boundary-1159": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1158.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1158.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 1081,
+        "y": 72.59375,
+        "width": 346,
+        "height": 33,
+        "bottom": 105.59375
+      },
+      "readerToolbar": {
+        "x": 290.5,
+        "y": 74.59375,
+        "width": 767.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 1069,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1069,
+        "y": 112.59375,
+        "width": 370,
+        "height": 527.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 298.5,
+        "y": 10,
+        "width": 824.5,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1069,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 290.5,
+        "y": 118.59375,
+        "width": 767.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    },
+    "boundary-1160": {
+      "region": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 280.5,
+        "y": 0,
+        "width": 1159.5,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 1082,
+        "y": 72.59375,
+        "width": 346,
+        "height": 33,
+        "bottom": 105.59375
+      },
+      "readerToolbar": {
+        "x": 290.5,
+        "y": 74.59375,
+        "width": 768.5,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 1070,
+        "y": 66.59375,
+        "width": 370,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 1070,
+        "y": 112.59375,
+        "width": 370,
+        "height": 527.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 298.5,
+        "y": 10,
+        "width": 825.5,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 1070,
+        "y": 640,
+        "width": 370,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 290.5,
+        "y": 118.59375,
+        "width": 768.5,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    },
+    "boundary-840": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 840,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 840,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 12,
+        "y": 119.59375,
+        "width": 729,
+        "height": 33,
+        "bottom": 152.59375
+      },
+      "readerToolbar": null,
+      "riskIndex": null,
+      "desk": {
+        "x": 0,
+        "y": 113.59375,
+        "width": 840,
+        "height": 706.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 0,
+        "y": 159.59375,
+        "width": 840,
+        "height": 480.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 532,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 640,
+        "width": 840,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "active": "R001"
+    },
+    "boundary-841": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 841,
+        "height": 820,
+        "bottom": 820
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 841,
+        "height": 66.59375,
+        "bottom": 66.59375
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 533,
+        "y": 72.59375,
+        "width": 296,
+        "height": 33,
+        "bottom": 105.59375
+      },
+      "readerToolbar": {
+        "x": 10,
+        "y": 74.59375,
+        "width": 500,
+        "height": 44,
+        "horizontalClip": 0
+      },
+      "riskIndex": null,
+      "desk": {
+        "x": 521,
+        "y": 66.59375,
+        "width": 320,
+        "height": 753.40625,
+        "bottom": 820
+      },
+      "detail": {
+        "x": 521,
+        "y": 112.59375,
+        "width": 320,
+        "height": 527.40625,
+        "bottom": 640
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 365,
+        "height": 26.09375,
+        "bottom": 36.09375
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 521,
+        "y": 640,
+        "width": 320,
+        "height": 180,
+        "bottom": 820
+      },
+      "choices": [
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 688,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 730,
+          "height": 36,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": {
+        "x": 10,
+        "y": 118.59375,
+        "width": 500,
+        "height": 693.40625,
+        "bottom": 812
+      },
+      "active": "R001"
+    }
+  },
+  "narrow": {
+    "mode": "candidate-cold",
+    "side": "narrow",
+    "exit": 0,
+    "bundle": {
+      "file": "44c86fd9ccef911bf945a6ecbfc7b10989342e07b19579fdccef1ba99e9458a9",
+      "runtimeEqualsDisk": true,
+      "module": "2949de9757d74ac7bbe110ae84f8fe8b7eab1eea746213bb114b085d2a88c21b"
+    },
+    "coldNarrow": {
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 620,
+        "bottom": 620
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 62.25,
+        "bottom": 62.25
+      },
+      "toolbar": null,
+      "picker": {
+        "x": 12,
+        "y": 115.25,
+        "width": 349,
+        "height": 33,
+        "bottom": 148.25
+      },
+      "readerToolbar": null,
+      "riskIndex": null,
+      "desk": {
+        "x": 0,
+        "y": 109.25,
+        "width": 460,
+        "height": 510.75,
+        "bottom": 620
+      },
+      "detail": {
+        "x": 0,
+        "y": 155.25,
+        "width": 460,
+        "height": 311.75,
+        "bottom": 467
+      },
+      "currentClause": "第 4 条 · 验收",
+      "currentTitle": "验收标准与签字人未明确",
+      "severity": "高风险 · P0",
+      "headerTitle": {
+        "x": 160,
+        "y": 10,
+        "width": 152,
+        "height": 21.75,
+        "bottom": 31.75
+      },
+      "headerTitleText": "验收样稿：软件采购、实施部署、数据迁移、培训交接与售后服务合同（综合项目交付版，供合成基准核对）",
+      "recordIdentity": null,
+      "recordIdentityText": null,
+      "titleVisibleInDetail": true,
+      "documentBodyFont": "16px",
+      "reviewBodyFont": "14px",
+      "actions": {
+        "x": 0,
+        "y": 467,
+        "width": 460,
+        "height": 153,
+        "bottom": 620
+      },
+      "choices": [
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 509,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        },
+        {
+          "y": 547,
+          "height": 32,
+          "topHit": true,
+          "centerHit": true,
+          "bottomHit": true
+        }
+      ],
+      "overflow": 0,
+      "documentScroll": null,
+      "reference": {
+        "detailY": 158,
+        "detailHeight": 305,
+        "firstChoiceY": 507
+      },
+      "deltaFromReference": {
+        "detailY": -2.75,
+        "detailHeight": 6.75,
+        "firstChoiceY": 2
+      }
+    }
+  },
+  "runtime": {
+    "pluginRoot": "plugins/dsh-contract-copilot",
+    "pluginSource": "driver-checkout",
+    "gitHead": "8a7a9f6329d1041d2517499a03439127672f5a00",
+    "isolation": "fresh DSH_HOME, Electron user data, process HOME, sessions and workspace",
+    "modelAdapters": "disabled"
+  }
+}
