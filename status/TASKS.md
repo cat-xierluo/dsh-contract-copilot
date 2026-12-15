@@ -2,9 +2,9 @@
 
 ## CC-DSH-015 — 浏览器内 Word 引擎与批注分工（2026-12-13）
 
-**2026-12-14 · 长稿与复杂稿矩阵在隔离 Desktop 通过，015 仍为部分验收。** 候选 `cc49468bff0c4ee0dd76a5b27b1a7e8902ec563a` 在官方 0.2.2-rc.5 隔离 Desktop 用 23 页合成合同通过 E1 全部 28 项与长稿 17 项：表格内条款定位、末页跳转、分段表格、3 条脚注、12 条批注、599／600／601 阅读区、短高、减少动态效果与三阶段默认稿件。条款定位从 2.4 秒降到 0.2 秒内。常用 Desktop 仍是 `0.6.0-43b31838`，未同步本候选。[E1 回执](../docs/acceptance/2026-12-14-daily-word-engine/e1-cc49468b.json) · [长稿回执](../docs/acceptance/2026-12-14-daily-word-engine/long-cc49468b.json) · [矩阵与边界](../docs/acceptance/2026-12-14-daily-word-engine/README.md#长稿与复杂稿矩阵)。
+**2026-12-15 · PR #758 合并，常用 Desktop 已同步并复验，015 仍为部分验收。** 合并提交 `2daa9e4152a37c6eb6da7e7ef9718c7b8bb6d264` 的插件树与已验证候选逐字节一致。常用 `desktop` Profile 安装 `0.6.0-2daa9e41`，实际加载的客户端模块 SHA-256 `52d04523…` 与隔离 E1／长稿回执一致。日常复验：两份已交付正式稿默认 Word、正文拖选与批注定位均通过；临时 23 页待复核稿在常用 Desktop 定位到第 20 页表格内条款，460px 自动转连续阅读且条款可点击。临时记录验后已移除，调试端口已关闭。[日常回执](../docs/acceptance/2026-12-14-daily-word-engine/daily-2daa9e41.json) · [长稿矩阵](../docs/acceptance/2026-12-14-daily-word-engine/README.md#长稿与复杂稿矩阵)。
 
-**剩余验收** · 常用 Desktop 的多页待复核稿与复杂长稿仍 `NOT_VERIFIED`；真实模型两单交付未在本候选重跑。点批注保留工具栏列表，空间紧张时允许部分正文角标回到列表入口。[此前隔离整改](../docs/acceptance/2026-12-14-daily-word-engine/README.md#015-接续验收) · [工作台设计](../docs/plans/2026-12-08-workbench-system-design.md) · [Q37、Q57–61](../docs/DECISIONS.md)。
+**剩余验收** · 真实模型两单从初读到正式交付未在本候选重跑。点批注保留工具栏列表，空间紧张时允许部分正文角标回到列表入口。[此前隔离整改](../docs/acceptance/2026-12-14-daily-word-engine/README.md#015-接续验收) · [工作台设计](../docs/plans/2026-12-08-workbench-system-design.md) · [Q37、Q57–61](../docs/DECISIONS.md)。
 
 | 接手顺序 | 负责人角色与状态 | 交回标准 |
 | --- | --- | --- |

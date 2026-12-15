@@ -1,0 +1,88 @@
+{
+  "task": "CC-DSH-015 daily",
+  "candidate": "2daa9e4152a37c6eb6da7e7ef9718c7b8bb6d264",
+  "checks": {
+    "identity": true,
+    "firstDelivered": true,
+    "secondDelivered": true,
+    "longPending": true,
+    "longNarrow": true
+  },
+  "events": [
+    {
+      "name": "identity",
+      "ok": true,
+      "evidence": {
+        "head": "2daa9e4152a37c6eb6da7e7ef9718c7b8bb6d264",
+        "module": "52d045238ef93878a82ab6ceedff91606a091c00bf2f3241cfa09b275e451e15",
+        "expected": "52d045238ef93878a82ab6ceedff91606a091c00bf2f3241cfa09b275e451e15"
+      }
+    },
+    {
+      "name": "firstDelivered",
+      "ok": true,
+      "evidence": {
+        "label": "正式审查稿",
+        "selection": {
+          "text": "乙方交付软件",
+          "anchorInBody": true,
+          "focusInBody": true
+        },
+        "comment": {
+          "available": true,
+          "label": "批注（4）",
+          "located": true,
+          "comment": "合成验收审查员12/13 16:28:36风险：全款于签署后三十日内支付，早于交付与验收，甲方付款后丧失履行抗辩，乙方不交付或交付不符时只能事后追偿。改法：保留一次性付款方式，将付款前提改为甲方书面验收合格并收到合规发票。依据：《民法典》第五百二十六条、第五百二十七条。"
+        }
+      }
+    },
+    {
+      "name": "secondDelivered",
+      "ok": true,
+      "evidence": {
+        "label": "正式审查稿",
+        "selection": {
+          "text": "软件交付后五日自动视为验收",
+          "anchorInBody": true,
+          "focusInBody": true
+        },
+        "comment": {
+          "available": true,
+          "label": "批注（5）",
+          "located": true,
+          "comment": "合成验收审查员12/13 16:41:22签署后三十日内一次性付款，使甲方在未收到任何交付物、未验收前即须付清全款，且与验收条款无衔接，资金与履约风险全部由甲方承担。建议改为与交付、验收挂钩的分期付款并预留质量保证金。"
+        }
+      }
+    },
+    {
+      "name": "longPending",
+      "ok": true,
+      "evidence": {
+        "label": "待复核修订稿",
+        "hit": {
+          "text": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。月度可用率不低于 99.99%，连续两个月未达标的，甲方有权解除附件一。",
+          "inTable": true,
+          "page": "20"
+        }
+      }
+    },
+    {
+      "name": "longNarrow",
+      "ok": true,
+      "evidence": {
+        "flow": true,
+        "clause": true,
+        "flash": false,
+        "visible": true,
+        "hit": true,
+        "readerWidth": 435,
+        "workbenchWidth": 460,
+        "text": "月度可用率不低于 99.95%，连续两个月未达标的，甲方有权解除附件一。月度可用"
+      }
+    }
+  ],
+  "startedAt": "2026-12-15T03:59:13.577Z",
+  "longRecordRemoved": true,
+  "finishedAt": "2026-12-15T03:59:29.573Z",
+  "verdict": "PASS"
+}
