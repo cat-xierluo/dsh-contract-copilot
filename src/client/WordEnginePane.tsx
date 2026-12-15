@@ -7,7 +7,9 @@ import { browserLocale, createTranslator } from './locale.ts'
 import { loadWordEngine, type WordEngine, type WordEngineController, type WordEngineOptions, type WordEngineViewer } from './word-engine.ts'
 
 const t = createTranslator(browserLocale())
-const GUTTER_MIN_WIDTH = 1000
+// The medium two-column layout has about 600px after the record drawer closes.
+// Keep the native comment margin there; narrower panes use the review panel.
+export const GUTTER_MIN_WIDTH = 600
 const MAX_PREVIEW_BYTES = 16 * 1024 * 1024
 const pageSelector = '[data-docx-page-wrapper][data-docx-page-index]'
 const bodySelector = '[data-docx-page-body]'
@@ -18,6 +20,7 @@ const paragraphSelector = `${bodySelector} [data-docx-paragraph-host][data-docx-
 const nativeCommentSelector = '[data-docx-comment-id]'
 const MARK_SIZE = 20
 const MARK_GAP = 3
+const enginePaneWidth = (root: HTMLElement): number => root.getBoundingClientRect().width
 
 type Navigation = { key: string; target: EngineTarget }
 type Loaded = {
@@ -36,13 +39,13 @@ export function WordEnginePane(props: {
   location?: Navigation
   onLocateResult: (location: Navigation, result: LocateResult) => void
   onSelectComment: (id: string) => void
-  onUseContinuous: () => void
   comments: readonly DocComment[]
   findings?: readonly Record<string, unknown>[]
   scrollRef: React.MutableRefObject<HTMLDivElement | null>
   savedScrollTop?: number
   onScrollPosition: (top: number) => void
   onGutterChange: (shown: boolean) => void
+  selectedCommentId?: string
   children?: React.ReactNode
 }): React.JSX.Element {
   const { scrollRef, url, visible, fitWidth, location, savedScrollTop } = props
@@ -66,7 +69,8 @@ export function WordEnginePane(props: {
     const root = scrollRef.current
     if (!root) return
     const update = (): void => {
-      if (root.clientWidth) setWide(root.clientWidth >= GUTTER_MIN_WIDTH)
+      const width = enginePaneWidth(root)
+      if (width) setWide(width >= GUTTER_MIN_WIDTH)
     }
     update()
     const observer = new ResizeObserver(update)
@@ -116,10 +120,10 @@ export function WordEnginePane(props: {
         const options: WordEngineOptions = {
           file, mode: 'read-only', useWorker: false, showTrackedChanges: true, revisionDisplay: 'inline',
           renderTrackedChangeCard: () => null,
-          showComments: root.clientWidth >= GUTTER_MIN_WIDTH && latest.current.comments.length > 0,
+          showComments: enginePaneWidth(root) >= GUTTER_MIN_WIDTH && latest.current.comments.length > 0,
           zoom: latest.current.fitWidth ? 'fit-width' : 100,
           pageVirtualization: { enabled: true, scrollElement: root, overscan: 2 },
-          renderCommentCard: card => renderCommentCard(card, id => latest.current.onSelectComment(id)),
+          renderCommentCard: card => renderCommentCard(card, latest.current.comments, latest.current.selectedCommentId, id => latest.current.onSelectComment(id)),
         }
         current = engine.createDocxViewer(root, options)
         viewer.current = current
@@ -147,6 +151,23 @@ export function WordEnginePane(props: {
       current?.destroy()
     }
   }, [url, attempt, scrollRef])
+
+  // Selection expands the engine-owned card in place; it does not rebuild the
+  // document or change pagination.
+  useEffect(() => {
+    const root = scrollRef.current
+    if (!root || !loaded) return
+    for (const card of root.querySelectorAll<HTMLElement>('[data-review-comment-card]')) {
+      const id = card.dataset.reviewCommentCard
+      const selected = id !== undefined && id === props.selectedCommentId
+      const body = card.lastElementChild
+      if (!body) continue
+      const text = selected ? props.comments.find(comment => comment.id === id)?.text : card.dataset.reviewCommentSnippet
+      if (text !== undefined && body.textContent !== text) body.textContent = text
+      card.dataset.selected = String(selected)
+      card.setAttribute('aria-pressed', String(selected))
+    }
+  }, [loaded, props.selectedCommentId, props.comments, scrollRef])
 
   const [marks, setMarks] = useState<CommentMarks[]>([])
   useEffect(() => {
@@ -292,7 +313,7 @@ export function WordEnginePane(props: {
     setPageInput('')
   }
 
-  return <div className="ccp-engine-reader">
+  return <div className="ccp-engine-reader" data-engine-wide={wide} data-engine-gutter={gutter}>
     {props.children}
     {loaded && !failure ? <div className="ccp-engine-tools">
       <form role="search" onSubmit={event => { event.preventDefault(); submitFind() }}>
@@ -317,7 +338,6 @@ export function WordEnginePane(props: {
       <strong>{t('engine.failed')}</strong>
       <p>{t(failure === 'size' ? 'engine.tooLarge' : failure === 'load' ? 'engine.loadFailed' : 'engine.parseFailed')}</p>
       <button type="button" className="ccp-btn" onClick={() => setAttempt(value => value + 1)}>{t('engine.retry')}</button>
-      <button type="button" className="ccp-sub" onClick={props.onUseContinuous}>{t('engine.useFlow')}</button>
     </div> : !loaded ? <p className="ccp-engine-status" role="status">{t('engine.loading')}</p> : null}
     <div className="ccp-engine-viewport" hidden={Boolean(failure)}>
       <div ref={scrollRef} data-review-word-engine="" data-review-scroll="" tabIndex={-1}
@@ -548,11 +568,16 @@ async function reachDocumentEnd(root: HTMLElement, signal: AbortSignal, started:
   }
 }
 
-function renderCommentCard(card: DocxCommentCardRenderProps, activate: (id: string) => void): HTMLElement {
+function renderCommentCard(card: DocxCommentCardRenderProps, comments: readonly DocComment[],
+  selectedCommentId: string | undefined, activate: (id: string) => void): HTMLElement {
   const element = document.createElement('button')
   const id = String(card.comment.commentId)
+  const selected = selectedCommentId === id
   element.type = 'button'
   element.dataset.reviewCommentCard = id
+  element.dataset.reviewCommentSnippet = card.snippet
+  element.dataset.selected = String(selected)
+  element.setAttribute('aria-pressed', String(selected))
   element.className = 'ccp-engine-note'
   for (const [property, value] of Object.entries(card.style)) {
     element.style.setProperty(property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`),
@@ -561,7 +586,7 @@ function renderCommentCard(card: DocxCommentCardRenderProps, activate: (id: stri
   const author = document.createElement('strong')
   author.textContent = card.comment.author || t('engine.comment')
   const body = document.createElement('span')
-  body.textContent = card.snippet
+  body.textContent = selected ? comments.find(comment => comment.id === id)?.text ?? card.snippet : card.snippet
   element.append(author, body)
   element.addEventListener('click', () => activate(id))
   return element

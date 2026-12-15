@@ -10,10 +10,11 @@ import { workbenchRpcResponse, workbenchEventsResponse, workbenchDownloadRespons
 const require = createRequire(import.meta.url)
 const root = path.dirname(require.resolve('../package.json'))
 const data = path.resolve(process.argv[2] ?? '.runtime/record-preview')
+const sessionsDir = process.env.CC_SESSIONS_DIR ? path.resolve(process.env.CC_SESSIONS_DIR) : path.join(data, 'sessions')
 await mkdir(data, { recursive: true })
-const config = { skillRoot: data, sessionsDir: path.join(data, 'sessions'), pythonExecutable: '/usr/bin/python3', injectProgress: false, workbench: { enabled: true, analysisContractTextMaxChars: 40000 } }
+const config = { skillRoot: data, sessionsDir, pythonExecutable: '/usr/bin/python3', injectProgress: false, workbench: { enabled: true, analysisContractTextMaxChars: 40000 } }
 const store = new SessionStore(config.sessionsDir)
-if (!existsSync(path.join(data, '.seeded'))) {
+if (!process.env.CC_SESSIONS_DIR && !existsSync(path.join(data, '.seeded'))) {
   execFileSync('/usr/bin/python3', ['-c', String.raw`
 import zipfile,sys
 from xml.sax.saxutils import escape
@@ -47,6 +48,14 @@ const server = createServer(async (req, res) => {
  try {
   const url = new URL(req.url, 'http://127.0.0.1')
   if (url.pathname === '/') { res.setHeader('Content-Type','text/html; charset=utf-8'); return res.end(html) }
+  if (url.pathname === '/favicon.ico') { res.writeHead(204); return res.end() }
+  if (url.pathname.startsWith('/api/contract-copilot.engine/')) {
+   const asset = path.resolve(root, 'lib/word-engine', decodeURIComponent(url.pathname.slice('/api/contract-copilot.engine/'.length)))
+   if (!asset.startsWith(path.join(root, 'lib/word-engine') + path.sep)) { res.writeHead(403); return res.end() }
+   try { res.setHeader('Content-Type', asset.endsWith('.wasm') ? 'application/wasm' : 'text/javascript'); res.end(await readFile(asset)) }
+   catch { res.writeHead(404); res.end() }
+   return
+  }
   const abort = new AbortController()
   res.on('close', () => abort.abort())
   let response

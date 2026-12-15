@@ -269,6 +269,13 @@ export const workbenchVisualCss = `
   .ccp-workbench .ccp-engine-note span {
     display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; overflow-wrap:anywhere;
   }
+  .ccp-workbench .ccp-engine-note[data-selected="true"] {
+    border-color:var(--ccp-accent);
+    background:color-mix(in srgb, var(--ccp-accent) 8%, var(--ccp-surface));
+  }
+  .ccp-workbench .ccp-engine-note[data-selected="true"] span {
+    display:block; -webkit-line-clamp:unset; overflow:visible;
+  }
   .ccp-workbench .ccp-engine-status, .ccp-workbench [data-review-engine-failure] { margin:8px 10px; }
   .ccp-workbench [data-review-engine-failure] button { margin-inline-end:8px; }
   .ccp-workbench .ccp-comment-return { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--ccp-muted); }
@@ -390,6 +397,7 @@ export const workbenchVisualCss = `
   .ccp-workbench .ccp-index-list button span, .ccp-workbench .ccp-dim { display:block; font-size:12px; color:var(--ccp-muted); }
   .ccp-workbench .ccp-index-list button b { display:block; margin-top:5px; font-weight:600; }
   .ccp-workbench .ccp-desk,.ccp-workbench .ccp-layout-pages { flex:1; display:flex; flex-direction:column; min-height:0; min-width:0; line-height:1.6; font-size:14px; }
+  .ccp-workbench .ccp-desk > .ccp-index { flex:0 1 206px; min-height:96px; border-right:0; border-bottom:1px solid var(--ccp-hairline); }
   .ccp-workbench .ccp-picker { display:flex; align-items:center; min-width:0; flex:1; gap:3px; }
   .ccp-workbench .ccp-picker select, .ccp-workbench .ccp-page-tools select {
     border:0; color:inherit; background:var(--ccp-paper-surround); border-radius:7px; min-width:0; padding:8px 6px; font-size:13px; font-weight:550;

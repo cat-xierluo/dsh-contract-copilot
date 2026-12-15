@@ -16,19 +16,21 @@ import {
   historyDotStyle,
   insDelCss,
   NARROW_TABS,
+  normalizePaneWidth,
   OPERATIONS_SECTIONS,
+  operationsWidthFromSplitter,
+  paneWidthBudget,
   PAPER_COLOR_STYLE_KEYS,
   progressBarStyle,
   railButtonStyle,
-  readersShareLayout,
   recordShortId,
+  rightSplitterValue,
   S,
   statusDotStyle,
   viewButton,
   workbenchTier,
   wordStyleText,
   wordFontStack,
-  wordLayoutFor,
   wrapIndex,
   WORD_VIEW_HOLDER_CLASS,
   NAVIGATOR_RESET_INPUTS,
@@ -248,31 +250,11 @@ describe('workbench narrow layout control', () => {
     expect(workbenchTier(1281)).toBe('dock')
   })
 
-  it('reflows a narrow paper without forcing reflow when actual size is selected', () => {
-    expect(wordLayoutFor(460, false)).toBe('reading')
-    expect(wordLayoutFor(599, false)).toBe('reading')
-    expect(wordLayoutFor(600, false)).toBe('paper')
-    expect(wordLayoutFor(460, true)).toBe('paper')
-    expect(wordLayoutFor(599, false, 794)).toBe('reading')
-    expect(wordLayoutFor(600, false, 794)).toBe('reading')
-    expect(wordLayoutFor(755, false, 794)).toBe('paper')
-    expect(wordLayoutFor(600, false, 600)).toBe('paper')
-  })
-
   it('moves between panes with wrapping arrow-key navigation', () => {
     expect(adjacentPaneId('document', 1)).toBe('operations')
     expect(adjacentPaneId('operations', 1)).toBe('document')
     expect(adjacentPaneId('document', -1)).toBe('operations')
     expect(adjacentPaneId('operations', -1)).toBe('document')
-  })
-
-  it('does not carry a pixel scroll position across the engine layout boundary', () => {
-    // Page layout and continuous reflow place the same clause at different offsets;
-    // only readers that share a layout may restore a saved scroll top.
-    expect(readersShareLayout('engine', 'flow')).toBe(false)
-    expect(readersShareLayout('flow', 'engine')).toBe(false)
-    expect(readersShareLayout('flow', 'pages')).toBe(true)
-    expect(readersShareLayout('pages', 'flow')).toBe(true)
   })
 
   it('gives neighboring paragraphs usable comment marks even near the viewport edge', () => {
@@ -390,19 +372,12 @@ describe('workbench comment navigation', () => {
     return line
   }
 
-  it('批注在当前复核区内展开，不再隐藏决定区或取消条款定位', () => {
-    // 015 起批注只保留一套入口：文内已有批注时不再向复核区传第二份目录。
-    expect(workbenchSourceLine('commentPanel={!commentsInDocument && showingComments')).toContain('renderComments()')
-    // 文内批注区有界滚动，展开全文不挤走决定区。
-    const inDocument = workbenchSourceLine('{commentsInDocument && showingComments ?')
-    expect(inDocument).toContain('maxHeight')
-    expect(inDocument).toContain('overflow')
-    expect(workbenchSourceLine('draftAnchor={expectedVariant')).not.toContain('showingComments')
+  it('批注只出现在页边或复核区，不再堆到文档上方', () => {
     const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-    expect(source).not.toContain('showingComments ? { display: \'none\'')
-    expect(source).not.toContain('showingComments ? <div className="ccp-comments-panel"')
-    // 交付/窄窗的备用入口与文内入口互斥，同一时刻只渲染一处批注全文。
-    expect(workbenchSourceLine('showingComments ? renderComments() : null}')).toContain('!commentsInDocument')
+    // 页边可用时由引擎绘制批注；页边不足时才在复核区显示全文。
+    expect(workbenchSourceLine('commentPanel={showingComments && !engineGutter')).toContain('renderComments()')
+    expect(source).not.toContain('commentsInDocument')
+    expect(source).not.toContain('maxHeight: \'min(22vh, 160px)\'')
   })
 
   it('只在接受当前 Host 快照后清除断线提示（新 Host 或过期响应保持未同步状态）', () => {
@@ -429,9 +404,11 @@ describe('workbench comment navigation', () => {
     expect(snapshot.indexOf("if (adoption !== 'adopted') return")).toBeLessThan(snapshot.indexOf('setOffline(false)'))
   })
 
-  it('word 与 simple 两个挂载点 div 都接到 holder ref（接线丢失即导航静默失效）', () => {
-    expect(workbenchSourceLine('className={WORD_VIEW_HOLDER_CLASS}')).toContain('ref={wordHolder}')
-    expect(workbenchSourceLine('className={SIMPLE_VIEW_HOLDER_CLASS}')).toContain('ref={simpleHolder}')
+  it('文档区只挂载内嵌 Word 引擎，不再有第二套文字版挂载点', () => {
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    expect(source).toContain('<WordEnginePane')
+    expect(source).not.toContain('function WordPane')
+    expect(source).not.toContain('ReviewPages')
   })
 
   it('word 视图用 OOXML id 空间，simple 视图用 anchorId 空间', () => {
@@ -907,27 +884,83 @@ describe('批注与风险说明去重', () => {
 
 describe('Word 版式为默认文档视图', () => {
   const workbench = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-  const pages = readFileSync(new URL('../src/client/ReviewPages.tsx', import.meta.url), 'utf8')
 
-  it('正文区太窄时使用同版连续阅读，核对分页按需打开', () => {
-    expect(workbench).toContain("useState<DocumentMode>('auto')")
-    expect(workbench).toContain("const engineView = !pageView && activeReader === 'engine'")
-    expect(workbench).toContain("const pageView = documentMode === 'pages' && Boolean(documentSession?.preflight)")
-    expect(workbench).toContain("onUseContinuous={() => switchReader('flow')}")
-    expect(workbench).toContain("onClose={() => switchReader('auto')}")
+  it('只保留 Word 引擎，去掉连续阅读、文字版与本机核版入口', () => {
+    expect(workbench).toContain('<WordEnginePane')
+    expect(workbench).not.toContain('DocumentMode')
+    expect(workbench).not.toContain('switchReader')
+    expect(workbench).not.toContain("label('pages.flow')")
+    expect(workbench).not.toContain("label('engine.checkPagination')")
+    expect(workbench).not.toContain('doc.textView')
+    expect(workbench).not.toContain('ReadingMenu')
+    expect(workbench).not.toContain('doc.readingOptions')
+  })
+})
+
+describe('三栏宽度与记录布局', () => {
+  it('恢复有限数字并夹在当前栏的边界内', () => {
+    expect(normalizePaneWidth(275, 230, 180, 300)).toBe(275)
+    expect(normalizePaneWidth(' 276 ', 230, 180, 300)).toBe(276)
+    expect(normalizePaneWidth(260.6, 230, 180, 300)).toBe(261)
+    expect(normalizePaneWidth(10, 230, 180, 300)).toBe(180)
+    expect(normalizePaneWidth(9999, 230, 180, 300)).toBe(300)
+    for (const value of [NaN, Infinity, -Infinity, '', ' ', 'abc', null, undefined, {}]) {
+      expect(normalizePaneWidth(value, 230, 180, 300)).toBe(230)
+    }
   })
 
-  it('页图按纸面连续呈现，并保留切回连续阅读与复制本页文字', () => {
-    expect(pages).toContain('data-layout-page={i + 1}')
-    expect(pages).toContain("t('pages.flow')")
-    expect(pages).toContain("t('pages.copyPage')")
-    expect(pages).toContain("t('pages.of', { page, total: images.length })")
+  it('记录列只在宽窗占位，中窗收为抽屉，左右分隔条复用共享 Splitter', () => {
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    expect(source).toContain("const recordsDocked = layout === 'dock' && selected !== undefined")
+    expect(source).toContain("const showRecords = layout === 'dock' ? !recordsCollapsed")
+    expect(source.match(/<Splitter width=/g)).toHaveLength(2)
+    expect(source).toContain("label={label('pane.resizeRecords')}")
+    expect(source).toContain("label={label('pane.resizeReview')}")
+    expect(source).toContain('flex: narrow ? 1 : `0 0 ${visibleOperationsWidth}px`')
+    expect(source).toContain('savePaneWidth(RECORD_WIDTH_KEY, recordWidth)')
+    expect(source).toContain('savePaneWidth(OPERATIONS_WIDTH_KEY, operationsWidth)')
   })
 
-  it('同一稿件版本的页图缓存，重复打开不再等待排版', () => {
-    expect(pages).toContain('const pageCache = new Map')
-    expect(pages).toContain('PAGE_CACHE_LIMIT = 4')
-    expect(pages).toContain('cachedPages(cacheKey, target)')
+  it('右栏把手向左拖时右栏变宽，读屏仍读取真实列宽', () => {
+    const start = 360
+    const handleAfterLeftDrag = rightSplitterValue(start) - 20
+    expect(operationsWidthFromSplitter(handleAfterLeftDrag)).toBe(380)
+    const handleAfterArrowLeft = rightSplitterValue(start) - 20
+    const handleAfterArrowRight = rightSplitterValue(start) + 20
+    expect(operationsWidthFromSplitter(handleAfterArrowLeft)).toBe(380)
+    expect(operationsWidthFromSplitter(handleAfterArrowRight)).toBe(340)
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    expect(source).toContain('width={rightSplitterValue(width)}')
+    expect(source).toContain('onChange={value => onChange(operationsWidthFromSplitter(value))}')
+    expect(source).toContain("separator.setAttribute('aria-valuenow', String(width))")
+    expect(source).toContain('export const DOCUMENT_WIDTH_MIN = GUTTER_MIN_WIDTH + 24')
+    expect(source).toMatch(/paneWidthBudget\(\s*workbenchWidth, recordWidth, operationsWidth, recordsDocked && showRecords\)/)
+  })
+
+  it('同档缩放时仍给页边批注保留滚动宽度', () => {
+    const wide = paneWidthBudget(1400, 300, 480, true)
+    expect(1400 - wide.visibleRecordWidth - wide.visibleOperationsWidth - 24).toBeGreaterThanOrEqual(600)
+    const edge = paneWidthBudget(1281, 300, 480, true)
+    expect(1281 - edge.visibleRecordWidth - edge.visibleOperationsWidth - 24).toBeGreaterThanOrEqual(600)
+    const medium = paneWidthBudget(1000, 230, 480, false)
+    expect(1000 - medium.visibleOperationsWidth - 24).toBeGreaterThanOrEqual(600)
+    expect(medium.visibleOperationsWidth).toBeLessThanOrEqual(376)
+  })
+
+  it('窄窗无页边批注时，批注入口切到实际复核区', () => {
+    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
+    const desk = readFileSync(new URL('../src/client/ReviewDesk.tsx', import.meta.url), 'utf8')
+    expect(source).toContain("if (narrow) setNarrowPane('operations')")
+    expect(source).toContain('<div className="ccp-desk-nav" data-tools="">')
+    expect(source).toContain("setNarrowPane(narrow && !engineGutter ? 'operations' : 'document')")
+    expect(source).toContain('commentPanel={showingComments && !engineGutter ? renderComments() : undefined}')
+    expect(desk).toContain('{props.toolsOpen ? <div className="ccp-review-tools">{props.commentPanel}{props.extra}</div>')
+    expect(desk).toContain(": summary ? <div className=\"ccp-summary\">\n        {props.commentPanel}")
+    expect(source).toContain("commentRelation === 'reading' && selectedComment !== undefined")
+    expect(source).toContain("paneVisible={!narrow || narrowPane === 'operations'}")
+    expect(desk).toContain('props.commentFocusSeq, props.layoutKey]')
+    expect(source).toContain('commentFocusSeq={commentFocusSeq}')
+    expect(source).toContain('layoutKey={layout}')
   })
 })
 

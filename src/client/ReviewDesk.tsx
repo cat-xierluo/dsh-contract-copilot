@@ -83,11 +83,15 @@ type Props = IndexProps & {
   toolsOpen: boolean
   onToolsOpen: (open: boolean) => void
   picker?: React.ReactNode
+  index?: React.ReactNode
   commentPanel?: React.ReactNode
   commentText?: string
   selectedCommentId?: string
   readingComment?: boolean
   onReturnToFinding?: () => void
+  paneVisible?: boolean
+  commentFocusSeq?: number
+  layoutKey?: string
 }
 
 export function ReviewDesk(props: Props): React.JSX.Element {
@@ -134,9 +138,14 @@ export function ReviewDesk(props: Props): React.JSX.Element {
   useEffect(() => {
     const node = panel.current
     if (!node) return
-    node.scrollTop = 0
+    const comment = node.querySelector('[data-review-comments]')
+    if (comment) {
+      const top = comment.getBoundingClientRect().top - node.getBoundingClientRect().top + node.scrollTop - 8
+      node.scrollTop = Math.max(0, top)
+    } else node.scrollTop = 0
     if (props.focusId || summary || props.toolsOpen) node.focus({ preventScroll: true })
-  }, [active?.id, summary, props.focusId, props.toolsOpen, props.selectedCommentId])
+  }, [active?.id, summary, props.focusId, props.toolsOpen, props.selectedCommentId, props.paneVisible,
+    props.commentFocusSeq, props.layoutKey])
   const id = active?.id ?? ''
   const draft = drafts[id]
   const plan = session.planReview!
@@ -155,10 +164,12 @@ export function ReviewDesk(props: Props): React.JSX.Element {
   const proposedText = replacement && replacement !== recommendation ? replacement : ''
   const duplicatesComment = (text: string | undefined): boolean => isDuplicateCommentText(text, commentText)
   return <div className="ccp-desk" aria-label={t('decision.panelTitle')}>
+    {props.index}
     {props.picker}
     <div className="ccp-detail" tabIndex={-1} ref={panel} data-review-finding={!summary && !props.toolsOpen ? id : undefined}>
-      {props.toolsOpen ? <div className="ccp-review-tools">{props.extra}</div>
+      {props.toolsOpen ? <div className="ccp-review-tools">{props.commentPanel}{props.extra}</div>
       : summary ? <div className="ccp-summary">
+        {props.commentPanel}
         <h2>{t('desk.checkAll')}</h2>
         <p>{t('decision.lockHint')}</p>
         {rows.length === 0 && <p>{t('decision.emptyQueue')}</p>}

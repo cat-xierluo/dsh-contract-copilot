@@ -1,0 +1,736 @@
+{
+  "schema": "cc-016-native-v1",
+  "checks": [
+    {
+      "name": "宽窗三栏常驻",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 793,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 806,
+          "height": 793,
+          "visible": true
+        },
+        "operations": {
+          "x": 1319,
+          "y": 67,
+          "width": 361,
+          "height": 793,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 786,
+          "height": 692,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 781,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    {
+      "name": "宽窗页边批注与右栏审查同时可用",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 793,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 806,
+          "height": 793,
+          "visible": true
+        },
+        "operations": {
+          "x": 1319,
+          "y": 67,
+          "width": 361,
+          "height": 793,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 786,
+          "height": 692,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 781,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    {
+      "name": "阅读工具不再提供第二阅读器",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 793,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 806,
+          "height": 793,
+          "visible": true
+        },
+        "operations": {
+          "x": 1319,
+          "y": 67,
+          "width": 361,
+          "height": 793,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 786,
+          "height": 692,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 781,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    {
+      "name": "宽窗可打开稿件与设置",
+      "pass": true
+    },
+    {
+      "name": "右栏向左拖动变宽",
+      "pass": true,
+      "detail": {
+        "rightDelta": {
+          "records": 0,
+          "document": 40,
+          "operations": 40
+        },
+        "before": {
+          "records": 230,
+          "document": 806,
+          "operations": 361
+        },
+        "afterRight": {
+          "records": 230,
+          "document": 766,
+          "operations": 401
+        }
+      }
+    },
+    {
+      "name": "右栏左右方向键与屏幕把手一致",
+      "pass": true,
+      "detail": {
+        "keyboardStart": {
+          "records": 230,
+          "document": 766,
+          "operations": 401
+        },
+        "afterLeftKey": {
+          "records": 230,
+          "document": 746,
+          "operations": 421
+        },
+        "afterRightKey": {
+          "records": 230,
+          "document": 766,
+          "operations": 401
+        },
+        "leftKeyDelta": {
+          "records": 0,
+          "document": 20,
+          "operations": 20
+        },
+        "rightKeyDelta": {
+          "records": 0,
+          "document": -20,
+          "operations": -20
+        }
+      }
+    },
+    {
+      "name": "右栏双击恢复默认",
+      "pass": true,
+      "detail": {
+        "records": 230,
+        "document": 806,
+        "operations": 361
+      }
+    },
+    {
+      "name": "记录栏向右拖动变宽",
+      "pass": true,
+      "detail": {
+        "recordDelta": {
+          "records": 20,
+          "document": 20,
+          "operations": 0
+        },
+        "beforeLeft": {
+          "records": 230,
+          "document": 806,
+          "operations": 361
+        },
+        "afterLeft": {
+          "records": 250,
+          "document": 786,
+          "operations": 361
+        }
+      }
+    },
+    {
+      "name": "拖动与复位保存宽度偏好",
+      "pass": true,
+      "detail": {
+        "records": "230",
+        "operations": "360"
+      }
+    },
+    {
+      "name": "右栏读屏值为真实像素",
+      "pass": true,
+      "detail": {
+        "now": "360",
+        "text": "360px",
+        "min": "280",
+        "max": "480"
+      }
+    },
+    {
+      "name": "Word 正文可真实拖选",
+      "pass": true,
+      "detail": "软件采购"
+    },
+    {
+      "name": "页边批注原位展开全文",
+      "pass": true,
+      "detail": {
+        "selected": "true",
+        "text": "合成审查人｜合成机构外部未关联合成批注",
+        "overflow": "visible",
+        "height": 34.5625,
+        "scroll": 46,
+        "client": 46
+      }
+    },
+    {
+      "name": "批注可以关闭",
+      "pass": true,
+      "detail": {
+        "selected": "false",
+        "text": "外部未关联合成批注",
+        "snippet": "外部未关联合成批注"
+      }
+    },
+    {
+      "name": "批注可以重新打开",
+      "pass": true
+    },
+    {
+      "name": "仅打开批注目录不锁定当前决定",
+      "pass": true
+    },
+    {
+      "name": "同档连续缩放仍保护页边批注",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 553,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 621,
+          "height": 553,
+          "visible": true
+        },
+        "operations": {
+          "x": 1134,
+          "y": 67,
+          "width": 436,
+          "height": 553,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 601,
+          "height": 452,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 596,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    {
+      "name": "中窗记录收为抽屉并保留页边批注",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "document": {
+          "x": 281,
+          "y": 67,
+          "width": 637,
+          "height": 553,
+          "visible": true
+        },
+        "operations": {
+          "x": 919,
+          "y": 67,
+          "width": 361,
+          "height": 553,
+          "visible": true
+        },
+        "scroll": {
+          "x": 291,
+          "y": 160,
+          "width": 617,
+          "height": 452,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 612,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": false,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    {
+      "name": "中窗无横向溢出",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "中窗批注在页边或复核区可读",
+      "pass": true
+    },
+    {
+      "name": "中窗记录抽屉可打开",
+      "pass": true
+    },
+    {
+      "name": "中窗选记录返回文档",
+      "pass": true
+    },
+    {
+      "name": "窄窗默认文档页签",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "document": {
+          "x": 0,
+          "y": 110,
+          "width": 460,
+          "height": 510,
+          "visible": true
+        },
+        "operations": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "scroll": {
+          "x": 10,
+          "y": 203,
+          "width": 440,
+          "height": 409,
+          "visible": true
+        },
+        "cards": 0,
+        "engineWide": "false",
+        "engineGutter": "false",
+        "workbenchGutter": "false",
+        "scrollClientWidth": 435,
+        "selectedCard": "",
+        "commentsInOperations": true,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": false,
+        "toolsInOperations": false,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": "文档"
+      }
+    },
+    {
+      "name": "窄窗无横向溢出",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "窄窗批注入口切到实际复核区",
+      "pass": true,
+      "detail": {
+        "records": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "document": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "operations": {
+          "x": 0,
+          "y": 110,
+          "width": 460,
+          "height": 510,
+          "visible": true
+        },
+        "scroll": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "cards": 0,
+        "engineWide": "false",
+        "engineGutter": "false",
+        "workbenchGutter": "false",
+        "scrollClientWidth": 0,
+        "selectedCard": "",
+        "commentsInOperations": true,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": false,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": "复核"
+      }
+    },
+    {
+      "name": "窄窗批注目录不锁定当前决定",
+      "pass": true
+    },
+    {
+      "name": "窄窗批注全文可见",
+      "pass": true,
+      "detail": "批注阅读 · 未切换当前审查项合成审查人12/12 13:29:00业务确认上线前需完成联署测试，生产环境验收须留档。本段其他批注（1）合成审查人同段第二条合成批注其他批注（3）第 29 段批注合成审查人现有付款节点与交付和验收结果无明确关联。第 52 段批注合成审查人条款将全部履约信息按同一长期保护条件处理。第 4 段批注合成审查人外部未关联合成批注"
+    },
+    {
+      "name": "窄窗往返保留批注",
+      "pass": true
+    },
+    {
+      "name": "切回复核时已选批注在可见范围",
+      "pass": true
+    },
+    {
+      "name": "页面无未捕获异常",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "控制台无错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": {
+    "wide": "wide.png",
+    "wide-comment": "wide-comment.png",
+    "medium": "medium.png",
+    "narrow": "narrow.png",
+    "narrow-comments": "narrow-comments.png"
+  },
+  "widths": {
+    "wide": {
+      "requested": 1400,
+      "actual": 1399,
+      "state": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 793,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 806,
+          "height": 793,
+          "visible": true
+        },
+        "operations": {
+          "x": 1319,
+          "y": 67,
+          "width": 361,
+          "height": 793,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 786,
+          "height": 692,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 781,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    "dockNarrow": {
+      "requested": 1290,
+      "actual": 1289,
+      "state": {
+        "records": {
+          "x": 281,
+          "y": 67,
+          "width": 230,
+          "height": 553,
+          "visible": true
+        },
+        "document": {
+          "x": 512,
+          "y": 67,
+          "width": 621,
+          "height": 553,
+          "visible": true
+        },
+        "operations": {
+          "x": 1134,
+          "y": 67,
+          "width": 436,
+          "height": 553,
+          "visible": true
+        },
+        "scroll": {
+          "x": 522,
+          "y": 160,
+          "width": 601,
+          "height": 452,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 596,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": true,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    "medium": {
+      "requested": 1000,
+      "actual": 999,
+      "state": {
+        "records": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "document": {
+          "x": 281,
+          "y": 67,
+          "width": 637,
+          "height": 553,
+          "visible": true
+        },
+        "operations": {
+          "x": 919,
+          "y": 67,
+          "width": 361,
+          "height": 553,
+          "visible": true
+        },
+        "scroll": {
+          "x": 291,
+          "y": 160,
+          "width": 617,
+          "height": 452,
+          "visible": true
+        },
+        "cards": 4,
+        "engineWide": "true",
+        "engineGutter": "true",
+        "workbenchGutter": "true",
+        "scrollClientWidth": 612,
+        "selectedCard": "",
+        "commentsInOperations": false,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": false,
+        "toolsInOperations": true,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": ""
+      }
+    },
+    "narrow": {
+      "requested": 460,
+      "actual": 460,
+      "state": {
+        "records": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "document": {
+          "x": 0,
+          "y": 110,
+          "width": 460,
+          "height": 510,
+          "visible": true
+        },
+        "operations": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "visible": false
+        },
+        "scroll": {
+          "x": 10,
+          "y": 203,
+          "width": 440,
+          "height": 409,
+          "visible": true
+        },
+        "cards": 0,
+        "engineWide": "false",
+        "engineGutter": "false",
+        "workbenchGutter": "false",
+        "scrollClientWidth": 435,
+        "selectedCard": "",
+        "commentsInOperations": true,
+        "commentsAboveDocument": false,
+        "riskIndexInDesk": false,
+        "toolsInOperations": false,
+        "forbidden": [],
+        "overflow": 0,
+        "selectedTab": "文档"
+      }
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "candidate": {
+    "head": "64c3ed31988e0d501a0e4399a7648ea27127d60d",
+    "dirty": true,
+    "artifacts": {
+      "lib/client.js": "25f1ab4d58ccf901798a04d0169fea3dcc8cf4f0d6ee73ad6d107dfcac1c15f1",
+      "lib/host-api.js": "f1627d6e7e233e6682d3f80d0272543dc47c166f1758ac9b5064c49aa4d89cae",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    }
+  },
+  "notVerified": [
+    "常用 Desktop 安装",
+    "真实模型两单全链",
+    "长稿与复杂稿矩阵"
+  ],
+  "verdict": "PASS"
+}

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { matchClause, linkedCommentFindingAtClause, printedPage } from '../src/client/review-location.ts'
-import { pageForLocation } from '../src/client/ReviewPages.tsx'
 import { layoutCopy } from '../src/review-pages.ts'
 import type { DocComment } from '../src/workbench-protocol.ts'
 import JSZip from 'jszip'
@@ -72,10 +71,6 @@ describe('review locations', () => {
     expect(printedPage(pages, '付款条件需要书面验收')).toBe(2)
     expect(printedPage([...pages, pages[1]], '付款条件需要书面验收')).toBeUndefined()
     expect(printedPage(pages, '付款')).toBeUndefined()
-  })
-  it('keeps the current printed page when a new target is ambiguous or missing', () => {
-    expect(pageForLocation(3, undefined)).toBe(3)
-    expect(pageForLocation(3, 1)).toBe(1)
   })
   it('only fixes XML declarations on the temporary rendering copy', async () => {
     const zip = new JSZip()
