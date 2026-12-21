@@ -7,6 +7,7 @@ import {
 } from '../review-context-types.ts'
 import type { ContractCopilotClient } from './api.ts'
 import { extractEmailText } from './email-extract.ts'
+import { ReviewRuleSource } from './ReviewRuleSource.tsx'
 import type { S as WorkbenchStyles } from './Workbench.tsx'
 import { browserLocale, reviewContextCopy, reviewRuleOrigin } from './locale.ts'
 
@@ -101,6 +102,24 @@ export function ReviewContextForm({ client, value, change, clientName, clientNam
   const matching = rules.filter(rule => reviewRuleMatches(rule, {
     contractType: value.contractType, clientName, industry: value.industry, clientId: selectedClient?.id, partyRole,
   }))
+  // Changing scope is an explicit user action. Clear out-of-scope selections
+  // even if the reviewer later returns to the previous side. A rule changing
+  // in the library is different: keep that stale revision visible for review.
+  const scope = JSON.stringify([value.contractType, partyRole, value.clientId || clientName.trim(), value.industry.trim()])
+  const previousScope = useRef(scope)
+  const previousSide = useRef(partyRole)
+  useLayoutEffect(() => {
+    if (previousScope.current === scope) return
+    previousScope.current = scope
+    setAllRecommendations(false)
+    const sideChanged = previousSide.current !== partyRole
+    previousSide.current = partyRole
+    const retained = value.rules.filter(item => matching.some(rule => rule.id === item.id && (!sideChanged || rule.scope !== 'client')))
+    if (retained.length !== value.rules.length) {
+      setClientScopeChanged(true)
+      change({ ...value, rules: retained })
+    }
+  }, [scope, matching, value, change])
   const stale = ruleStatus === 'ready' && value.rules.some(selection => !matching.some(rule => rule.id === selection.id && rule.revision === selection.revision))
   const selectedRules = matching.filter(rule => value.rules.some(item => item.id === rule.id && item.revision === rule.revision))
   const total = reviewContextChars({ industry: value.industry, client: selectedClient, materials: value.materials, rules: selectedRules })
@@ -193,6 +212,7 @@ export function ReviewContextForm({ client, value, change, clientName, clientNam
               ? [...value.rules, { id: rule.id, revision: rule.revision }]
               : value.rules.filter(item => item.id !== rule.id) })} /> {rule.title} · v{rule.revision}</label>
           <div>{preview}{preview.length < rule.preferred.length ? '…' : ''}</div>
+          {rule.scope === 'client' && !rule.binding && <div className="ccp-caution">{copy.legacyScope}</div>}
           <details>
             <summary>{copy.ruleRecommendationDetails}</summary>
             <div style={S.muted}>{rule.binding ? copy.clientMatches : rule.scopeName}</div>
@@ -200,6 +220,7 @@ export function ReviewContextForm({ client, value, change, clientName, clientNam
             {rule.fallback ? <div>{copy.fallback} · {rule.fallback}</div> : null}
             {rule.escalation ? <div>{copy.escalation} · {rule.escalation}</div> : null}
             <div>{copy.source} · {reviewRuleOrigin(rule)}</div>
+            {rule.decisionSource && <ReviewRuleSource key={rule.revision} client={client} rule={rule} />}
           </details>
         </div>
       })}

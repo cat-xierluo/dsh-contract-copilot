@@ -1,0 +1,358 @@
+{
+  "candidate": "92470ab841e8f2bb0b7917bc90a8a5879746f591",
+  "client": "d66d02d0702327e643aa113b132c3253a212bdbd5c56ac763178cf1d17a8d7aa",
+  "runtimeClient": "e20504ad9fb98f561f504476d4c1ebb3122564bd4922cff05098acb63648cb7e",
+  "initialLight": {
+    "verdict": "DRIVER_ERROR",
+    "failed": [
+      "long",
+      "wasmRetry",
+      "documentRetry"
+    ],
+    "missing": [
+      "longAnchor",
+      "manualReading",
+      "directScroll",
+      "search",
+      "lastPage",
+      "requests",
+      "noOfficePreview"
+    ],
+    "error": "Target page, context or browser has been closed"
+  },
+  "runs": [
+    {
+      "mode": "Desktop",
+      "dark": false,
+      "hostVersion": "0.2.2-rc.5",
+      "verdict": "PASS",
+      "checks": 86,
+      "failed": [],
+      "missing": [],
+      "errors": [],
+      "refetched": [
+        "docx_wasm_bg.wasm"
+      ],
+      "pages": 23,
+      "risks": [
+        [
+          "R002",
+          6
+        ],
+        [
+          "R001",
+          7
+        ],
+        [
+          "R003",
+          10
+        ],
+        [
+          "R004",
+          21
+        ]
+      ],
+      "recordStates": {
+        "idle": {
+          "bg": [250, 250, 250],
+          "fg": [15, 17, 21],
+          "contrast": 18.104
+        },
+        "hover": {
+          "bg": [236, 236, 236],
+          "fg": [15, 17, 21],
+          "contrast": 15.995
+        },
+        "selected": {
+          "bg": [222, 227, 238],
+          "fg": [46, 80, 151],
+          "contrast": 6.024
+        },
+        "overSelected": {
+          "bg": [222, 227, 238],
+          "fg": [46, 80, 151],
+          "contrast": 6.024
+        },
+        "focus": {
+          "bg": [222, 227, 238],
+          "fg": [15, 17, 21],
+          "contrast": 14.693,
+          "outline": "2px",
+          "ringContrast": 6.024
+        }
+      },
+      "linkedPalette": {
+        "badge": {
+          "bg": [46, 80, 151],
+          "fg": [255, 255, 255],
+          "contrast": 7.748
+        },
+        "number": {
+          "bg": [46, 80, 151],
+          "fg": [255, 255, 255],
+          "contrast": 7.748
+        },
+        "otherBadge": {
+          "bg": [236, 236, 236],
+          "fg": [79, 83, 88],
+          "contrast": 6.558
+        },
+        "risk": {
+          "bg": [222, 227, 238],
+          "fg": [46, 80, 151],
+          "contrast": 6.024
+        }
+      },
+      "decisionPalette": {
+        "picked": {
+          "bg": [222, 227, 238],
+          "fg": [46, 80, 151],
+          "contrast": 6.024
+        },
+        "unpicked": {
+          "bg": [255, 255, 255],
+          "fg": [15, 17, 21],
+          "contrast": 18.896
+        },
+        "tick": true
+      },
+      "tabPalette": {
+        "files": {
+          "bg": [222, 227, 238],
+          "fg": [46, 80, 151],
+          "contrast": 6.024
+        },
+        "reviewed": {
+          "bg": [255, 255, 255],
+          "fg": [79, 83, 88],
+          "contrast": 7.747
+        }
+      }
+    },
+    {
+      "mode": "Desktop",
+      "dark": true,
+      "hostVersion": "0.2.2-rc.5",
+      "verdict": "PASS",
+      "checks": 86,
+      "failed": [],
+      "missing": [],
+      "errors": [],
+      "refetched": [
+        "docx_wasm_bg.wasm"
+      ],
+      "pages": 23,
+      "risks": [
+        [
+          "R002",
+          6
+        ],
+        [
+          "R001",
+          7
+        ],
+        [
+          "R003",
+          10
+        ],
+        [
+          "R004",
+          21
+        ]
+      ],
+      "recordStates": {
+        "idle": {
+          "bg": [48, 48, 50],
+          "fg": [249, 250, 251],
+          "contrast": 12.603
+        },
+        "hover": {
+          "bg": [60, 60, 62],
+          "fg": [249, 250, 251],
+          "contrast": 10.532
+        },
+        "selected": {
+          "bg": [64, 69, 79],
+          "fg": [170, 200, 253],
+          "contrast": 5.678
+        },
+        "overSelected": {
+          "bg": [64, 69, 79],
+          "fg": [170, 200, 253],
+          "contrast": 5.678
+        },
+        "focus": {
+          "bg": [64, 69, 79],
+          "fg": [249, 250, 251],
+          "contrast": 9.209,
+          "outline": "2px",
+          "ringContrast": 5.678
+        }
+      },
+      "linkedPalette": {
+        "badge": {
+          "bg": [170, 200, 253],
+          "fg": [44, 44, 46],
+          "contrast": 8.222
+        },
+        "number": {
+          "bg": [170, 200, 253],
+          "fg": [44, 44, 46],
+          "contrast": 8.222
+        },
+        "otherBadge": {
+          "bg": [60, 60, 62],
+          "fg": [216, 220, 222],
+          "contrast": 7.973
+        },
+        "risk": {
+          "bg": [64, 69, 79],
+          "fg": [170, 200, 253],
+          "contrast": 5.678
+        }
+      },
+      "decisionPalette": {
+        "picked": {
+          "bg": [64, 69, 79],
+          "fg": [170, 200, 253],
+          "contrast": 5.678
+        },
+        "unpicked": {
+          "bg": [44, 44, 46],
+          "fg": [249, 250, 251],
+          "contrast": 13.336
+        },
+        "tick": true
+      },
+      "tabPalette": {
+        "files": {
+          "bg": [64, 69, 79],
+          "fg": [170, 200, 253],
+          "contrast": 5.678
+        },
+        "reviewed": {
+          "bg": [44, 44, 46],
+          "fg": [216, 220, 222],
+          "contrast": 10.095
+        }
+      }
+    },
+    {
+      "mode": "browser",
+      "dark": false,
+      "hostVersion": "0.2.2-rc.5",
+      "verdict": "PASS",
+      "checks": 86,
+      "failed": [],
+      "missing": [],
+      "errors": [],
+      "refetched": [
+        "docx_wasm_bg.wasm"
+      ],
+      "pages": 23,
+      "risks": [
+        [
+          "R002",
+          6
+        ],
+        [
+          "R001",
+          7
+        ],
+        [
+          "R003",
+          10
+        ],
+        [
+          "R004",
+          21
+        ]
+      ],
+      "recordStates": {
+        "idle": {
+          "bg": [250, 250, 250],
+          "fg": [0, 0, 0],
+          "contrast": 20.119
+        },
+        "hover": {
+          "bg": [235, 235, 235],
+          "fg": [0, 0, 0],
+          "contrast": 17.615
+        },
+        "selected": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 148],
+          "contrast": 10.306
+        },
+        "overSelected": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 148],
+          "contrast": 10.306
+        },
+        "focus": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 0],
+          "contrast": 14.712,
+          "outline": "2px",
+          "ringContrast": 10.306
+        }
+      },
+      "linkedPalette": {
+        "badge": {
+          "bg": [0, 0, 148],
+          "fg": [255, 255, 255],
+          "contrast": 14.71
+        },
+        "number": {
+          "bg": [0, 0, 148],
+          "fg": [255, 255, 255],
+          "contrast": 14.71
+        },
+        "otherBadge": {
+          "bg": [235, 235, 235],
+          "fg": [100, 100, 100],
+          "contrast": 4.964
+        },
+        "risk": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 148],
+          "contrast": 10.306
+        }
+      },
+      "decisionPalette": {
+        "picked": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 148],
+          "contrast": 10.306
+        },
+        "unpicked": {
+          "bg": [255, 255, 255],
+          "fg": [0, 0, 0],
+          "contrast": 21
+        },
+        "tick": true
+      },
+      "tabPalette": {
+        "files": {
+          "bg": [214, 214, 238],
+          "fg": [0, 0, 148],
+          "contrast": 10.306
+        },
+        "reviewed": {
+          "bg": [255, 255, 255],
+          "fg": [100, 100, 100],
+          "contrast": 5.918
+        }
+      }
+    }
+  ],
+  "tests": {
+    "vitest": 519,
+    "driver": 39,
+    "lint": {
+      "failed": 0,
+      "warn": 5,
+      "notVerified": 14
+    }
+  }
+}

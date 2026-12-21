@@ -1,4 +1,5 @@
 import { findingText } from './decision-model.ts'
+import type { FindingDecision } from '../session-types.ts'
 import type { DocComment } from '../workbench-protocol.ts'
 
 /** Reconstruct the two readings of a tracked paragraph without Word's comment popovers. */
@@ -112,28 +113,27 @@ export function linkedCommentFindingAtClause(
   return matches[0].id.trim()
 }
 
-/** Resolve a single printed page from matching text, never extrapolate a page number. */
-export function printedPage(pages: readonly { text: string }[], quote?: string): number | undefined {
-  const strip = (value: string): string => value.normalize('NFC').replace(/\s+/gu, '')
-  const needle = strip(quote ?? '')
-  if (needle.length < 5) return undefined
-  let match: number | undefined
-  for (const [i, page] of pages.entries()) {
-    const text = strip(page.text)
-    const pos = text.indexOf(needle)
-    if (pos < 0) continue
-    if (match || text.indexOf(needle, pos + 1) >= 0) return undefined
-    match = i + 1
-  }
-  return match
-}
-
 export type LocateResult =
-  | { status: 'found'; linkedFinding?: string }
+  | { status: 'found'; linkedFinding?: string; linkedCommentId?: string }
   | { status: 'missing' | 'ambiguous' | 'documentLevel' }
 
 export type EngineCommentLink = { readonly id: number | string; readonly targets: ReadonlyArray<{ readonly blockId?: string }> }
 export type EngineScope = { comments: readonly DocComment[]; findings?: readonly Record<string, unknown>[] }
+
+/** Only decisions represented in the final Word contract can be linked from
+ * that contract. A comment-only decision must never claim the proposed edit. */
+export function finalDocumentFindings(findings: readonly Record<string, unknown>[],
+  decisions: Readonly<Record<string, FindingDecision>>): Record<string, unknown>[] {
+  return findings.flatMap(finding => {
+    const id = findingText(finding, 'id')
+    if (!id || !Object.hasOwn(decisions, id) || decisions[id].findingId !== id || finding.action === 'report-only') return []
+    switch (decisions[id].disposition) {
+      case 'accept': return [finding]
+      case 'comment-only': return [{ ...finding, action: 'comment', replacement_text: undefined }]
+      default: return []
+    }
+  })
+}
 
 /** Resolve a navigation target against the engine's document model.
  *
@@ -143,12 +143,25 @@ export type EngineScope = { comments: readonly DocComment[]; findings?: readonly
  *  an exact quote that matches the very paragraph the engine anchored; otherwise the
  *  note opens for reading and the decision target stays under the reviewer's control. */
 export function resolveEngineLocation(paragraphs: readonly (ClauseText & { blockId: string })[], links: readonly EngineCommentLink[],
-  target: EngineTarget, scope: EngineScope): { paragraph: ClauseText & { blockId: string }; linkedFinding?: string } | Exclude<LocateResult, { status: 'found' }> {
+  target: EngineTarget, scope: EngineScope): { paragraph: ClauseText & { blockId: string }; linkedFinding?: string; linkedCommentId?: string } | Exclude<LocateResult, { status: 'found' }> {
   if (target.kind !== 'comment') {
     const match = matchEngineParagraph(paragraphs, target)
     if (typeof match !== 'number') return { status: match }
     const paragraph = paragraphs[match]
-    return paragraph.blockId ? { paragraph } : { status: 'missing' }
+    if (!paragraph.blockId) return { status: 'missing' }
+    if (target.kind === 'change') {
+      const commentOnly = target.finding.action === 'comment'
+      const own = scope.comments.filter(comment =>
+        normalize(comment.text) === normalize(findingText(target.finding, 'comment') ?? ''))
+      if (own.length === 1) {
+        const note = resolveEngineLocation(paragraphs, links, { kind: 'comment', comment: own[0] }, scope)
+        if ('paragraph' in note && note.paragraph === paragraph && note.linkedFinding === target.id) {
+          return { paragraph, linkedCommentId: own[0].id }
+        }
+      }
+      if (commentOnly) return { status: own.length > 1 ? 'ambiguous' : 'missing' }
+    }
+    return { paragraph }
   }
   const { comment } = target
   const own = links.filter(note => String(note.id) === comment.id)

@@ -1,0 +1,574 @@
+{
+  "candidate": "a06051d7b64904c49505b2af9ee6b0b646db0436",
+  "disk": {
+    "lib/client.js": "a7479ba392b723367dee805c96dbcc6fc6dc72b18e6a8f449e2561033ae6565d",
+    "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+    "lib/host-api.js": "51fa263e2b627bbeae3ce2726fcab04c4f8672715a1fc9ac75e91b90f975fcf0",
+    "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+    "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+  },
+  "runtimeClient": "53a113d89d41dab888927d8747cd011d4c90de84e36270e09ef9092a09a58810",
+  "comparison1400": {
+    "previous": "92470ab841e8f2bb0b7917bc90a8a5879746f591",
+    "verdict": "PASS",
+    "initial": {
+      "dock": 230,
+      "center": 806.5,
+      "right": 361,
+      "paper": 551.796875,
+      "detailHeight": 369.7890625,
+      "cardCount": 5,
+      "font": 13,
+      "noteFont": 14,
+      "overflow": 0,
+      "toggle": "收起批注",
+      "zoom": "69.52"
+    },
+    "hidden": {
+      "dock": 230,
+      "center": 806.5,
+      "right": 361,
+      "paper": 757.6953125,
+      "detailHeight": 369.7890625,
+      "cardCount": 0,
+      "font": 18,
+      "noteFont": 0,
+      "overflow": 0,
+      "toggle": "批注（5）",
+      "zoom": "95.46"
+    }
+  },
+  "runs": [
+    {
+      "mode": "Desktop",
+      "dark": false,
+      "hostVersion": "0.2.2-rc.5",
+      "asar": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+      "pluginVersion": "0.6.1",
+      "verdict": "PASS",
+      "missing": [],
+      "errors": [],
+      "total": 94,
+      "checks": {
+        "singleInspector": true,
+        "markerFromReview": true,
+        "linkAction": true,
+        "finalInspector": true,
+        "longInspector": true,
+        "finalReturn": true,
+        "wasmRetryReturn": true,
+        "documentRetryReturn": true,
+        "externalLocked": true,
+        "payment": true,
+        "noteSteps": true,
+        "sameParagraph": true,
+        "restoreLinked": true,
+        "draft": true,
+        "externalReturn": true,
+        "noteEscape": true,
+        "sourceReturn": true,
+        "caseReturn": true,
+        "narrowLink": true,
+        "narrowHit": true,
+        "narrowDecision": true,
+        "deliveredExternal": true,
+        "structure": true,
+        "crossPage": true,
+        "longAnchor": true,
+        "lastPage": true,
+        "cleanExit": true,
+        "unchanged": true
+      },
+      "initial": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 369.7890625,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "95.46"
+      },
+      "opened": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 0,
+        "cardCount": 5,
+        "font": 18,
+        "noteFont": 14,
+        "overflow": 0,
+        "toggle": "收起批注",
+        "zoom": "95.46"
+      },
+      "hidden": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 369.7890625,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "95.46"
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R002",
+          "hits": 1,
+          "page": "5",
+          "current": "6",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R001",
+          "hits": 1,
+          "page": "6",
+          "current": "7",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R003",
+          "hits": 1,
+          "page": "9",
+          "current": "10",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R004",
+          "hits": 1,
+          "page": "20",
+          "current": "21",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": true
+        }
+      ],
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        },
+        "commentsListed": 12,
+        "footnoteCount": 3
+      },
+      "tableOnPage21": {
+        "before": {
+          "current": 21,
+          "scroll": 21916,
+          "hit": true,
+          "visible": true
+        },
+        "withNotes": {
+          "current": 21,
+          "scroll": 21915.5,
+          "hit": true,
+          "visible": true
+        },
+        "returned": {
+          "current": 21,
+          "scroll": 21915.5,
+          "hit": true,
+          "visible": true
+        }
+      },
+      "document": {
+        "expected": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "observed": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "refetched": false
+      }
+    },
+    {
+      "mode": "Desktop",
+      "dark": true,
+      "hostVersion": "0.2.2-rc.5",
+      "asar": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+      "pluginVersion": "0.6.1",
+      "verdict": "PASS",
+      "missing": [],
+      "errors": [],
+      "total": 94,
+      "checks": {
+        "singleInspector": true,
+        "markerFromReview": true,
+        "linkAction": true,
+        "finalInspector": true,
+        "longInspector": true,
+        "finalReturn": true,
+        "wasmRetryReturn": true,
+        "documentRetryReturn": true,
+        "externalLocked": true,
+        "payment": true,
+        "noteSteps": true,
+        "sameParagraph": true,
+        "restoreLinked": true,
+        "draft": true,
+        "externalReturn": true,
+        "noteEscape": true,
+        "sourceReturn": true,
+        "caseReturn": true,
+        "narrowLink": true,
+        "narrowHit": true,
+        "narrowDecision": true,
+        "deliveredExternal": true,
+        "structure": true,
+        "crossPage": true,
+        "longAnchor": true,
+        "lastPage": true,
+        "cleanExit": true,
+        "unchanged": true
+      },
+      "initial": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 369.7890625,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "95.46"
+      },
+      "opened": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 0,
+        "cardCount": 5,
+        "font": 18,
+        "noteFont": 14,
+        "overflow": 0,
+        "toggle": "收起批注",
+        "zoom": "95.46"
+      },
+      "hidden": {
+        "dock": 230,
+        "center": 806.5,
+        "right": 361,
+        "paper": 757.6953125,
+        "detailHeight": 369.7890625,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "95.46"
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R002",
+          "hits": 1,
+          "page": "5",
+          "current": "6",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R001",
+          "hits": 1,
+          "page": "6",
+          "current": "7",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R003",
+          "hits": 1,
+          "page": "9",
+          "current": "10",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R004",
+          "hits": 1,
+          "page": "20",
+          "current": "21",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": true
+        }
+      ],
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        },
+        "commentsListed": 12,
+        "footnoteCount": 3
+      },
+      "tableOnPage21": {
+        "before": {
+          "current": 21,
+          "scroll": 21916,
+          "hit": true,
+          "visible": true
+        },
+        "withNotes": {
+          "current": 21,
+          "scroll": 21915.5,
+          "hit": true,
+          "visible": true
+        },
+        "returned": {
+          "current": 21,
+          "scroll": 21915.5,
+          "hit": true,
+          "visible": true
+        }
+      },
+      "document": {
+        "expected": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "observed": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "refetched": false
+      }
+    },
+    {
+      "mode": "browser",
+      "dark": false,
+      "hostVersion": "0.2.2-rc.5",
+      "asar": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e",
+      "pluginVersion": "0.6.1",
+      "verdict": "PASS",
+      "missing": [],
+      "errors": [],
+      "total": 94,
+      "checks": {
+        "singleInspector": true,
+        "markerFromReview": true,
+        "linkAction": true,
+        "finalInspector": true,
+        "longInspector": true,
+        "finalReturn": true,
+        "wasmRetryReturn": true,
+        "documentRetryReturn": true,
+        "externalLocked": true,
+        "payment": true,
+        "noteSteps": true,
+        "sameParagraph": true,
+        "restoreLinked": true,
+        "draft": true,
+        "externalReturn": true,
+        "noteEscape": true,
+        "sourceReturn": true,
+        "caseReturn": true,
+        "narrowLink": true,
+        "narrowHit": true,
+        "narrowDecision": true,
+        "deliveredExternal": true,
+        "structure": true,
+        "crossPage": true,
+        "longAnchor": true,
+        "lastPage": true,
+        "cleanExit": true,
+        "unchanged": true
+      },
+      "initial": {
+        "dock": 230,
+        "center": 807,
+        "right": 361,
+        "paper": 762.6875,
+        "detailHeight": 329.421875,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "96.09"
+      },
+      "opened": {
+        "dock": 230,
+        "center": 807,
+        "right": 361,
+        "paper": 762.6875,
+        "detailHeight": 0,
+        "cardCount": 5,
+        "font": 18,
+        "noteFont": 15,
+        "overflow": 0,
+        "toggle": "收起批注",
+        "zoom": "96.09"
+      },
+      "hidden": {
+        "dock": 230,
+        "center": 807,
+        "right": 361,
+        "paper": 762.6875,
+        "detailHeight": 329.421875,
+        "cardCount": 0,
+        "font": 18,
+        "noteFont": 0,
+        "overflow": 0,
+        "toggle": "批注（5）",
+        "zoom": "96.09"
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R002",
+          "hits": 1,
+          "page": "5",
+          "current": "6",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R001",
+          "hits": 1,
+          "page": "6",
+          "current": "7",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R003",
+          "hits": 1,
+          "page": "9",
+          "current": "10",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": false
+        },
+        {
+          "id": "R004",
+          "hits": 1,
+          "page": "20",
+          "current": "21",
+          "hit": true,
+          "visible": true,
+          "inComment": false,
+          "inTable": true
+        }
+      ],
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        },
+        "commentsListed": 12,
+        "footnoteCount": 3
+      },
+      "tableOnPage21": {
+        "before": {
+          "current": 21,
+          "scroll": 22066,
+          "hit": true,
+          "visible": true
+        },
+        "withNotes": {
+          "current": 21,
+          "scroll": 22066,
+          "hit": true,
+          "visible": true
+        },
+        "returned": {
+          "current": 21,
+          "scroll": 22066,
+          "hit": true,
+          "visible": true
+        }
+      },
+      "document": {
+        "expected": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "observed": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+        "refetched": false
+      }
+    }
+  ]
+}

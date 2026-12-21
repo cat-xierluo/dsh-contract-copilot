@@ -1,7 +1,8 @@
 /** Pure client projections for lawyer decisions and workbench progress. */
 
 import { planGeneration, type AutomationStatus, type FindingDisposition } from '../session-types.ts'
-import type { FindingDecisionRequest, SessionDetail } from '../workbench-protocol.ts'
+import { guideStage, type FindingDecisionRequest, type SessionDetail } from '../workbench-protocol.ts'
+export { guideStage, type GuideStage } from '../workbench-protocol.ts'
 
 /** Old records without a source or delivery digest cannot prove that saved UI state is still applicable. */
 export function documentVersionIsVerifiable(
@@ -148,47 +149,6 @@ export function phaseIndex(session: SessionDetail['session']): number {
     case 'applied':
     case 'partial': return 4
     case 'delivered': return 5
-  }
-}
-
-/** Where a workbench-first review stands and what the lawyer should do next. */
-export type GuideStage =
-  | 'setup'
-  | 'analysis-ready'
-  | 'analyzing'
-  | 'drafting'
-  | 'review'
-  | 'analysis-failed'
-  | 'draft-failed'
-  | 'delivery-ready'
-  | 'delivering'
-  | 'delivery-failed'
-  | 'delivered'
-
-/** Return the current guide stage; legacy records keep their original sections. */
-export function guideStage(session: SessionDetail['session']): GuideStage | undefined {
-  if (!session.preflight) return undefined
-  const status = session.automation?.status
-  const approved = session.planReview?.status === 'approved'
-  const draft = session.draft?.sourcePlanHash === session.planReview?.sourcePlanHash
-    ? session.draft?.status
-    : undefined
-  if (status === 'running-analysis') return 'analyzing'
-  switch (session.state) {
-    case 'created': return 'setup'
-    case 'intake_done': return status === 'failed' ? 'analysis-failed' : 'analysis-ready'
-    case 'plan_ready':
-      if (approved) return status === 'running-delivery' ? 'delivering' : status === 'failed' ? 'delivery-failed' : 'delivery-ready'
-      if (draft === 'rendering') return 'drafting'
-      if (draft === 'ready' || draft === 'partial') return 'review'
-      return 'draft-failed'
-    case 'applying':
-    case 'applied':
-      return 'delivering'
-    case 'partial':
-    case 'rejected':
-    case 'failed': return 'analysis-failed'
-    case 'delivered': return 'delivered'
   }
 }
 

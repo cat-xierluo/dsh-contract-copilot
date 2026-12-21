@@ -124,11 +124,11 @@ function playwright() {
   }
 }
 
-function launch(target, output, executable) {
+function launch(target, output, executable, { dark = false, fixtureOnly = false } = {}) {
   const code = String.raw`
 import importlib.util, json, sys
 from pathlib import Path
-driver_path, target, output, executable = sys.argv[1:]
+driver_path, target, output, executable, dark, fixture_only = sys.argv[1:]
 spec = importlib.util.spec_from_file_location("cc_long", driver_path)
 driver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(driver)
@@ -140,6 +140,12 @@ delivered_path = side / "sessions" / "delivered-fixture.json"
 delivered = json.loads(delivered_path.read_text())
 delivered["outputs"]["hashes"]["reviewed"] = driver.sha(fixture / "reviewed.docx")
 delivered_path.write_text(json.dumps(delivered, ensure_ascii=False, indent=2) + "\n")
+if dark == "1":
+    patch = side / "dsh-home" / "profiles" / "desktop" / "cordis.patch.yml"
+    patch.write_text(json.dumps([*json.loads(patch.read_text()), {"id": "ui-theme", "config": {"preference": "dark"}}]))
+if fixture_only == "1":
+    print(json.dumps({"fixture": True}), flush=True)
+    sys.exit(0)
 process, port = driver.launch(side, Path(executable))
 try:
     print(json.dumps({"port": port}), flush=True)
@@ -147,7 +153,8 @@ try:
 finally:
     driver.stop(process, port)
 `
-  const child = spawn('python3', ['-B', '-c', code, join(root, 'scripts/verify-review-012-a.py'), target, output, executable], { stdio: ['pipe', 'pipe', 'inherit'] })
+  const child = spawn('python3', ['-B', '-c', code, join(root, 'scripts/verify-review-012-a.py'), target, output,
+    executable, dark ? '1' : '0', fixtureOnly ? '1' : '0'], { stdio: ['pipe', 'pipe', 'inherit'] })
   const lines = createInterface({ input: child.stdout })
   const exited = new Promise(done => {
     child.once('exit', (code, signal) => done({ code, signal }))
@@ -196,7 +203,8 @@ async function openRecord(page, id, waitReader = true) {
   if (!(await page.locator(contract).isVisible())) await page.getByRole('button', { name: '合同审查', exact: true }).first().click()
   const record = page.locator(`[data-record-id="${id}"]`)
   if (!(await record.isVisible())) {
-    const toggle = page.locator(`${contract} .ccp-head`).getByRole('button', { name: /^(审查记录|记录)$/u }).first()
+    // The asynchronous state snapshot may dock the list before this click.
+    const toggle = page.locator(`${contract} .ccp-head button[aria-controls="ccp-records"]`)
     if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
   }
   await record.waitFor({ state: 'visible' })
@@ -795,5 +803,8 @@ function seedSessions(sessionsDir, fixture) {
   delete intake.draft
   writeFileSync(join(sessionsDir, 'long-intake.json'), `${JSON.stringify(intake, null, 2)}\n`, { mode: 0o600 })
 }
+
+// The 017 layout has different assertions, but exercises the same document bytes and native launcher.
+export { launch, playwright, setWidth, seedSessions, openRecord, pick, snapshot, walkPages, aggregate, exerciseSearch, exerciseLastPage }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main()

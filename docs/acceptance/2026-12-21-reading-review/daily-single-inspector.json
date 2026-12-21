@@ -1,0 +1,323 @@
+{
+  "candidate": "a06051d7b64904c49505b2af9ee6b0b646db0436",
+  "release": "0.6.1-a06051d7",
+  "profile": "desktop",
+  "host": "0.2.2-rc.5",
+  "install": {
+    "disk": {
+      "lib/client.js": "a7479ba392b723367dee805c96dbcc6fc6dc72b18e6a8f449e2561033ae6565d",
+      "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "lib/host-api.js": "51fa263e2b627bbeae3ce2726fcab04c4f8672715a1fc9ac75e91b90f975fcf0",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    "onlyContractRegistrationChanged": true,
+    "unchangedOtherScopedLinkCount": 10,
+    "cordisUnchanged": true,
+    "reviewedSha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+    "recordStateBefore": "plan_ready",
+    "decisionCountBefore": 0
+  },
+  "runtimeClient": "53a113d89d41dab888927d8747cd011d4c90de84e36270e09ef9092a09a58810",
+  "entry": {
+    "officialRegistrationObserved": true,
+    "normalNavigationVisible": false,
+    "hiddenAncestor": {
+      "tag": "NAV",
+      "ariaLabel": "全局面板",
+      "display": "none"
+    },
+    "activation": "registered button click handler in independent native window using daily DSH_HOME"
+  },
+  "verdict": "PASS",
+  "checks": {
+    "actualClient": true,
+    "record": true,
+    "crossPage": true,
+    "samePaper": true,
+    "closeReturns": true,
+    "markerSwitch": true,
+    "returnReview": true,
+    "decisionSet": true,
+    "externalReadOnly": true,
+    "draftPreserved": true,
+    "decisionUndo": true,
+    "narrowComments": true,
+    "narrowReview": true,
+    "lastPage": true,
+    "download": true,
+    "recordUnchanged": true,
+    "noPageErrors": true
+  },
+  "measurements": {
+    "record": {
+      "workbench": 1400,
+      "paper": 757.6953125,
+      "reader": 763,
+      "scroll": 6573.5,
+      "currentPage": 7,
+      "total": 23,
+      "columns": [
+        230,
+        807,
+        361
+      ],
+      "rails": 0,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 0,
+      "desk": true,
+      "finding": "R001",
+      "visibleChoices": 4,
+      "enabledChoices": 4,
+      "allChoices": 4,
+      "locked": false,
+      "relation": null
+    },
+    "crossPage": [
+      [
+        "R002",
+        6,
+        "R002"
+      ],
+      [
+        "R001",
+        7,
+        "R001"
+      ],
+      [
+        "R003",
+        10,
+        "R003"
+      ],
+      [
+        "R004",
+        21,
+        "R004"
+      ]
+    ],
+    "samePaper": {
+      "before": {
+        "workbench": 1400,
+        "paper": 757.6953125,
+        "reader": 763,
+        "scroll": 21896,
+        "currentPage": 21,
+        "total": 23,
+        "columns": [
+          230,
+          807,
+          361
+        ],
+        "rails": 0,
+        "inOperations": true,
+        "documentRails": 0,
+        "entries": 0,
+        "desk": true,
+        "finding": "R004",
+        "visibleChoices": 4,
+        "enabledChoices": 4,
+        "allChoices": 4,
+        "locked": false,
+        "relation": null
+      },
+      "after": {
+        "workbench": 1400,
+        "paper": 757.6953125,
+        "reader": 763,
+        "scroll": 21896,
+        "currentPage": 21,
+        "total": 23,
+        "columns": [
+          230,
+          807,
+          361
+        ],
+        "rails": 1,
+        "inOperations": true,
+        "documentRails": 0,
+        "entries": 12,
+        "desk": false,
+        "finding": "R004",
+        "visibleChoices": 0,
+        "enabledChoices": 0,
+        "allChoices": 4,
+        "locked": false,
+        "relation": "reading"
+      }
+    },
+    "closeReturns": {
+      "workbench": 1400,
+      "paper": 757.6953125,
+      "reader": 763,
+      "scroll": 21896,
+      "currentPage": 21,
+      "total": 23,
+      "columns": [
+        230,
+        807,
+        361
+      ],
+      "rails": 0,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 0,
+      "desk": true,
+      "finding": "R004",
+      "visibleChoices": 4,
+      "enabledChoices": 4,
+      "allChoices": 4,
+      "locked": false,
+      "relation": null
+    },
+    "markerSwitch": {
+      "workbench": 1400,
+      "paper": 757.6953125,
+      "reader": 763,
+      "scroll": 5490,
+      "currentPage": 6,
+      "total": 23,
+      "columns": [
+        230,
+        807,
+        361
+      ],
+      "rails": 1,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 12,
+      "desk": false,
+      "finding": "R002",
+      "visibleChoices": 0,
+      "enabledChoices": 0,
+      "allChoices": 4,
+      "locked": true,
+      "selectedComment": "2",
+      "relation": "reading"
+    },
+    "returnReview": {
+      "workbench": 1400,
+      "paper": 757.6953125,
+      "reader": 763,
+      "scroll": 5490,
+      "currentPage": 6,
+      "total": 23,
+      "columns": [
+        230,
+        807,
+        361
+      ],
+      "rails": 0,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 0,
+      "desk": true,
+      "finding": "R002",
+      "visibleChoices": 4,
+      "enabledChoices": 4,
+      "allChoices": 4,
+      "locked": false,
+      "relation": null
+    },
+    "externalReadOnly": {
+      "workbench": 1400,
+      "paper": 757.6953125,
+      "reader": 763,
+      "scroll": 3292,
+      "currentPage": 4,
+      "total": 23,
+      "columns": [
+        230,
+        807,
+        361
+      ],
+      "rails": 1,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 12,
+      "desk": false,
+      "finding": "R002",
+      "visibleChoices": 0,
+      "enabledChoices": 0,
+      "allChoices": 4,
+      "locked": true,
+      "selectedComment": "10",
+      "relation": "reading"
+    },
+    "narrowComments": {
+      "workbench": 460,
+      "paper": 0,
+      "reader": 0,
+      "scroll": 0,
+      "currentPage": 6,
+      "total": 23,
+      "columns": [
+        0,
+        0,
+        460
+      ],
+      "rails": 1,
+      "inOperations": true,
+      "documentRails": 0,
+      "entries": 12,
+      "desk": false,
+      "finding": "R002",
+      "visibleChoices": 0,
+      "enabledChoices": 0,
+      "allChoices": 4,
+      "locked": true,
+      "selectedComment": "2",
+      "relation": "reading"
+    },
+    "lastPage": {
+      "topPage": "22",
+      "totalPages": 23
+    },
+    "download": {
+      "ok": true,
+      "sha": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36"
+    },
+    "noPageErrors": {
+      "count": 0
+    }
+  },
+  "limits": [
+    "ordinary visible navigation entry in the current daily window NOT_VERIFIED",
+    "daily original window was in use by another task",
+    "no real-model rerun",
+    "record and draft bytes unchanged"
+  ],
+  "visibleEntryVerification": {
+    "mode": "original daily Desktop window (native accessibility)",
+    "date": "2026-12-21",
+    "installedRelease": "0.6.1-a06051d7",
+    "host": "0.2.2-rc.5",
+    "dsBot": "0.4.14",
+    "rootCause": "Bot mode stylesheet hides nav[class*=\"_panelList\"]; classic Agent mode restores native sidebar",
+    "path": [
+      "返回 DS Bot",
+      "账户",
+      "经典 Agent 模式",
+      "合同审查",
+      "长稿走查",
+      "第4条 · 价款与支付",
+      "批注 4",
+      "返回审查项"
+    ],
+    "checks": {
+      "botModeHidesNativeEntry": true,
+      "classicModeRestoresVisibleEntry": true,
+      "visibleEntryOpensWorkbench": true,
+      "sameRecord23Pages12Comments": true,
+      "paymentFinding": true,
+      "singleRightPaneComment4": true,
+      "unlinkedCommentReadOnly": true,
+      "returnToSameFindingFourChoices": true,
+      "zeroPersistedDecisions": true,
+      "recordAndDraftShaUnchanged": true
+    },
+    "recordSha256": "f53d74be82348655798b78129af98d78180f6cce76f9d1c5e64f42e6947beb18",
+    "draftSha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+    "leftSurface": "classic Agent mode"
+  }
+}

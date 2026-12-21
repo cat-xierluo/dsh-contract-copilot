@@ -15,7 +15,7 @@ import type {
   SessionState,
 } from './session-types.ts'
 import type { FindingEvidence, ReviewClient, ReviewClientInput, ReviewContextInput, ReviewContextSnapshot, ReviewRule, SaveReviewedRuleInput, SaveReviewRuleInput } from './review-context-types.ts'
-import type { ReviewExperienceDecision, ReviewExperienceResult } from './review-experience-types.ts'
+import type { ReviewExperienceDecision, ReviewExperienceResult, ReviewRuleDecision } from './review-experience-types.ts'
 
 /** Connection's authenticated shared channel, with plugin-owned exact endpoints. */
 export const WORKBENCH_RPC_CHANNEL = '/api'
@@ -25,7 +25,7 @@ export const WORKBENCH_RPC_ENDPOINTS = [
   'run-delivery', 'cancel', 'start', 'recheck', 'remove', 'restore', 'render-draft',
   'review-rules', 'save-review-rule', 'review-clients', 'create-review-client', 'save-reviewed-rule',
   'save-finding-followup', 'start-followup-review',
-  'review-experience', 'decide-review-experience',
+  'review-experience', 'decide-review-experience', 'review-rule-source',
 ] as const
 
 /** Authenticated exact Fetch route for SessionStore change events. */
@@ -50,6 +50,7 @@ export interface SessionBrief {
   readonly contractName: string
   readonly state: SessionState
   readonly updatedAt: string
+  readonly reviewStage?: GuideStage
   readonly automationStatus?: AutomationState['status']
   readonly supplementalReview?: true
   readonly clientName?: string
@@ -83,6 +84,47 @@ export interface SessionView {
   readonly outputs: ApplyOutputs
   readonly updatedAt: string
   readonly historyTail: HistoryEntry[]
+}
+
+/** Where a workbench-first review stands and what the lawyer should do next. */
+export type GuideStage =
+  | 'setup'
+  | 'analysis-ready'
+  | 'analyzing'
+  | 'drafting'
+  | 'review'
+  | 'analysis-failed'
+  | 'draft-failed'
+  | 'delivery-ready'
+  | 'delivering'
+  | 'delivery-failed'
+  | 'delivered'
+
+/** Return the current guide stage; legacy records keep their original sections. */
+export function guideStage(session: Pick<SessionView, 'state' | 'automation' | 'draft' | 'preflight' | 'planReview'>): GuideStage | undefined {
+  if (!session.preflight) return undefined
+  const status = session.automation?.status
+  const approved = session.planReview?.status === 'approved'
+  const draft = session.draft?.sourcePlanHash === session.planReview?.sourcePlanHash
+    ? session.draft?.status
+    : undefined
+  if (status === 'running-analysis') return 'analyzing'
+  switch (session.state) {
+    case 'created': return 'setup'
+    case 'intake_done': return status === 'failed' ? 'analysis-failed' : 'analysis-ready'
+    case 'plan_ready':
+      if (approved) return status === 'running-delivery' ? 'delivering' : status === 'failed' ? 'delivery-failed' : 'delivery-ready'
+      if (draft === 'rendering') return 'drafting'
+      if (draft === 'ready' || draft === 'partial') return 'review'
+      return 'draft-failed'
+    case 'applying':
+    case 'applied':
+      return 'delivering'
+    case 'partial':
+    case 'rejected':
+    case 'failed': return 'analysis-failed'
+    case 'delivered': return 'delivered'
+  }
 }
 
 /** Session details and review findings. */
@@ -215,6 +257,7 @@ export interface FollowupReviewResult {
 }
 
 export interface WorkbenchRpcMap {
+  readonly 'review-rule-source': { readonly input: Pick<ReviewRule, 'id' | 'revision'>; readonly output: ReviewRuleDecision }
   readonly 'review-experience': { readonly input: { readonly sessionId: string; readonly approvedPlanHash: string }; readonly output: ReviewExperienceResult }
   readonly 'decide-review-experience': { readonly input: ReviewExperienceDecision; readonly output: ReviewExperienceResult }
   readonly 'save-finding-followup': { readonly input: SaveFindingFollowupRequest; readonly output: FindingFollowup }

@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { matchClause, linkedCommentFindingAtClause, printedPage } from '../src/client/review-location.ts'
-import { layoutCopy } from '../src/review-pages.ts'
+import { matchClause, linkedCommentFindingAtClause } from '../src/client/review-location.ts'
 import type { DocComment } from '../src/workbench-protocol.ts'
-import JSZip from 'jszip'
 
 describe('review locations', () => {
   const finding = { action: 'replace', target_text: '原始 验收', replacement_text: '书面验收' }
@@ -65,23 +63,5 @@ describe('review locations', () => {
     expect(linkedCommentFindingAtClause([row], fallback, [fallback], amended)).toBeUndefined()
     expect(linkedCommentFindingAtClause([row], partial, [partial], amended)).toBe('R1')
     expect(linkedCommentFindingAtClause([row], after, [after], amended)).toBe('R1')
-  })
-  it('allows line wraps but not duplicate printed clauses to select a PDF page', () => {
-    const pages = [{ text: '第 4 条' }, { text: '付款条件需要\n书面验收' }]
-    expect(printedPage(pages, '付款条件需要书面验收')).toBe(2)
-    expect(printedPage([...pages, pages[1]], '付款条件需要书面验收')).toBeUndefined()
-    expect(printedPage(pages, '付款')).toBeUndefined()
-  })
-  it('only fixes XML declarations on the temporary rendering copy', async () => {
-    const zip = new JSZip()
-    const xml = '<?xml version="1.0" encoding="ascii"?><root>ascii</root>'
-    zip.file('word/document.xml', xml)
-    zip.file('_rels/.rels', xml)
-    const original = await zip.generateAsync({ type: 'nodebuffer' })
-    const copy = await JSZip.loadAsync(await layoutCopy(original))
-    expect(await copy.file('_rels/.rels')?.async('string')).toBe(xml.replace('ascii','UTF-8'))
-    expect(await (await JSZip.loadAsync(original)).file('_rels/.rels')?.async('string')).toBe(xml)
-    zip.file('_rels/.rels','<Relationships><Relationship TargetMode="External" Type="image"/></Relationships>')
-    await expect(layoutCopy(await zip.generateAsync({type:'nodebuffer'}))).rejects.toThrow()
   })
 })

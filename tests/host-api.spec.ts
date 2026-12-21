@@ -232,22 +232,18 @@ describe('Connection registration', () => {
   })
 })
 
-describe('native page requests', () => {
-  it('requires an explicit POST, an existing object and the correct record version', async () => {
+describe('retired page-image preview', () => {
+  it('returns Gone for an old preview request without reading a record or launching an office application', async () => {
     const url = new URL('http://dsh.test' + WORKBENCH_PAGES_PATH)
-    url.searchParams.set('engine', 'word')
-    const session = store.create('/unused/file.docx', '合成页面核对', { sourceHash: 'test', settings: {}, excerpt: '' })
-    url.searchParams.set('sessionId', session.id)
-    url.searchParams.set('kind', 'source')
-    url.searchParams.set('version', 'stale')
-    expect((await workbenchPagesResponse(new Request(url), store)).status).toBe(400)
-    expect((await workbenchPagesResponse(new Request(url, { method: 'POST' }), store)).status).toBe(400)
-    const req = () => new Request(url, { method: 'POST', headers: { 'x-contract-preview': '1' } })
-    expect((await workbenchPagesResponse(req(), store)).status).toBe(409)
-    url.searchParams.set('version', session.updatedAt)
-    url.searchParams.set('kind', 'draft-reviewed')
-    url.searchParams.set('draftId', 'wrong')
-    expect((await workbenchPagesResponse(req(), store)).status).toBe(409)
+    const get = vi.spyOn(store, 'get')
+    for (const engine of ['word', 'writer']) {
+      url.searchParams.set('engine', engine)
+      url.searchParams.set('kind', 'source')
+      const response = await workbenchPagesResponse(new Request(url, { method: 'POST', headers: { 'x-contract-preview': '1' } }), store)
+      expect(response.status).toBe(410)
+      expect(await response.json()).toEqual({ code: 'contract-copilot/preview-retired' })
+    }
+    expect(get).not.toHaveBeenCalled()
   })
 })
 

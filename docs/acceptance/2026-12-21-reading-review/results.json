@@ -1,0 +1,1170 @@
+{
+  "scope": "CC-DSH-017",
+  "date": "2026-12-21",
+  "host": {
+    "version": "0.2.2-rc.5",
+    "asar": "6f019878f523428f452957dbaad601c6468051df4093eda8af751ec65226f88e"
+  },
+  "candidate": {
+    "commit": "013c0b32616baed691b66705fa0e79831f795fcf",
+    "pluginTree": "904420e08c5c9ab8116a066421c8f27b66da773c",
+    "version": "0.6.1",
+    "files": {
+      "lib/client.js": "e572c8c5cbc2bd394ab334caef8aef47f66a10f4bb36f3c0b54df3415022f13e",
+      "lib/index.js": "d37f43b084222e0360f57cdca1730c6349ed10287a4f30ea9e360d46368de96f",
+      "lib/host-api.js": "51fa263e2b627bbeae3ce2726fcab04c4f8672715a1fc9ac75e91b90f975fcf0",
+      "lib/word-engine/index.js": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+      "lib/word-engine/docx_wasm_bg.wasm": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a"
+    },
+    "runtimeClientSource": "773602e32e2d23913d34a8734b9793e3741ce0d1b84c1991c876479003cb084d"
+  },
+  "install": {
+    "profile": "desktop",
+    "inspectedOnDisk": "0.6.0-2daa9e41",
+    "clientSha256": "077d7f32494b22f3ea8cc5948fdef2ee75d8d2b7eb7635b5490990e00f3c770d",
+    "changed": false,
+    "liveModule": "NOT_VERIFIED"
+  },
+  "baseline": {
+    "commit": "2c835f8f01bd42c53e9e7d0b2ea293beecef6c2b",
+    "pluginTree": "b588d4079135a50b0c144ccceba7e38bed5087ce",
+    "client": "25f1ab4d58ccf901798a04d0169fea3dcc8cf4f0d6ee73ad6d107dfcac1c15f1",
+    "mode": "Desktop",
+    "firstFailure": "hideComments",
+    "geometry": {
+      "initial": [230, 806.5, 361, 567.5, 4, 13.5, 10.5, 341.4, 0],
+      "hidden": [230, 806.5, 361, 567.5, 4, 13.5, 10.5, 341.4, 0],
+      "width1230": [0, 867.5, 361, 611.8, 4, 14, 11, 148.4, 0],
+      "width1000": [0, 637.5, 361, 444.9, 4, 10.5, 8, 354.4, 0],
+      "width460": [0, 460, 0, 435, 0, 10.5, 0, 0, 0],
+      "width360": [0, 360, 0, 335, 0, 8, 0, 0, 0]
+    }
+  },
+  "regressions": {
+    "observedFailures": {
+      "final-light": {
+        "commit": "996d13b915e64818446cece67c64074d7264c720",
+        "failed": [
+          "records",
+          "longAnchor"
+        ],
+        "pages": {
+          "before": 3,
+          "collapsed": 3,
+          "resized": 3,
+          "zoomed": 3,
+          "returned": 3
+        }
+      },
+      "final-dark": {
+        "commit": "996d13b915e64818446cece67c64074d7264c720",
+        "failed": [
+          "records"
+        ],
+        "pages": {
+          "before": 21,
+          "collapsed": 21,
+          "resized": 21,
+          "zoomed": 21,
+          "returned": 21
+        }
+      },
+      "final-browser": {
+        "commit": "996d13b915e64818446cece67c64074d7264c720",
+        "failed": [
+          "records"
+        ],
+        "pages": {
+          "before": 21,
+          "collapsed": 21,
+          "resized": 21,
+          "zoomed": 21,
+          "returned": 21
+        }
+      },
+      "accept-light": {
+        "commit": "9d9dada88e61689c3c3d037814d169ff3fbfd8e6",
+        "failed": [
+          "longAnchor"
+        ],
+        "pages": {
+          "before": 21,
+          "settled": 3,
+          "resize1": 3,
+          "resize2": 3,
+          "collapsed": 3,
+          "resized": 3,
+          "zoomed": 3,
+          "returned": 3
+        }
+      },
+      "accept-dark": {
+        "commit": "9d9dada88e61689c3c3d037814d169ff3fbfd8e6",
+        "failed": [
+          "longAnchor"
+        ],
+        "pages": {
+          "before": 21,
+          "settled": 3,
+          "resize1": 3,
+          "resize2": 3,
+          "collapsed": 3,
+          "resized": 3,
+          "zoomed": 3,
+          "returned": 3
+        }
+      },
+      "accept-browser": {
+        "commit": "9d9dada88e61689c3c3d037814d169ff3fbfd8e6",
+        "failed": [
+          "longAnchor"
+        ],
+        "pages": {
+          "before": 21,
+          "settled": 21,
+          "resize1": 22,
+          "resize2": 22,
+          "collapsed": 22,
+          "resized": 22,
+          "zoomed": 22,
+          "returned": 22
+        }
+      }
+    },
+    "zoomBefore": false,
+    "stepBefore": [
+      {
+        "note": "1",
+        "finding": "R002",
+        "count": "5"
+      },
+      {
+        "note": "91",
+        "finding": "R002",
+        "count": "1 / 5"
+      },
+      {
+        "note": "2",
+        "finding": "R003",
+        "count": "5 / 5"
+      }
+    ],
+    "firstFixedRun": {
+      "oid": "996d13b915e64818446cece67c64074d7264c720",
+      "failed": [
+        "records",
+        "longAnchor"
+      ],
+      "recordAssertion": "wrong fixture identity",
+      "atLocate": "21",
+      "afterCapture": 3
+    },
+    "recordReset": {
+      "viewHeight": 620,
+      "beforeTop": 1314.94,
+      "afterTop": 525.44,
+      "rowHeight": 90.09
+    },
+    "movement": {
+      "resizeBefore": {
+        "drag0": 21,
+        "drag1": 21,
+        "drag2": 23,
+        "drag3": 21
+      },
+      "resizeAfter": {
+        "drag0": 21,
+        "drag1": 21,
+        "drag2": 21,
+        "drag3": 21
+      },
+      "inputsBefore": {
+        "scrollTo-after": 21,
+        "Home-after": 1,
+        "track-after": 20,
+        "wheel-after": 1
+      },
+      "inputsAfter": {
+        "scrollTo-after": 1,
+        "Home-after": 1,
+        "track-after": 20,
+        "wheel-after": 1
+      },
+      "hiddenBefore": {
+        "minZoom": 10,
+        "visibleAfter": {
+          "post-hostHide": 19,
+          "post-hostHide2": 19
+        },
+        "lowFrame": {
+          "top": 2026,
+          "height": 617,
+          "extent": 2643
+        }
+      },
+      "hiddenAfter": {
+        "minZoom": 69,
+        "visibleAfter": {
+          "post-hostHide": 21,
+          "post-hostHide2": 21
+        }
+      }
+    }
+  },
+  "geometryColumns": [
+    "records",
+    "center",
+    "review",
+    "sheet",
+    "marginCards",
+    "bodyTextMedian",
+    "noteTextMedian",
+    "reviewDetailHeight",
+    "overflow"
+  ],
+  "names": [
+    "approvedFailure",
+    "caseReturn",
+    "cleanExit",
+    "client",
+    "clientIsolation",
+    "crossPage",
+    "delivered",
+    "deliveredExternal",
+    "deliveredLink",
+    "directScroll",
+    "documentRetry",
+    "downloads",
+    "draft",
+    "dragText",
+    "drawer",
+    "drawerReturn",
+    "experienceConsent",
+    "experienceCount",
+    "experienceInspect",
+    "experienceReturn",
+    "explicitRule",
+    "externalLocked",
+    "externalReturn",
+    "finalClause",
+    "hiddenPaper",
+    "hideComments",
+    "intake",
+    "knowledgeSource",
+    "lastPage",
+    "longAnchor",
+    "manualReading",
+    "narrowDecision",
+    "narrowHit",
+    "narrowLink",
+    "noOfficePreview",
+    "noteEscape",
+    "noteSteps",
+    "paper",
+    "payment",
+    "records",
+    "reducedMotion",
+    "reopen",
+    "requests",
+    "reset",
+    "restoreLinked",
+    "retryKeptDraft",
+    "reverse",
+    "roleIsolation",
+    "sameParagraph",
+    "search",
+    "setup",
+    "setupReturn",
+    "short",
+    "source",
+    "sourceReturn",
+    "splitter0",
+    "splitter1",
+    "staleLocked",
+    "structure",
+    "suggestedOnly",
+    "suggestionSource",
+    "theme",
+    "touch",
+    "typeIsolation",
+    "unchanged",
+    "version",
+    "wasmRetry",
+    "width1000",
+    "width1099",
+    "width1100",
+    "width1160",
+    "width1230",
+    "width1290",
+    "width360",
+    "width460",
+    "width619",
+    "width620",
+    "width621",
+    "width840",
+    "width841",
+    "zoom"
+  ],
+  "runs": {
+    "light": {
+      "verdict": "PASS",
+      "passed": 81,
+      "missing": [],
+      "errors": [],
+      "launcherExit": 0,
+      "mode": "Desktop",
+      "dark": false,
+      "verifiedBodies": {
+        "index.js": {
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+          "refetched": false
+        },
+        "docx_wasm_bg.wasm": {
+          "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a",
+          "refetched": true
+        },
+        "sample-a/draft-reviewed": {
+          "sha256": "afae2ab180f9503223f1378437fe821e31862ca6e531c12abd4011c44311d362",
+          "refetched": false
+        },
+        "long-review/draft-reviewed": {
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "refetched": false
+        }
+      },
+      "builtAt": "2026-12-20T19:47:39.524Z",
+      "colors": {
+        "shell": [255, 255, 255, 255],
+        "paper": [255, 255, 255, 255]
+      },
+      "records": {
+        "all": 11,
+        "hasKey": true,
+        "byClient": 10,
+        "byRole": 10,
+        "byTitle": [
+          "approval-done"
+        ],
+        "byKey": [
+          "approval-failed"
+        ],
+        "empty": true,
+        "kept": true,
+        "inView": true,
+        "browsable": true,
+        "reopened": true
+      },
+      "dims": {
+        "initial": [230, 806.5, 361, 551.8, 5, 13, 14, 369.8, 0],
+        "hidden": [230, 806.5, 361, 757.7, 0, 18, 0, 369.8, 0],
+        "width1290": [230, 696.5, 361, 547.7, 5, 13, 15, 354.4, 0],
+        "width1230": [230, 636.5, 361, 515.9, 5, 12.5, 15, 354.4, 0],
+        "width1160": [230, 566.5, 361, 547.7, 0, 13, 0, 354.4, 0],
+        "width1100": [230, 507.5, 360, 547.7, 0, 13, 0, 354.4, 0],
+        "width1099": [0, 736.5, 361, 547.7, 5, 13, 14, 354.4, 0],
+        "width1000": [0, 637.5, 361, 523.9, 5, 12.5, 15, 354.4, 0],
+        "width841": [0, 558.5, 281, 547.7, 0, 13, 0, 354.4, 0],
+        "width840": [0, 839.5, 0, 547.7, 5, 13, 14, 0, 0],
+        "width621": [0, 621, 0, 515.9, 5, 12.5, 15, 0, 0],
+        "width620": [0, 620, 0, 515.9, 5, 12.5, 15, 0, 0],
+        "width619": [0, 619, 0, 569.7, 0, 13.5, 0, 0, 0],
+        "width460": [0, 460, 0, 515.9, 0, 12.5, 0, 0, 0],
+        "width360": [0, 360, 0, 515.9, 0, 12.5, 0, 0, 0],
+        "short": [230, 566.5, 361, 547.7, 0, 13, 0, 244.4, 0]
+      },
+      "splitters": [
+        {
+          "before": [230, 807, 361],
+          "after": [263, 774, 361],
+          "left": [243, 794, 361],
+          "right": [263, 774, 361],
+          "actual": 263,
+          "reset": [230, 807, 361]
+        },
+        {
+          "before": [230, 807, 361],
+          "after": [230, 765, 403],
+          "left": [230, 745, 423],
+          "right": [230, 765, 403],
+          "actual": 402,
+          "reset": [230, 807, 361]
+        }
+      ],
+      "touch": {
+        "before": [230, 807, 361],
+        "after": [272, 765, 361]
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "sourceReturn": {
+        "before": 1472,
+        "after": 1472
+      },
+      "setup": {
+        "visibleBefore": true,
+        "landed": "contractType",
+        "second": "partyRole"
+      },
+      "stageDownloads": {
+        "reviewed": "afae2ab180f9503223f1378437fe821e31862ca6e531c12abd4011c44311d362",
+        "report": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96"
+      },
+      "anchorByRisk": {
+        "R002": {
+          "sheet": "6",
+          "hit": true,
+          "table": false
+        },
+        "R001": {
+          "sheet": "7",
+          "hit": true,
+          "table": false
+        },
+        "R003": {
+          "sheet": "10",
+          "hit": true,
+          "table": false
+        },
+        "R004": {
+          "sheet": "21",
+          "hit": true,
+          "table": true
+        }
+      },
+      "tableChecks": {
+        "before": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "settled": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "revealed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "knowledge": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize1": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize2": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "collapsed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 98,
+          "sameBlock": true
+        },
+        "resized": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 15,
+          "rightGap": 56,
+          "sameBlock": true
+        },
+        "zoomed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 181.5,
+          "rightGap": 8,
+          "sameBlock": true
+        },
+        "returned": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        }
+      },
+      "manualReading": {
+        "afterWheel": 0,
+        "before": 1,
+        "after": 1
+      },
+      "directScroll": {
+        "before": 23,
+        "from": 25546,
+        "moved": 0,
+        "scaled": true,
+        "after": 1
+      },
+      "conceal": {
+        "initial": 69.52,
+        "hidden": 69.52,
+        "width": 0
+      },
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "comments": 12,
+        "footnotes": 3,
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        }
+      },
+      "retry": {
+        "wasm": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        },
+        "document": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        }
+      }
+    },
+    "dark": {
+      "verdict": "PASS",
+      "passed": 81,
+      "missing": [],
+      "errors": [],
+      "launcherExit": 0,
+      "mode": "Desktop",
+      "dark": true,
+      "verifiedBodies": {
+        "index.js": {
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+          "refetched": false
+        },
+        "docx_wasm_bg.wasm": {
+          "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a",
+          "refetched": true
+        },
+        "sample-a/draft-reviewed": {
+          "sha256": "efa608855579af7f0ba763f10218cbb9423037f65b5dbf07cc0c32cb4eb0ad39",
+          "refetched": false
+        },
+        "long-review/draft-reviewed": {
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "refetched": false
+        }
+      },
+      "builtAt": "2026-12-20T19:49:21.097Z",
+      "colors": {
+        "shell": [44, 44, 46, 255],
+        "paper": [255, 255, 255, 255]
+      },
+      "records": {
+        "all": 11,
+        "hasKey": true,
+        "byClient": 10,
+        "byRole": 10,
+        "byTitle": [
+          "approval-done"
+        ],
+        "byKey": [
+          "approval-failed"
+        ],
+        "empty": true,
+        "kept": true,
+        "inView": true,
+        "browsable": true,
+        "reopened": true
+      },
+      "dims": {
+        "initial": [230, 806.5, 361, 551.8, 5, 13, 14, 369.8, 0],
+        "hidden": [230, 806.5, 361, 757.7, 0, 18, 0, 369.8, 0],
+        "width1290": [230, 696.5, 361, 547.7, 5, 13, 15, 354.4, 0],
+        "width1230": [230, 636.5, 361, 515.9, 5, 12.5, 15, 354.4, 0],
+        "width1160": [230, 566.5, 361, 547.7, 0, 13, 0, 354.4, 0],
+        "width1100": [230, 507.5, 360, 547.7, 0, 13, 0, 354.4, 0],
+        "width1099": [0, 736.5, 361, 547.7, 5, 13, 14, 354.4, 0],
+        "width1000": [0, 637.5, 361, 523.9, 5, 12.5, 15, 354.4, 0],
+        "width841": [0, 558.5, 281, 547.7, 0, 13, 0, 354.4, 0],
+        "width840": [0, 839.5, 0, 547.7, 5, 13, 14, 0, 0],
+        "width621": [0, 621, 0, 515.9, 5, 12.5, 15, 0, 0],
+        "width620": [0, 620, 0, 515.9, 5, 12.5, 15, 0, 0],
+        "width619": [0, 619, 0, 569.7, 0, 13.5, 0, 0, 0],
+        "width460": [0, 460, 0, 515.9, 0, 12.5, 0, 0, 0],
+        "width360": [0, 360, 0, 515.9, 0, 12.5, 0, 0, 0],
+        "short": [230, 566.5, 361, 547.7, 0, 13, 0, 244.4, 0]
+      },
+      "splitters": [
+        {
+          "before": [230, 807, 361],
+          "after": [263, 774, 361],
+          "left": [243, 794, 361],
+          "right": [263, 774, 361],
+          "actual": 263,
+          "reset": [230, 807, 361]
+        },
+        {
+          "before": [230, 807, 361],
+          "after": [230, 765, 403],
+          "left": [230, 745, 423],
+          "right": [230, 765, 403],
+          "actual": 402,
+          "reset": [230, 807, 361]
+        }
+      ],
+      "touch": {
+        "before": [230, 807, 361],
+        "after": [272, 765, 361]
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "sourceReturn": {
+        "before": 1472,
+        "after": 1472
+      },
+      "setup": {
+        "visibleBefore": true,
+        "landed": "contractType",
+        "second": "partyRole"
+      },
+      "stageDownloads": {
+        "reviewed": "efa608855579af7f0ba763f10218cbb9423037f65b5dbf07cc0c32cb4eb0ad39",
+        "report": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96"
+      },
+      "anchorByRisk": {
+        "R002": {
+          "sheet": "6",
+          "hit": true,
+          "table": false
+        },
+        "R001": {
+          "sheet": "7",
+          "hit": true,
+          "table": false
+        },
+        "R003": {
+          "sheet": "10",
+          "hit": true,
+          "table": false
+        },
+        "R004": {
+          "sheet": "21",
+          "hit": true,
+          "table": true
+        }
+      },
+      "tableChecks": {
+        "before": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "settled": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "revealed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "knowledge": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize1": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize2": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "collapsed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 98,
+          "sameBlock": true
+        },
+        "resized": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 15,
+          "rightGap": 56,
+          "sameBlock": true
+        },
+        "zoomed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 181.5,
+          "rightGap": 8,
+          "sameBlock": true
+        },
+        "returned": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        }
+      },
+      "manualReading": {
+        "afterWheel": 0,
+        "before": 1,
+        "after": 1
+      },
+      "directScroll": {
+        "before": 23,
+        "from": 25546,
+        "moved": 0,
+        "scaled": true,
+        "after": 1
+      },
+      "conceal": {
+        "initial": 69.52,
+        "hidden": 69.52,
+        "width": 0
+      },
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "comments": 12,
+        "footnotes": 3,
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        }
+      },
+      "retry": {
+        "wasm": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        },
+        "document": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        }
+      }
+    },
+    "browser": {
+      "verdict": "PASS",
+      "passed": 81,
+      "missing": [],
+      "errors": [],
+      "launcherExit": 0,
+      "serverExit": 0,
+      "mode": "browser",
+      "dark": false,
+      "verifiedBodies": {
+        "index.js": {
+          "sha256": "b8575e2412af75e33ead1ea0b24330a31c35af12edf3366af17316bec3304431",
+          "refetched": false
+        },
+        "docx_wasm_bg.wasm": {
+          "sha256": "7cb0eb90e5995e03b2b218907ca4cf5c074038bc8d0eaf2f78fabe7ecc755f0a",
+          "refetched": true
+        },
+        "sample-a/draft-reviewed": {
+          "sha256": "a292027ec2c770dc941b7edf4e217614513b384806d05a6ecefaecea39a39493",
+          "refetched": false
+        },
+        "long-review/draft-reviewed": {
+          "sha256": "f235250b77335d63b6b5d68018db8a0b4f69f05f5f0a457dbcbb24ebbb5efe36",
+          "refetched": false
+        }
+      },
+      "builtAt": "2026-12-20T19:51:02.345Z",
+      "colors": {
+        "shell": [255, 255, 255, 255],
+        "paper": [255, 255, 255, 255]
+      },
+      "records": {
+        "all": 11,
+        "hasKey": true,
+        "byClient": 10,
+        "byRole": 10,
+        "byTitle": [
+          "approval-done"
+        ],
+        "byKey": [
+          "approval-failed"
+        ],
+        "empty": true,
+        "kept": true,
+        "inView": true,
+        "browsable": true,
+        "reopened": true
+      },
+      "dims": {
+        "initial": [230, 807, 361, 556.8, 5, 13, 15, 329.4, 0],
+        "hidden": [230, 807, 361, 762.7, 0, 18, 0, 329.4, 0],
+        "width1290": [230, 697, 361, 547.7, 5, 12, 16, 287.9, 0],
+        "width1230": [230, 637, 361, 523.9, 5, 12, 16, 287.9, 0],
+        "width1160": [230, 567, 361, 547.7, 0, 12, 0, 287.9, 0],
+        "width1100": [230, 507, 361, 547.7, 0, 12, 0, 287.9, 0],
+        "width1099": [0, 737, 361, 547.7, 5, 12, 15, 287.9, 0],
+        "width1000": [0, 638, 361, 523.9, 5, 12, 16, 287.9, 0],
+        "width841": [0, 559, 281, 547.7, 0, 12, 0, 287.9, 0],
+        "width840": [0, 840, 0, 795.7, 5, 19, 15, 0, 0],
+        "width621": [0, 621, 0, 515.9, 5, 12, 16, 0, 0],
+        "width620": [0, 620, 0, 515.9, 5, 12, 16, 0, 0],
+        "width619": [0, 619, 0, 574.7, 0, 14, 0, 0, 0],
+        "width460": [0, 460, 0, 523.9, 0, 12, 0, 0, 0],
+        "width360": [0, 360, 0, 515.9, 0, 12, 0, 0, 0],
+        "short": [230, 567, 361, 547.7, 0, 12, 0, 177.9, 0]
+      },
+      "splitters": [
+        {
+          "before": [230, 807, 361],
+          "after": [263, 774, 361],
+          "left": [243, 794, 361],
+          "right": [263, 774, 361],
+          "actual": 263,
+          "reset": [230, 807, 361]
+        },
+        {
+          "before": [230, 807, 361],
+          "after": [230, 765, 403],
+          "left": [230, 745, 423],
+          "right": [230, 765, 403],
+          "actual": 402,
+          "reset": [230, 807, 361]
+        }
+      ],
+      "touch": {
+        "before": [230, 807, 361],
+        "after": [272, 765, 361]
+      },
+      "noteSteps": [
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        },
+        {
+          "note": "2",
+          "finding": "R003",
+          "count": "5 / 5"
+        },
+        {
+          "note": "1",
+          "finding": "R002",
+          "count": "4 / 5"
+        }
+      ],
+      "sourceReturn": {
+        "before": 1490,
+        "after": 1490
+      },
+      "setup": {
+        "visibleBefore": true,
+        "landed": "contractType",
+        "second": "partyRole"
+      },
+      "stageDownloads": {
+        "reviewed": "a292027ec2c770dc941b7edf4e217614513b384806d05a6ecefaecea39a39493",
+        "report": "01efb4dd5bf59728cd817b284653d67c8f15e6035e395e2a7ede064782b40c96"
+      },
+      "anchorByRisk": {
+        "R002": {
+          "sheet": "6",
+          "hit": true,
+          "table": false
+        },
+        "R001": {
+          "sheet": "7",
+          "hit": true,
+          "table": false
+        },
+        "R003": {
+          "sheet": "10",
+          "hit": true,
+          "table": false
+        },
+        "R004": {
+          "sheet": "21",
+          "hit": true,
+          "table": true
+        }
+      },
+      "tableChecks": {
+        "before": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "settled": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "revealed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "knowledge": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize1": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "resize2": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        },
+        "collapsed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 98,
+          "sameBlock": true
+        },
+        "resized": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 13,
+          "rightGap": 59,
+          "sameBlock": true
+        },
+        "zoomed": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 177,
+          "rightGap": 8,
+          "sameBlock": true
+        },
+        "returned": {
+          "page": 21,
+          "shown": 21,
+          "visible": true,
+          "centerHit": true,
+          "pan": 0,
+          "rightGap": 71,
+          "sameBlock": true
+        }
+      },
+      "manualReading": {
+        "afterWheel": 0,
+        "before": 1,
+        "after": 1
+      },
+      "directScroll": {
+        "before": 23,
+        "from": 25567,
+        "moved": 0,
+        "scaled": true,
+        "after": 1
+      },
+      "conceal": {
+        "initial": 70.15,
+        "hidden": 70.15,
+        "width": 0
+      },
+      "structure": {
+        "pages": 23,
+        "tracked": {
+          "insertion": 5,
+          "deletion": 5
+        },
+        "comments": 12,
+        "footnotes": 3,
+        "tables": {
+          "distinct": 3,
+          "cells": 177
+        }
+      },
+      "retry": {
+        "wasm": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        },
+        "document": {
+          "hits": 1,
+          "fallback": 0,
+          "title": "待复核修订稿",
+          "total": "4"
+        }
+      }
+    }
+  },
+  "quality": {
+    "testFiles": 31,
+    "tests": 519,
+    "driverTests": 39,
+    "lint": {
+      "fail": 0,
+      "warn": 5,
+      "notVerified": 14
+    },
+    "pack": {
+      "files": 79,
+      "assets": 5,
+      "sha256": "32b97ba89bdf5ea66edda5cb9ef8cd62648b7418168eb02d4bbfafefc48d15bd",
+      "bytes": 11839755
+    }
+  },
+  "notVerified": [
+    "daily replacement and launch",
+    "live model output for two new orders",
+    "Microsoft Word layout identity",
+    "Host in-memory module digest",
+    "hardware touch screen",
+    "assistive technology",
+    "separate trace of initial jump to page 3",
+    "console and all network errors",
+    "initial load inside a hidden panel",
+    "all mixed page sizes"
+  ]
+}

@@ -46,13 +46,13 @@ describe('review desk information layout', () => {
     expect(html).toContain('ccp-actions')
   })
 
-  it('renders a selected comment in the same desk as the current finding and decisions', () => {
-    const commentPanel = React.createElement('aside', { 'data-selected-comment': '' }, '批注完整正文')
-    const html = renderToStaticMarkup(React.createElement(ReviewDesk, { ...base, commentPanel, selectedCommentId: 'comment-a' }))
-    expect(html).toContain('data-selected-comment')
-    expect(html).toContain('批注完整正文')
-    expect(html).toContain('data-review-finding="R1"')
-    expect(html.match(/class="ccp-choice"/g)).toHaveLength(4)
+  it('locks all decision edits and offers a way back while reading an unrelated note', () => {
+    const html = renderToStaticMarkup(React.createElement(ReviewDesk, { ...base, readingComment: true }))
+    expect(html).toContain('data-review-decision-target="R1"')
+    expect(html.match(/class="ccp-choice"[^>]*disabled/g)).toHaveLength(4)
+    expect(html).toMatch(/<textarea[^>]*disabled/)
+    expect(html).toMatch(/<select[^>]*disabled/)
+    expect(html).toContain('ccp-comment-return')
   })
 
   it('opens secondary tools without confusing them with the current finding', () => {

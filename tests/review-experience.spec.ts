@@ -75,6 +75,14 @@ describe('review experience candidates', () => {
     expect(rule).toMatchObject({ binding: { clientId: session.reviewContext!.client!.id, partyRole: '甲方' },
       decisionSource: { findingId: 'R001', contractName: '合成第一单', findingTitle: '验收标准', generation: 1 } })
     expect(listReviewRules(directory)).toHaveLength(1)
+    const ref = { id: rule.id, revision: rule.revision }
+    const original = await rpc('review-rule-source', ref)
+    expect(original).toMatchObject({ ok: true, value: {
+      findingId: 'R001', risk: '验收标准', contractName: '合成第一单', decidedAt: rule.decisionSource!.decisionAt,
+    } })
+    if (original.ok) expect(Object.keys(original.value as object).sort()).toEqual(
+      ['clause', 'contractName', 'decidedAt', 'disposition', 'findingId', 'risk'])
+    expect(await rpc('review-rule-source', { ...ref, revision: ref.revision + 1 })).toMatchObject({ ok: false })
     const base = { contractType: 'sale', industry: '', clientId: session.reviewContext!.client!.id,
       materials: [], rules: [{ id: rule!.id, revision: rule!.revision }] }
     expect(snapshotReviewContext(directory, base, '合成客户', '甲方').rules).toHaveLength(1)
@@ -82,6 +90,26 @@ describe('review experience candidates', () => {
     const other = createReviewClient(directory, { name: '合成客户', background: '' })
     expect(() => snapshotReviewContext(directory, { ...base, clientId: other.id }, '合成客户', '甲方')).toThrow()
     expect((await candidates(new SessionStore(directory).get(session.id)!))[0]?.status).toBe('saved')
+    // A stale in-memory store must never make a changed or deleted source look current.
+    const persisted = new SessionStore(directory)
+    const originalCase = persisted.readSnapshot(session.id)!
+    const current = originalCase.planReview!
+    const decision = current.decisions.R001
+    const variants = [
+      { intake: { ...originalCase.intake!, partyRole: '乙方' } },
+      { reviewContext: { ...originalCase.reviewContext!, client: other } },
+      { reviewContext: { ...originalCase.reviewContext!, contractType: 'other' as const } },
+      { planReview: { ...current, approvedPlanHash: 'f'.repeat(64) } },
+      { planReview: { ...current, decisions: { R001: { ...decision, decidedAt: '2026-01-01' } } } },
+    ]
+    for (const change of variants) {
+      persisted.save({ ...originalCase, ...change })
+      expect(await rpc('review-rule-source', ref)).toMatchObject({ ok: false })
+    }
+    persisted.save(originalCase)
+    expect(await rpc('review-rule-source', ref)).toMatchObject({ ok: true })
+    persisted.remove(session.id, persisted.get(session.id)!.updatedAt)
+    expect(await rpc('review-rule-source', ref)).toMatchObject({ ok: false })
   })
 
   it('rejects forged and stale targets, and never proposes a blank or explicit case-only note', async () => {

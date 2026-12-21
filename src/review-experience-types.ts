@@ -1,4 +1,15 @@
 import type { ReviewRule } from './review-context-types.ts'
+import type { FindingDisposition } from './session-types.ts'
+
+/** Minimal, version-checked source for a confirmed knowledge entry. */
+export type ReviewRuleDecision = {
+  readonly contractName: string
+  readonly findingId: string
+  readonly clause?: string
+  readonly risk?: string
+  readonly disposition: Exclude<FindingDisposition, 'omit'>
+  readonly decidedAt: string
+}
 
 export type ReviewExperienceCandidate = {
   readonly id: string

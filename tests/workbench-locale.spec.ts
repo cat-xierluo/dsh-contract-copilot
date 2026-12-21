@@ -85,7 +85,6 @@ describe('workbench locale 字典', () => {
       { key: 'decision.omitSummary', params: { omit: 1, commentOnly: 2, reportOnly: 0, severity: 1 }, zh: '正式意见书将按以上决定整理：排除 1 项，仅批注 2 项，仅意见书 0 项，调整等级 1 项。签署结论留待审查人确认。', en: 'The final opinion will follow these decisions: 1 omitted, 2 comment only, 0 report only, 1 re-graded. The reviewer will confirm the signing conclusion.' },
       { key: 'decision.setAllConfirm', params: { count: 3 }, zh: '将把 3 项已修改的处理方式、等级或备注恢复为「按建议处理」。', en: 'Reset 3 items with edited disposition, severity, or notes to "apply as suggested"?' },
       { key: 'guide.step', params: { step: 2, name: '候审双稿' }, zh: '第 2 步 · 候审双稿', en: 'Step 2 · 候审双稿' },
-      { key: 'pages.of', params: { page: 3, total: 5 }, zh: '第 3 / 5 页', en: 'Page 3 of 5' },
       { key: 'engine.findCount', params: { current: 2, total: 5 }, zh: '第 2 处，共 5 段', en: 'Match 2 of 5 paragraphs' },
       { key: 'engine.commentMark', params: { index: 3 }, zh: '批注 3', en: 'Comment 3' },
       { key: 'decision.omissions', params: { count: 2 }, zh: '将排除 2 项风险', en: '2 risks will be omitted' },

@@ -3,7 +3,7 @@
 import { createDocumentReader } from '#dsh-ui-kit/documentReader.mjs'
 import { Splitter } from '#dsh-ui-kit/Splitter.mjs'
 import { createNarrowWatch } from '#dsh-ui-kit/narrowPane.mjs'
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ListSyncGate, SessionViewCache } from './list-sync.ts'
 import type { SidebarFooterActionOwnerProps, SidebarPanelIconOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { planGeneration, type AutomationStatus, type FindingDecision, type FindingDisposition, type ReviewRoundSource, type SessionState } from '../session-types.ts'
@@ -19,8 +19,9 @@ import { CONTRACT_TYPES, isClientPartyRole, type ContractType, type FindingEvide
 import { ContractCopilotClient, WorkbenchRpcError } from './api.ts'
 import { FindingFollowupCard, FindingSources, RememberDecision, type FollowupDraft } from './ReviewFindingContext.tsx'
 import { ReviewDesk, ReviewIndex, ReviewPicker, pendingLabel, globalLabel, unavailableLabel, focusLabel, documentPreviewLabel } from './ReviewDesk.tsx'
-import { clauseText, linkedCommentFindingAtClause, matchClause, type EngineTarget } from './review-location.ts'
-import { GUTTER_MIN_WIDTH, WordEnginePane } from './WordEnginePane.tsx'
+import { finalDocumentFindings, type EngineTarget } from './review-location.ts'
+import { WordEnginePane, type WordZoom } from './WordEnginePane.tsx'
+import { ReviewComments } from './ReviewComments.tsx'
 import { ReviewExperiencePanel } from './ReviewExperiencePanel.tsx'
 import { EMPTY_CONTEXT, FrozenReviewContext, ReviewContextForm, type ContextDraft } from './ReviewContextForm.tsx'
 import { ReviewRuleLibrary } from './ReviewRuleLibrary.tsx'
@@ -94,7 +95,7 @@ function ReviewSetup({ fields, change, confirm, busy, sourceReady, summary, cont
   busy: boolean
   /** The source document must be readable before settings can be confirmed. */
   sourceReady: boolean
-  /** Narrow layouts cannot show the first-read excerpt beside the form. */
+  /** Keep intake facts together with the choices they inform. */
   summary?: React.ReactNode
   context: ContextDraft
   contextChange: (value: ContextDraft) => void
@@ -105,9 +106,9 @@ function ReviewSetup({ fields, change, confirm, busy, sourceReady, summary, cont
   client: ContractCopilotClient
 }): React.JSX.Element {
   const needsClient = fields.partyRole === '其他' && !context.clientId
-  const missingLabels = requiredSetup
+  const missingFields = requiredSetup
     .filter(field => !fields[field]?.trim() || (setupChoices[field] !== undefined && !setupChoices[field]!.includes(fields[field]!)))
-    .map(field => label(`setup.${field}`))
+  const missingLabels = missingFields.map(field => label(`setup.${field}`))
   if (!context.contractType) missingLabels.unshift(contextCopy.contractTypeName)
   if (needsClient && !fields.clientName?.trim()) missingLabels.push(label('setup.clientName'))
   const renderField = (field: SetupField): React.JSX.Element => {
@@ -121,30 +122,39 @@ function ReviewSetup({ fields, change, confirm, busy, sourceReady, summary, cont
       </select> : field === 'priority' ? <textarea className="ccp-field" style={S.input} name={field} rows={3} maxLength={1000} value={fields[field] ?? ''} onChange={e => change(field, e.target.value)} /> : <input className="ccp-field" style={S.input} name={field} required={required} value={fields[field] ?? ''} onChange={e => change(field, e.target.value)} />}
     </label>
   }
-  const complete = requiredSetup.every(field => fields[field]?.trim() && (!setupChoices[field] || setupChoices[field]?.includes(fields[field])))
-    && (!needsClient || Boolean(fields.clientName?.trim()))
-  return <form style={S.card} onSubmit={e => { e.preventDefault(); if (!busy && complete && contextValid && sourceReady) confirm() }}>
+  const complete = !missingLabels.length
+  const firstMissing = !context.contractType ? 'contractType' : missingFields[0] ?? 'clientName'
+  return <form className="ccp-setup" style={S.card} onSubmit={e => { e.preventDefault(); if (!busy && complete && contextValid && sourceReady) confirm() }}>
     <h3>{label('setup.title')}</h3>
     {summary}
     <label style={{ display: 'block', ...S.field }}>{contextCopy.contractType}
-      <select style={S.input} required value={context.contractType}
+      <select name="contractType" style={S.input} required value={context.contractType}
         onChange={event => contextChange({ ...context, contractType: event.target.value as ContractType | '' })}>
         <option value="">{contextCopy.choose}</option>
         {CONTRACT_TYPES.map(type => <option key={type} value={type}>{contextCopy.contracts[type]}</option>)}
       </select>
     </label>
-    {renderField('partyRole')}
-    {renderField('reviewPurpose')}
+    <div className="ccp-required-fields">
+      {renderField('partyRole')}
+      {renderField('reviewPurpose')}
+      {renderField('reviewIntensity')}
+      {renderField('reviewerAuthor')}
+      {renderField('reviewerOrganization')}
+    </div>
     <ReviewContextForm client={client} value={context} change={contextChange} clientName={fields.clientName ?? ''}
       clientNameField={renderField('clientName')} reviewFocus={renderField('priority')} partyRole={fields.partyRole ?? ''} busy={busy} reportValid={setContextValid} openKnowledge={openKnowledge} rulesRevision={rulesRevision} styles={S} />
-    {renderField('reviewIntensity')}
-    {renderField('reviewerAuthor')}
-    {renderField('reviewerOrganization')}
     <details style={S.field}><summary>{label('setup.optional')}</summary>{optionalSetup.filter(field => field !== 'clientName' && field !== 'priority').map(renderField)}</details>
-    <div id="ccp-setup-help" role="status" style={{ ...S.muted, minHeight: 16 }}>
-      {!sourceReady ? label('setup.sourcePending') : missingLabels.length > 0 ? label('setup.missing', { fields: missingLabels.join('、') }) : !contextValid ? contextCopy.contextInvalid : null}
+    <div className="ccp-setup-submit">
+      <div id="ccp-setup-help" role="status" style={S.muted}>
+        {!sourceReady ? label('setup.sourcePending') : !complete
+          ? <button type="button" className="ccp-sub" onClick={event => {
+              const input = event.currentTarget.form?.elements.namedItem(firstMissing)
+              if (input instanceof HTMLElement) { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }) }
+            }}>{label('setup.missing', { fields: missingLabels.join('、') })} ↗</button>
+          : !contextValid ? contextCopy.contextInvalid : null}
+      </div>
+      <button className="ccp-btn" style={S.btn} type="submit" disabled={busy || !complete || !contextValid || !sourceReady} aria-describedby="ccp-setup-help">{label('setup.confirm')}</button>
     </div>
-    <button className="ccp-btn" style={S.btn} type="submit" disabled={busy || !complete || !contextValid || !sourceReady} aria-describedby="ccp-setup-help">{label('setup.confirm')}</button>
   </form>
 }
 
@@ -166,8 +176,14 @@ const CASE_TONES: Record<SessionState, string> = {
   rejected: 'danger', failed: 'danger', delivered: 'success',
 }
 
-function CaseStatus({ state }: { readonly state: SessionState }): React.JSX.Element {
-  return <span className="ccp-tone" data-tone={CASE_TONES[state]}>{label(STATE_KEYS[state])}</span>
+const stageLabels: Partial<Record<GuideStage, MessageKey>> = {
+  setup: 'list.setupPending', review: 'list.reviewPending', analyzing: 'automation.running-analysis',
+  drafting: 'list.generatingDraft', 'delivery-ready': 'list.approved', delivering: 'list.inDelivery',
+  'draft-failed': 'list.draftFailed', 'delivery-failed': 'list.retryDelivery', 'analysis-failed': 'list.analysisFailed',
+}
+function CaseStatus({ state, stage }: { readonly state: SessionState; readonly stage?: GuideStage }): React.JSX.Element {
+  const tone = stage?.endsWith('-failed') ? 'danger' : CASE_TONES[state]
+  return <span className="ccp-tone" data-tone={tone}>{label((stage && stageLabels[stage]) ?? STATE_KEYS[state])}</span>
 }
 
 const TOOL_KEYS: Record<string, MessageKey> = {
@@ -249,11 +265,11 @@ export const S = {
   panel: { background: token('--dsw-alias-bg-layer-2', '#fff'), color: token('--dsw-alias-label-primary', '#1d1d1b'), border: `1px solid ${token('--dsw-alias-border-inverted', '#e5e3dd')}`, borderRadius: 12, width: 'min(1400px, 97vw)', height: 'min(860px, 94vh)', display: 'flex', flexDirection: 'column', boxShadow: token('--dsw-shadow-lv3', '0 16px 56px rgba(0,0,0,0.28)'), overflow: 'hidden', outline: 'none' },
   head: { display: 'flex', flexShrink: 0, gap: '4px 14px', alignItems: 'center', padding: '10px 14px', borderBottom: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}` },
   title: { flex: '1 1 166px', minWidth: 0, fontWeight: 660, color: token('--dsw-alias-label-primary', '#1d1d1b'), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-  close: { border: 0, background: 'transparent', fontSize: 18, cursor: 'pointer', color: token('--dsw-alias-label-secondary', '#777') },
+  close: { border: 0, fontSize: 18, cursor: 'pointer', color: token('--dsw-alias-label-secondary', '#777') },
   body: { display: 'flex', flex: 1, minHeight: 0, minWidth: 0 },
   bodyNarrow: { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 },
   tabList: { flexShrink: 0, borderBottom: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}` },
-  list: { boxSizing: 'border-box', minWidth: 0, overflow: 'auto', padding: 12 },
+  list: { boxSizing: 'border-box', minWidth: 0, overflow: 'auto', padding: '0 12px 12px' },
   doc: { display: 'flex', flex: '1 1 0', overflow: 'hidden', minWidth: 0, padding: '8px 10px',
     background: `color-mix(in srgb, ${token('--dsw-alias-label-primary', '#1d1d1b')} 4%, ${token('--dsw-alias-bg-layer-1', '#faf9f6')})` },
   // Paper canvas exception (see PAPER_COLOR_STYLE_KEYS): print-like page stays light in both themes.
@@ -262,7 +278,7 @@ export const S = {
   side: { borderLeft: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}` },
   narrowPanel: { flex: 1, minHeight: 0, minWidth: 0, overflow: 'auto', padding: 14 },
   reviewFooter: { flexShrink: 0, maxHeight: '45%', overflow: 'auto', padding: '9px 12px 11px', borderTop: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, background: token('--dsw-alias-bg-layer-2', '#fff'), overflowWrap: 'anywhere' },
-  row: { width: '100%', minWidth: 0, padding: '8px 40px 8px 9px', borderRadius: 9, cursor: 'pointer', textAlign: 'start', color: 'inherit', background: 'transparent' },
+  row: { width: '100%', minWidth: 0, padding: '8px 40px 8px 9px', borderRadius: 9, cursor: 'pointer', textAlign: 'start' },
   pill: { display: 'inline-block', padding: '2px 10px', borderRadius: 10, fontSize: 12, background: token('--dsw-alias-interactive-bg-hover', '#eef2fb'), color: token('--dsw-alias-state-business-primary', '#2f5aae') },
   card: { border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 10, padding: '10px 11px', marginBottom: 8, fontSize: 13 },
   intakeCard: { border: `1px solid ${token('--dsw-alias-state-warn-primary', '#f0e0a0')}`, borderRadius: 7, padding: '10px 12px', marginBottom: 12, fontSize: 13, background: token('--dsw-alias-state-warn-secondary', '#fffbf0') },
@@ -275,7 +291,7 @@ export const S = {
   btn: { background: token('--dsw-alias-button-primary-fill', '#20262e'), color: token('--dsw-alias-label-primary-inverted', '#fff'), border: 0, borderRadius: 8, padding: '7px 12px', fontSize: 13, lineHeight: '18px', fontWeight: 600, cursor: 'pointer' },
   secondaryBtn: { background: 'transparent', color: token('--dsw-alias-label-primary', '#1d1d1b'), border: `1px solid ${token('--dsw-alias-border-l2', '#d9d6cf')}`, borderRadius: 8, padding: '6px 9px', fontSize: 12, lineHeight: '18px', cursor: 'pointer' },
   muted: { color: token('--dsw-alias-label-secondary', '#7b7975'), fontSize: 12 },
-  linkBtn: { border: 0, borderRadius: 7, background: 'transparent', padding: '5px 7px', fontSize: 12, lineHeight: '18px', cursor: 'pointer', textDecoration: 'none' },
+  linkBtn: { border: 0, borderRadius: 7, padding: '5px 7px', fontSize: 12, lineHeight: '18px', cursor: 'pointer', textDecoration: 'none' },
   successNote: { color: token('--dsw-alias-state-success-primary', '#2f7449'), fontSize: 12 },
   commentBlock: { fontSize: 12, marginBottom: 8, paddingLeft: 6, borderLeft: `2px solid ${token('--dsw-alias-border-l3', '#c9d4ec')}` },
 } satisfies Record<string, React.CSSProperties>
@@ -807,16 +823,16 @@ export const NARROW_TABS = [
 export type WorkbenchPane = typeof NARROW_TABS[number]['id']
 
 export const NARROW_BREAKPOINT_PX = 840
-export const RECORD_DOCK_BREAKPOINT_PX = 1280
+export const RECORD_DOCK_BREAKPOINT_PX = 1099
 export const RECORD_WIDTH_DEFAULT = 230
 export const RECORD_WIDTH_MIN = 180
 export const RECORD_WIDTH_MAX = 300
 export const OPERATIONS_WIDTH_DEFAULT = 360
 export const OPERATIONS_WIDTH_MIN = 280
 export const OPERATIONS_WIDTH_MAX = 480
-// Document padding, two separators, the review border and one pixel of layout
-// rounding separate the outer pane from the engine's comment-margin width.
-export const DOCUMENT_WIDTH_MIN = GUTTER_MIN_WIDTH + 24
+// Reserve room for the sheet, its markers and document padding.
+export const DOCUMENT_WIDTH_MIN = 624
+const COMPACT_DOCUMENT_MIN = 510
 export const RIGHT_SPLITTER_MIRROR = 1000
 const RECORD_WIDTH_KEY = 'contract-copilot.record-width.v1'
 const OPERATIONS_WIDTH_KEY = 'contract-copilot.operations-width.v1'
@@ -842,26 +858,17 @@ export function operationsWidthFromSplitter(value: number): number {
   return RIGHT_SPLITTER_MIRROR - value
 }
 
-/** Clamp both side panes against the same live container budget. The record
- * clamp runs first, then the review limit is recomputed so neither side can
- * consume the paper's comment margin. */
+/** In a short desktop layout prefer all three panes. Keep a readable minimum for the paper. */
 export function paneWidthBudget(workbenchWidth: number, recordWidth: number, operationsWidth: number,
   recordsDocked: boolean): { readonly recordMax: number; readonly operationsMax: number;
     readonly visibleRecordWidth: number; readonly visibleOperationsWidth: number } {
-  const initialOperationsMax = workbenchWidth
-    ? Math.max(OPERATIONS_WIDTH_MIN, Math.min(OPERATIONS_WIDTH_MAX,
-      workbenchWidth - (recordsDocked ? recordWidth : 0) - DOCUMENT_WIDTH_MIN))
-    : OPERATIONS_WIDTH_MAX
-  const initialOperationsWidth = Math.min(operationsWidth, initialOperationsMax)
-  const recordMax = workbenchWidth
-    ? Math.max(RECORD_WIDTH_MIN, Math.min(RECORD_WIDTH_MAX,
-      workbenchWidth - initialOperationsWidth - DOCUMENT_WIDTH_MIN))
-    : RECORD_WIDTH_MAX
+  const width = workbenchWidth || Number.MAX_SAFE_INTEGER
+  const paperMin = recordsDocked && width < 1200 ? COMPACT_DOCUMENT_MIN : DOCUMENT_WIDTH_MIN
+  const available = Math.floor(width - paperMin)
+  const recordMax = Math.max(RECORD_WIDTH_MIN, Math.min(RECORD_WIDTH_MAX, available - OPERATIONS_WIDTH_MIN))
   const visibleRecordWidth = Math.min(recordWidth, recordMax)
-  const operationsMax = workbenchWidth
-    ? Math.max(OPERATIONS_WIDTH_MIN, Math.min(OPERATIONS_WIDTH_MAX,
-      workbenchWidth - (recordsDocked ? visibleRecordWidth : 0) - DOCUMENT_WIDTH_MIN))
-    : OPERATIONS_WIDTH_MAX
+  const operationsMax = Math.max(OPERATIONS_WIDTH_MIN, Math.min(OPERATIONS_WIDTH_MAX,
+    available - (recordsDocked ? visibleRecordWidth : 0)))
   return { recordMax, operationsMax, visibleRecordWidth,
     visibleOperationsWidth: Math.min(operationsWidth, operationsMax) }
 }
@@ -1128,6 +1135,8 @@ function FindingDetail(props: {
   readonly busy: boolean
   readonly setDrafts: React.Dispatch<React.SetStateAction<DecisionDrafts>>
   readonly onLocate: (id: string, text: string) => void
+  readonly onLocateFinal?: (id: string) => void
+  readonly activeFinalId?: string
   readonly sources?: FindingEvidence
   readonly suggestedQuestion?: string
   readonly savedFollowup?: FindingFollowupEntry
@@ -1144,24 +1153,34 @@ function FindingDetail(props: {
   const plan = session.planReview
   const draft = props.draft
   const existing = props.existing
-  const targetText = findingText(finding, 'target_text')
+  const targetText = findingText(finding, 'target_text') ?? findingText(finding, 'search')
   const suggestionText = findingText(finding, 'replacement_text') ?? findingText(finding, 'recommended_text')
     ?? findingText(finding, 'suggestion') ?? findingText(finding, 'fix')
   const legalBasis = findingText(finding, 'legal_basis')
   const generation = plan ? planGeneration(plan) : 0
   const followupKey = JSON.stringify([session.id, plan?.sourcePlanHash, generation, id])
   const severity = draft.severity || findingText(finding, 'severity') || '?'
+  const finalMark = props.onLocateFinal && existing && existing.disposition !== 'omit' && existing.disposition !== 'report-only'
+    && finding.action !== 'report-only' && !props.sources?.documentLevel
   const dispositionKey = DISPOSITION_KEYS.find(([value]) => value === draft.disposition)?.[1]
   return (
     <div ref={props.cardRef} tabIndex={props.tabIndex} className="ccp-finding-card"
-      id={`ccp-finding-${id}`} data-review-finding={id} data-inspected={props.inspected}>
+      id={`ccp-finding-${id}`} data-review-finding={id} data-inspected={props.inspected || props.activeFinalId === id}>
       <div className="ccp-finding-head">
-        {targetText?.trim() ? <button type="button" className="ccp-clause-link"
+        {props.onLocateFinal ? <strong>{findingText(finding, 'clause') ?? id} · {findingTitle(finding) ?? label('decision.unnamedRisk')}</strong>
+        : targetText?.trim() ? <button type="button" className="ccp-clause-link"
           title={label('decision.locateSource')} onClick={() => props.onLocate(id, targetText)}>
           {id} · {findingTitle(finding) ?? label('decision.unnamedRisk')}
         </button> : <b>{id} · {findingTitle(finding) ?? label('decision.unnamedRisk')}</b>}
         <span className="ccp-tone" data-tone={severity === 'P0' ? 'danger' : severity === 'P1' ? 'warning' : 'neutral'}>{severity}</span>
       </div>
+      {props.onLocateFinal && <div className="ccp-clause-actions">
+        {finalMark ? <button type="button" className="ccp-sub" data-locate-final={id}
+          onClick={() => props.onLocateFinal?.(id)}>{label('output.finalLocation')} ↗</button>
+          : <span className="ccp-dim">{label('output.finalUnmarked')}</span>}
+        {targetText?.trim() && !props.sources?.documentLevel && <button type="button" className="ccp-clause-link"
+          onClick={() => props.onLocate(id, targetText)}>{label('decision.locateSource')} ↗</button>}
+      </div>}
       {targetText !== undefined ? <div style={{ ...S.muted, marginTop: 5 }}>{label('decision.originalText', { text: targetText })}</div> : null}
       {suggestionText !== undefined ? (
         <div className="ccp-suggestion">{label('decision.suggestion', { text: suggestionText })}</div>
@@ -1240,6 +1259,8 @@ function DecisionPanel(props: {
   readonly setDrafts: React.Dispatch<React.SetStateAction<DecisionDrafts>>
   readonly onApprove: () => void
   readonly onLocate: (id: string, text: string) => void
+  readonly onLocateFinal?: (id: string) => void
+  readonly activeFinalId?: string
   readonly inspectedFindingId?: string
   readonly onFollowupReview: (result: FollowupReviewResult) => void
   readonly expandedFollowup?: string
@@ -1262,6 +1283,9 @@ function DecisionPanel(props: {
     card.scrollIntoView({ block: 'nearest' })
     card.focus({ preventScroll: true })
   }, [returnTarget])
+  useEffect(() => {
+    if (props.activeFinalId && !returnTarget) returnCard.current?.scrollIntoView({ block: 'nearest' })
+  }, [props.activeFinalId, returnTarget])
   const approved = plan?.status === 'approved'
   const requests = decisionRequests(props.detail.findings, props.drafts)
   const hasEdit = (finding: Record<string, unknown>, index: number): boolean => {
@@ -1307,14 +1331,14 @@ function DecisionPanel(props: {
         const existing = session.planReview?.decisions[id]
         return <FindingDetail key={id} client={props.client} session={session} finding={finding} index={index} id={id}
           draft={props.drafts[id] ?? existing ?? {}} existing={existing} approved={Boolean(approved)} busy={props.busy}
-          setDrafts={props.setDrafts} onLocate={props.onLocate}
+          setDrafts={props.setDrafts} onLocate={props.onLocate} onLocateFinal={props.onLocateFinal} activeFinalId={props.activeFinalId}
           sources={props.detail.findingEvidence && Object.hasOwn(props.detail.findingEvidence, id) ? props.detail.findingEvidence[id] : undefined}
           suggestedQuestion={props.detail.suggestedQuestions && Object.hasOwn(props.detail.suggestedQuestions, id) ? props.detail.suggestedQuestions[id] : undefined}
           savedFollowup={props.detail.findingFollowups?.find(entry => entry.findingId === id)}
           expandedFollowup={props.expandedFollowup} toggleFollowup={props.toggleFollowup} onFollowupReview={props.onFollowupReview}
           followups={props.followups}
-          cardRef={returnTarget?.findingId === id ? returnCard : undefined}
-          tabIndex={returnTarget?.findingId === id ? -1 : undefined}
+          cardRef={(returnTarget?.findingId ?? props.activeFinalId) === id ? returnCard : undefined}
+          tabIndex={(returnTarget?.findingId ?? props.activeFinalId) === id ? -1 : undefined}
           inspected={props.inspectedFindingId === id} showRemember />
       })}
       {!approved && summaryWillChange ? <p style={{ ...S.muted, marginTop: 8 }}>{label('decision.omitSummary', counts)}</p> : null}
@@ -1371,12 +1395,14 @@ function RecordList(props: {
   const seen = new Set<string>()
   const ambiguous = new Set<string>()
   for (const row of props.rows) {
-    const short = recordShortId(row.id)
-    if (seen.has(short)) ambiguous.add(short)
-    seen.add(short)
+    if (seen.has(row.contractName)) ambiguous.add(row.contractName)
+    seen.add(row.contractName)
   }
   return <>{props.rows.map(row => {
     const short = recordShortId(row.id)
+    const repeated = ambiguous.has(row.contractName)
+    const sameShortId = repeated && props.rows.some(other => other.id !== row.id && other.contractName === row.contractName
+      && recordShortId(other.id) === short)
     const running = row.automationStatus === 'running-analysis' || row.automationStatus === 'running-delivery' || row.state === 'applying'
     return <div key={row.id} data-record-id={row.id} style={{ position: 'relative', marginBottom: 4 }} onContextMenu={event => {
       event.preventDefault()
@@ -1385,15 +1411,14 @@ function RecordList(props: {
     }}>
       <button type="button" className="ccp-record-row" aria-pressed={!props.deleted && row.id === props.selected} style={S.row}
         onClick={() => { if (!props.deleted) props.select(row.id) }}>
-        <span className="ccp-file-mark" aria-hidden="true" />
         <span style={{ minWidth: 0 }}>
           <span className="ccp-record-name" title={`${row.contractName} · ${row.id}`}>{row.contractName}{row.supplementalReview ? ` · ${contextCopy.supplementalRound}` : ''}</span>
-          <span className="ccp-record-meta"><CaseStatus state={row.state} />
-            {row.clientName ? <span>{row.clientName}{row.partyRole ? ` · ${row.partyRole}` : ''}</span> : null}
-            <time dateTime={row.updatedAt} style={S.muted}>{recordTime(row.updatedAt)}</time>
-            <span className="ccp-record-identity" style={{ overflowWrap: 'anywhere' }}>
-              {label('list.recordKey', { id: ambiguous.has(short) ? row.id : short })}
-            </span>
+          {row.clientName && <span className="ccp-record-client" title={row.clientName}>{row.clientName}{row.partyRole ? ` · ${row.partyRole}` : ''}</span>}
+          <span className="ccp-record-meta"><CaseStatus state={row.state} stage={row.reviewStage} />
+            <time dateTime={row.updatedAt} title={recordTime(row.updatedAt)}>{recordTime(row.updatedAt, true)}</time>
+            {repeated && <span className="ccp-record-identity" style={{ overflowWrap: 'anywhere' }}>
+              {label('list.recordKey', { id: sameShortId ? row.id : short })}
+            </span>}
           </span>
         </span>
       </button>
@@ -1409,16 +1434,7 @@ function RecordList(props: {
   })}</>
 }
 
-/** 选中批注在 Word 版式里对应的页：按批注覆盖的原文定位，定位不到时只留在原页。 */
-function commentPageLocation(doc: DocumentView | undefined, selectedCommentId: string | undefined): { key: string; quote?: string } | undefined {
-  const comment = doc?.comments.find(item => item.id === selectedCommentId)
-  if (comment === undefined) return undefined
-  return {
-    key: `comment:${comment.id}`,
-    quote: comment.anchor.status === 'exact' ? comment.anchor.quote : undefined,
-  }
-}
-
+type ResultMode = 'files' | 'reviewed' | 'experience'
 
 function Workbench({ client, onClose, presentation = 'dialog' }: { readonly client: ContractCopilotClient; readonly onClose: () => void; readonly presentation?: 'dialog' | 'page' }): React.JSX.Element {
   const isPage = presentation === 'page'
@@ -1457,7 +1473,10 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const lastDocumentPosition = useRef<{ key: string; top: number }>()
   const returnDocumentPosition = useRef<{ key: string; top: number }>()
   const documentScroll = useRef<HTMLDivElement | null>(null)
-  const [fitDocumentWidth, setFitDocumentWidth] = useState(true)
+  const [zoom, setZoom] = useState<WordZoom>('auto')
+  const [resultMode, setResultMode] = useState<ResultMode>('files')
+  const [experienceCount, setExperienceCount] = useState<{ key: string; count?: number }>()
+  const [finalLocation, setFinalLocation] = useState<{ key: string; id: string }>()
   const [findingLocation, setFindingLocation] = useState<{ sessionId: string; planHash: string; generation: number; findingId: string; text: string }>()
   const [reviewCursor, setReviewCursor] = useState<{ plan: string; id: string; seq: number }>()
   const [pendingPlan, setPendingPlan] = useState<string>()
@@ -1467,12 +1486,15 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     readonly documentKey: string
     readonly commentsOpen: boolean
     readonly reviewToolsOpen: boolean
-    readonly commentRelation: 'current' | 'reading'
+    readonly commentRelation: 'current' | 'reading' | 'pending'
     readonly selectedCommentId?: string
     readonly expandedFollowup?: string
     readonly narrowPane: WorkbenchPane
     readonly sourceInspectionKey?: string
-    readonly fitDocumentWidth: boolean
+    readonly zoom: WordZoom
+    readonly resultMode: ResultMode
+    readonly inspection?: typeof findingLocation
+    readonly finalLocation?: typeof finalLocation
     readonly documentTop?: number
     readonly returnPosition?: { readonly key: string; readonly top: number }
     readonly answers: Record<string, string>
@@ -1522,20 +1544,16 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const [listQuery, setListQuery] = useState('')
   const [commentsOpen, setCommentsOpen] = useState(false)
   const [reviewToolsOpen, setReviewToolsOpen] = useState(false)
-  const [commentRelation, setCommentRelation] = useState<'current' | 'reading'>('reading')
+  const [commentRelation, setCommentRelation] = useState<'current' | 'reading' | 'pending'>('reading')
   const [engineCommentIntent, setEngineCommentIntent] = useState(false)
   const [expandedFollowup, setExpandedFollowup] = useState<string>()
-  const [openReviewRecordKey, setOpenReviewRecordKey] = useState<string>()
   const [returnTarget, setReturnTarget] = useState<ReturnFinding>()
-  const [navigationRequest, setNavigationRequest] = useState<{ comment: DocComment; seq: number } | undefined>(undefined)
-  const navigationSeq = useRef(0)
-  // Reverse navigation state (document → sidebar): which entry is selected and
-  // how many times a marker hit demanded focus (re-clicks must re-focus).
+  const commentToggle = useRef<HTMLButtonElement>(null)
   const [selectedCommentId, setSelectedCommentId] = useState<string | undefined>(undefined)
+  const [relatedNote, setRelatedNote] = useState<{ key: string; id: string }>()
   const [locateSeq, setLocateSeq] = useState(0)
-  const [engineGutter, setEngineGutter] = useState(false)
+  const [noteOrder, setNoteOrder] = useState<{ key: string; ids: string[] }>()
   const [commentFocusSeq, setCommentFocusSeq] = useState(0)
-  const commentButtonRefs = useRef<CommentButtonRegistry>(new Map())
   const panelRef = useRef<HTMLDivElement | null>(null)
   // Latest selected id for the list/snapshot callbacks (registered once per
   // client): first-session adoption must not override an existing selection.
@@ -1559,7 +1577,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
       sessionViews.current.save(previousId, session && decisionPlanKey(session), {
         findingId: active?.id, documentKey: currentDocumentKey,
         commentsOpen, reviewToolsOpen, commentRelation, selectedCommentId, expandedFollowup, narrowPane,
-        sourceInspectionKey, fitDocumentWidth,
+        sourceInspectionKey, zoom, resultMode, inspection: findingLocation, finalLocation,
         documentTop: scroller?.clientHeight ? scroller.scrollTop
           : lastDocumentPosition.current?.key === readingPositionKey ? lastDocumentPosition.current.top : undefined,
         returnPosition: returnDocumentPosition.current,
@@ -1574,7 +1592,10 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setSourceInspectionKey(undefined)
     lastDocumentPosition.current = undefined
     setEngineCommentIntent(false)
-    setFitDocumentWidth(true)
+    setZoom('auto')
+    setRelatedNote(undefined)
+    setResultMode('files')
+    setFinalLocation(undefined)
     returnDocumentPosition.current = undefined
     setNotice(undefined)
     setRecheckPath('')
@@ -1591,7 +1612,6 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setCommentRelation('reading')
     setRestoredReading(undefined)
     const reset = sessionNavigationReset()
-    setNavigationRequest(reset.navigationRequest)
     setFindingLocation(undefined)
     setReviewCursor(undefined)
     setPendingPlan(undefined)
@@ -1600,7 +1620,6 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setReturnTarget(undefined)
     setSelectedCommentId(reset.selectedCommentId)
     setCommentFocusSeq(reset.commentFocusSeq)
-    commentButtonRefs.current.clear()
   }
 
   /** List/snapshot refresh: adopt the first session only while nothing is selected. */
@@ -1658,8 +1677,11 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     if (root === null) return
     const update = (): void => {
       const width = root.getBoundingClientRect().width
+      if (!width) return
       setWorkbenchWidth(width)
-      setLayout(workbenchTier(width))
+      const tier = workbenchTier(width)
+      setLayout(tier)
+      if (tier === 'dock') setRecordsOpen(false)
     }
     const watches = [NARROW_BREAKPOINT_PX, RECORD_DOCK_BREAKPOINT_PX].map(threshold =>
       createNarrowWatch({ element: root, threshold, win: window }))
@@ -1880,8 +1902,9 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     let alive = true
     setDocumentLoading(true)
     setDocumentError(undefined)
-    setNavigationRequest(undefined)
     setSelectedCommentId(undefined)
+    setEngineCommentIntent(false)
+    setCommentRelation('reading')
     setCommentFocusSeq(0)
     void client.document(selected, controller.signal, sourceView).then(next => {
       if (!alive || epoch !== selectionEpoch.current || selectedRef.current !== selected) return
@@ -1913,14 +1936,6 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setSourceInspectionKey(undefined)
     setNarrowPane('document')
     focusDocumentAfterChange.current = true
-  }
-
-  const restoreDocumentPosition = (): void => {
-    const position = returnDocumentPosition.current
-    const scroller = documentScroll.current
-    if (!position || sourceView || !scroller?.clientHeight) return
-    returnDocumentPosition.current = undefined
-    if (position.key === currentDocumentKey) scroller.scrollTop = position.top
   }
 
   const removeRecord = async (target: SessionBrief): Promise<void> => {
@@ -1962,15 +1977,6 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
       setNotice(current => current === dispatchNotice.current ? undefined : current)
     }
   }, [detail?.session.automation?.status])
-
-  // Keep focus on the selected comment when it opens beside the document.
-  useEffect(() => {
-    if (!commentsOpen || selectedCommentId === undefined || commentFocusSeq === 0) return
-    if (narrow && narrowPane !== 'document') return
-    const button = commentButtonRefs.current.get(selectedCommentId)
-    button?.scrollIntoView({ block: 'nearest' })
-    button?.focus({ preventScroll: true })
-  }, [selectedCommentId, commentFocusSeq, narrowPane, narrow, commentsOpen])
 
   const missing = detail?.session.intakeMissing ?? []
   const session = detail?.session
@@ -2025,6 +2031,17 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const pendingDeliverables = session?.state === 'plan_ready' && !finalApproved && draftReadable ? draft : undefined
   const finalDeliverables = Boolean(session?.outputs.reviewedDocx && (!preflight || (finalApproved && session.state === 'delivered')))
   const delivered = session?.state === 'delivered'
+  const preApprovalPreview = finalApproved && !delivered && expectedVariant === 'draft'
+  const finalFindings = delivered && finalApproved && detail && doc?.documentSha256
+    && expectedVariant === 'reviewed' && doc.documentSha256 === session.outputs.hashes?.reviewed
+    ? finalDocumentFindings(detail.findings, session.planReview?.decisions ?? {}) : undefined
+  const finalId = finalLocation?.key === currentDocumentKey ? finalLocation.id : undefined
+  const experienceKey = JSON.stringify([planKey, session?.planReview?.approvedPlanHash])
+  const onExperienceCount = React.useCallback((count: number | undefined) => {
+    setExperienceCount({ key: experienceKey, count })
+  }, [experienceKey])
+  const pendingExperience = experienceCount?.key === experienceKey ? experienceCount.count : undefined
+  const finalFinding = finalFindings?.find(item => item.id === finalId)
   const canRetryFinal = finalApproved && !busyAgent && session?.state === 'plan_ready'
   const failedFinal = Boolean(preflight && canRetryFinal && session?.automation?.status === 'failed')
   const stage = detail === undefined ? undefined : guideStage(detail.session)
@@ -2052,12 +2069,12 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setReviewCursor({ plan: planKey, id, seq: ++reviewFocusSeq.current })
     setSourceInspectionKey(undefined)
     setFindingLocation(undefined)
-    setNavigationRequest(undefined)
     setSelectedCommentId(undefined)
     setEngineCommentIntent(false)
     setCommentsOpen(false)
     setReviewToolsOpen(false)
     setCommentRelation('reading')
+    setCommentFocusSeq(0)
     setNarrowPane(pane)
     returnDocumentPosition.current = undefined
     // A fresh pick supersedes the saved reading position: when the document pane is
@@ -2071,6 +2088,11 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const returnToReviewFinding = (id: string): void => {
     if (reviewing) { pick(id); return }
     if (session && displayedPlan) {
+      if (delivered) setResultMode('reviewed')
+      setSelectedCommentId(undefined)
+      setEngineCommentIntent(false)
+      setCommentFocusSeq(0)
+      if (delivered) setFinalLocation({ key: currentDocumentKey, id })
       setReturnTarget({ sessionId: session.id, contractName: session.contractName, findingId: id,
         sourcePlanHash: displayedPlan.sourcePlanHash, generation: planGeneration(displayedPlan) })
     }
@@ -2079,16 +2101,33 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     setCommentsOpen(false)
     setNarrowPane('operations')
   }
-  const anchorKey = JSON.stringify([currentDocumentKey, planKey, active?.id, focusToken])
+  const anchorKey = JSON.stringify([currentDocumentKey, planKey, active?.id ?? finalId, focusToken])
+  const locateFinal = (id: string): void => {
+    setRestoredReading(undefined)
+    setSelectedCommentId(undefined)
+    setEngineCommentIntent(false)
+    setCommentFocusSeq(0)
+    setCommentsOpen(false)
+    setReturnTarget(undefined)
+    setSourceInspectionKey(undefined)
+    setFindingLocation(undefined)
+    setFinalLocation({ key: currentDocumentKey, id })
+    setLocateSeq(value => value + 1)
+    setNarrowPane('document')
+    returnDocumentPosition.current = undefined
+    lastDocumentPosition.current = undefined
+  }
   const selectedComment = doc?.comments.find(comment => comment.id === selectedCommentId)
-  const target: EngineTarget | undefined = sourceQuote ? { kind: 'quote', quote: sourceQuote.text }
-    : engineCommentIntent && selectedComment ? { kind: 'comment', comment: selectedComment }
+  const target: EngineTarget | undefined = engineCommentIntent && selectedComment ? { kind: 'comment', comment: selectedComment }
+    : sourceQuote ? { kind: 'quote', quote: sourceQuote.text }
+    : finalFinding && finalId ? { kind: 'change', id: finalId, finding: finalFinding, documentLevel: false }
     : active && expectedVariant === 'draft' ? {
       kind: 'change', id: active.id, finding: active.finding,
       documentLevel: Boolean(detail?.findingEvidence?.[active.id]?.documentLevel) || active.finding.action === 'report-only',
     } : undefined
   const engineLocation = target && { key: JSON.stringify([documentKey, planKey, target.kind,
     target.kind === 'comment' ? target.comment.id : target.kind === 'quote' ? target.quote : anchorKey, locateSeq]), target }
+  const relatedNoteId = relatedNote && relatedNote.key === engineLocation?.key ? relatedNote.id : undefined
 
   useEffect(() => {
     const cached = pendingSessionView.current
@@ -2120,7 +2159,11 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
       setSourceInspectionKey(currentDocumentKey)
       returnDocumentPosition.current = cached.value.returnPosition
     }
-    setFitDocumentWidth(cached.value.fitDocumentWidth)
+    setZoom(cached.value.zoom)
+    setResultMode(cached.value.resultMode)
+    setFinalLocation(cached.value.finalLocation)
+    if (resumeSource) setFindingLocation(cached.value.inspection)
+    setEngineCommentIntent(!!cached.value.selectedCommentId)
   }, [detail, planKey, queue, currentDocumentKey, selected])
   const acceptedNotice = (signal: AbortSignal, message: string): string => {
     if (!signal.aborted) dispatchNotice.current = message
@@ -2246,7 +2289,12 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   }, 'notice.recheckFailed')
 
   const stats = detail?.session.outputs.stats
-  const comments: DocComment[] = doc?.comments ?? []
+  const comments = React.useMemo(() => {
+    const raw = doc?.comments ?? []
+    if (!noteOrder || noteOrder.key !== documentKey) return raw
+    const ranks = new Map(noteOrder.ids.map((id, index) => [id, index]))
+    return [...raw].sort((a, b) => (ranks.get(a.id) ?? Infinity) - (ranks.get(b.id) ?? Infinity))
+  }, [doc, noteOrder, documentKey])
 
   const selectSession = (id: string): void => {
     listIntent.current += 1
@@ -2254,76 +2302,43 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     activateSession(id)
   }
 
-  /** Comment-list click: read the note without guessing or changing the current risk. */
   const openComment = (comment: DocComment): void => {
     setEngineCommentIntent(true)
-    setNarrowPane(narrow && !engineGutter ? 'operations' : 'document')
+    // Preserve the last verified final clause until a new link is proven.
     setCommentsOpen(true)
+    setCommentFocusSeq(value => value + 1)
     setReviewToolsOpen(false)
-    setCommentRelation('reading')
-    const next = commentOpenUpdate(navigationSeq.current, comment)
-    navigationSeq.current = next.navigationRequest.seq
-    setNavigationRequest(next.navigationRequest)
-    setSelectedCommentId(next.selectedCommentId)
+    setCommentRelation('pending')
+    setSelectedCommentId(comment.id)
     setLocateSeq(value => value + 1)
+    setNarrowPane('operations')
   }
 
   const linkComment = (findingId: string | undefined): void => {
-    if (findingId === undefined || !planKey || !queue.some(row => row.id === findingId)) return
-    setCommentRelation('current')
-    if (cursor?.id !== findingId) setReviewCursor({ plan: planKey, id: findingId, seq: ++reviewFocusSeq.current })
+    if (!findingId || !planKey) { setCommentRelation('reading'); return }
+    if (reviewing && queue.some(row => row.id === findingId)) {
+      setCommentRelation('current')
+      if (cursor?.id !== findingId) setReviewCursor({ plan: planKey, id: findingId, seq: ++reviewFocusSeq.current })
+    } else if (finalFindings?.some(finding => finding.id === findingId)) {
+      setCommentRelation('current')
+      setFinalLocation({ key: currentDocumentKey, id: findingId })
+      setResultMode('reviewed')
+      setReturnTarget(undefined)
+    } else setCommentRelation('reading')
   }
-
-  const linkFromWord = (refId: string, marker: NavNode | null, rendered: 'word' | 'simple'): void => {
-    const comment = doc?.comments.find(item => item.id === refId)
-    const paragraph = marker instanceof Element ? marker.closest<HTMLElement>('p:not(header p,footer p,.docx-comment-popover p)') : null
-    const root = paragraph?.closest(rendered === 'word' ? '.ccp-docx-word' : '.ccp-docx-simple')
-    if (!reviewing || expectedVariant !== 'draft' || !doc || !comment || !paragraph || !root || !detail) return
-    const text = clauseText(paragraph)
-    const paragraphs = [...root.querySelectorAll<HTMLElement>('p:not(header p,footer p,.docx-comment-popover p)')]
-    const linkedId = linkedCommentFindingAtClause(detail.findings, comment, doc.comments, text)
-    const finding = detail.findings.find(item => item.id === linkedId)
-    if (!finding) return
-    const match = matchClause(paragraphs.map(clauseText), finding, false)
-    if (typeof match !== 'number' || paragraphs[match] !== paragraph) return
-    linkComment(linkedId)
-  }
-
-  /** Body marker click: link only a same-draft, same-paragraph, same-text finding. */
-  const handleCommentRefActivated = useCallback((view: 'word' | 'simple', refId: string, target: NavNode | null): void => {
-    if (!doc) return
-    const comment = findDocCommentByRefId(doc.comments, view, refId)
-    if (comment === undefined) return
-    setNavigationRequest(undefined)
-    setSelectedCommentId(comment.id)
-    setCommentFocusSeq(value => value + 1)
-    setCommentsOpen(true)
-    setReviewToolsOpen(false)
-    setNarrowPane('document')
-    const paragraph = target instanceof Element ? target.closest('p[data-review-clause]') as HTMLElement | null : null
-    const linkedId = reviewing && expectedVariant === 'draft' && paragraph
-      ? linkedCommentFindingAtClause(detail?.findings ?? [], comment, doc.comments, clauseText(paragraph)) : undefined
-    const linked = linkedId !== undefined && linkedId === paragraph?.dataset.reviewClause
-    setCommentRelation(linked ? 'current' : 'reading')
-    if (linked && planKey) {
-      setSourceInspectionKey(undefined)
-      setReviewCursor({ plan: planKey, id: linkedId, seq: ++reviewFocusSeq.current })
-      returnDocumentPosition.current = undefined
-    }
-  }, [doc, detail?.findings, planKey, reviewing, expectedVariant])
 
   // Keep a selected/restored older record visible beyond the recent-list projection.
   const activeRows: SessionBrief[] = detail !== undefined && detail.session.id === selected && !sessions.some(row => row.id === selected)
     ? [{ id: detail.session.id, contractName: detail.session.contractName, state: detail.session.state,
-      updatedAt: detail.session.updatedAt, automationStatus: detail.session.automation?.status,
+      updatedAt: detail.session.updatedAt, automationStatus: detail.session.automation?.status, reviewStage: stage,
       clientName: detail.session.reviewContext?.client?.name ?? detail.session.intake?.clientName,
       partyRole: detail.session.intake?.partyRole }, ...sessions]
     : sessions
 
-  const filePicker = (name: string): React.JSX.Element => <>
-    <label className="ccp-upload" style={S.btn}>
+  const filePicker = (name: string, secondary = false): React.JSX.Element => <>
+    <label className="ccp-upload" style={secondary ? S.secondaryBtn : S.btn}>
       <span aria-hidden="true">＋</span>{name}
-      <input type="file" aria-label={name} accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      <input type="file" aria-label={name === label('list.begin') ? label('newReview.file') : name} accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         disabled={importing || identityUnconfirmed || hostChangePending} onChange={event => {
           const file = event.currentTarget.files?.[0]
           event.currentTarget.value = ''
@@ -2335,11 +2350,14 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
 
   const listNeedle = listQuery.trim().toLocaleLowerCase()
   const visibleRows = (showDeleted ? deletedSessions : activeRows)
-    .filter(row => listNeedle === '' || row.contractName.toLocaleLowerCase().includes(listNeedle))
+    .filter(row => listNeedle === '' || [row.contractName, row.clientName, row.id, row.partyRole]
+      .some(value => value?.toLocaleLowerCase().includes(listNeedle)))
 
   const canShowComments = comments.length > 0
   const showingComments = canShowComments && commentsOpen
-  const commentSeenSeparately = reviewing && showingComments && commentRelation === 'reading' && selectedComment !== undefined
+  const commentSeenSeparately = reviewing && selectedComment !== undefined && commentRelation !== 'current'
+  const previousPreview = finalApproved && !delivered && draftReadable ? draft : undefined
+  const finalLinkedId = selectedComment && commentRelation === 'current' ? (reviewing ? active?.id : finalId) : undefined
   const reviewPicker = reviewing ? <ReviewPicker {...indexProps} /> : null
   const activeLocationLabel = active
     ? active.finding.action === 'report-only' || detail?.findingEvidence?.[active.id]?.documentLevel
@@ -2347,7 +2365,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     : undefined
   const toggleReviewTools = (): void => {
     if (!reviewToolsOpen) {
-      setNavigationRequest(undefined)
+      setEngineCommentIntent(false)
       setSelectedCommentId(undefined)
       setCommentsOpen(false)
     }
@@ -2357,32 +2375,34 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const reviewToolsButton = <button type="button" className="ccp-sub" aria-expanded={reviewToolsOpen}
     onClick={toggleReviewTools}>{reviewToolsOpen ? label('decision.returnToFinding') : label('desk.tools')}</button>
   const openComments = (): void => {
-    setReviewToolsOpen(false)
     setCommentsOpen(true)
     setCommentFocusSeq(value => value + 1)
-    if (!engineGutter) {
-      if (narrow) setNarrowPane('operations')
-    }
+    if (narrow) setNarrowPane('operations')
   }
   const closeComments = (): void => {
-    if (reviewing && active) { pick(active.id, 'document'); return }
-    setNavigationRequest(undefined)
     setSelectedCommentId(undefined)
     setEngineCommentIntent(false)
+    setCommentRelation('reading')
+    setCommentFocusSeq(0)
     setCommentsOpen(false)
+    if (narrow) setNarrowPane('document')
+    requestAnimationFrame(() => {
+      const button = commentToggle.current
+      if (button?.getClientRects().length) button.focus({ preventScroll: true })
+      else panelRef.current?.querySelector<HTMLElement>('#ccp-tab-operations')?.focus({ preventScroll: true })
+    })
   }
-  const readerAfter = <>
-    {canShowComments ? <button type="button" className="ccp-sub" aria-pressed={showingComments}
-      onClick={() => {
-        if (showingComments) closeComments()
-        else openComments()
-      }}>{showingComments ? label('comments.close') : label('comments.open', { count: comments.length })}</button> : null}
-  </>
+  const commentsVisible = showingComments && (!narrow || narrowPane === 'operations')
+  const readerAfter = canShowComments ? <button ref={commentToggle} type="button" className="ccp-sub"
+    aria-controls="ccp-panel-operations" aria-pressed={commentsVisible}
+    onClick={commentsVisible ? closeComments : openComments}>{commentsVisible
+      ? label('comments.close') : label('comments.open', { count: comments.length })}</button> : null
   // The record column earns its place only when all three columns remain readable.
-  // Medium windows keep it as a drawer so the paper and comment margin come first.
-  const showRecords = layout === 'dock' ? !recordsCollapsed : (recordsOpen || selected === undefined)
+  // Medium windows keep it as a drawer so the paper and review panel come first.
+  const showRecords = selected === undefined || (layout === 'dock' ? !recordsCollapsed : recordsOpen)
   const recordsDocked = layout === 'dock' && selected !== undefined
-  const recordsOnly = showRecords && !recordsDocked
+  const drawerOpen = layout === 'wide' && selected !== undefined && recordsOpen
+  const recordsOnly = showRecords && !recordsDocked && !drawerOpen
   const showDocument = !recordsOnly && (!narrow || narrowPane === 'document')
   const showOperations = !recordsOnly && (!narrow || narrowPane === 'operations')
   const { recordMax, operationsMax, visibleRecordWidth, visibleOperationsWidth } = paneWidthBudget(
@@ -2391,6 +2411,22 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
   const activeTitle = session?.contractName ?? activeRows.find(row => row.id === selected)?.contractName
   const activeState = session?.state ?? selectedRow?.state
 
+  const resultTab = priorPlanMatches ? 'reviewed' : resultMode
+  const resultBody = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!delivered || !showOperations || showingComments || knowledgeOpen) return
+    const body = resultBody.current
+    if (!body || priorPlanMatches) return
+    if (resultTab === 'reviewed' && finalId) {
+      const node = [...body.querySelectorAll<HTMLElement>('[data-review-finding]')].find(item => item.dataset.reviewFinding === finalId)
+      node?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [delivered, showOperations, knowledgeOpen, showingComments, priorPlanMatches, resultTab, finalId, commentFocusSeq])
+  const changeResultTab = (mode: ResultMode): void => {
+    setReturnTarget(undefined)
+    setResultMode(mode)
+    if (resultBody.current) resultBody.current.scrollTop = 0
+  }
   const showOperationsPane = (): void => {
     if (sourceView && currentInspection && reviewing) { pick(currentInspection.findingId); return }
     setNarrowPane('operations')
@@ -2399,7 +2435,47 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
 
   useEffect(() => {
     if (recordsOpen && !knowledgeOpen) recordsSearch.current?.focus({ preventScroll: true })
-  }, [recordsOpen])
+  }, [recordsOpen, knowledgeOpen])
+
+  // Keep the active record discoverable after clearing a filter, opening the
+  // drawer or resizing the dock. Do not pull a user back while browsing rows.
+  const selectedListed = !!selected && !listNeedle && !showDeleted && showRecords && !knowledgeOpen
+    && visibleRows.some(row => row.id === selected)
+  useLayoutEffect(() => {
+    if (!selectedListed) return
+    const pane = recordsSearch.current?.closest<HTMLElement>('#ccp-records')
+    const header = pane?.querySelector<HTMLElement>('.ccp-record-header')
+    const activeRow = pane?.querySelector<HTMLElement>('.ccp-record-row[aria-pressed="true"]')
+    if (!pane || !header || !activeRow) return
+    const bounds = () => ({
+      top: header.getBoundingClientRect().bottom + 4,
+      bottom: pane.getBoundingClientRect().top + pane.clientHeight - 4,
+      row: activeRow.getBoundingClientRect(),
+    })
+    let following = true
+    const reveal = () => {
+      if (!following || !pane.clientHeight) return
+      const { top, bottom, row } = bounds()
+      if (row.top < top || row.height > bottom - top) pane.scrollTop += row.top - top
+      else if (row.bottom > bottom) pane.scrollTop += row.bottom - bottom
+    }
+    const onScroll = () => {
+      const { top, bottom, row } = bounds()
+      following = row.bottom > top && row.top < bottom
+    }
+    reveal()
+    const observer = new ResizeObserver(reveal)
+    observer.observe(pane)
+    pane.addEventListener('scroll', onScroll, { passive: true })
+    return () => { observer.disconnect(); pane.removeEventListener('scroll', onScroll) }
+  }, [selected, selectedListed, layout])
+
+  useLayoutEffect(() => {
+    if (!drawerOpen) return
+    const covered = panelRef.current?.querySelectorAll<HTMLElement>('#ccp-panel-document, #ccp-panel-operations, .ccp-workbench-body [role="separator"]')
+    covered?.forEach(element => { element.inert = true })
+    return () => covered?.forEach(element => { element.inert = false })
+  }, [drawerOpen])
 
   useEffect(() => {
     if (!showDocument || !focusDocumentAfterChange.current) return
@@ -2407,47 +2483,36 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
     documentPanel.current?.focus({ preventScroll: true })
   })
 
-  const renderComments = (): React.JSX.Element => {
-    const { selectedGroup, otherGroups } = splitSelectedCommentGroup(comments, selectedCommentId)
-    const entries = sidebarCommentEntries(selectedGroup, selectedCommentId)
-    const selectedEntry = entries.find(entry => entry.selected)
-    const sameParagraph = entries.filter(entry => !entry.selected)
-    const renderEntry = (entry: (typeof entries)[number]): React.JSX.Element => <article key={entry.comment.id}
-      aria-label={entry.selected ? label('comments.selected') : undefined}
-      style={entry.selected ? { ...S.commentBlock, marginBottom: 0, overflowWrap: 'anywhere' } : undefined}>
-      <button type="button" className="ccp-comment-entry"
-        ref={node => upsertCommentButtonRef(commentButtonRefs.current, entry.comment.id, node)} {...entry.attributes}
-        style={commentRowStyle(entry.selected)} aria-label={entry.ariaLabel} onClick={() => openComment(entry.comment)}>
-        <div style={{ fontWeight: 550 }}>{authorShortName(entry.comment.author)}</div>
-        {entry.selected && entry.comment.date
-          ? <div style={S.muted}><time dateTime={entry.comment.date}>{recordTime(entry.comment.date)}</time></div>
-          : null}
-        {!entry.selected ? <div style={S.muted}>{commentBodyExcerpt(entry.comment.text)}</div> : null}
-      </button>
-      {entry.selected ? <div className="ccp-selected-comment">{entry.comment.text}</div> : null}
-    </article>
-    return <section aria-label={label('comments.open', { count: comments.length })} data-review-comments
-      data-comment-relation={commentRelation} style={{
-        ...S.card, background: token('--dsw-alias-bg-layer-2', '#fff'), marginBottom: narrow ? 8 : 0,
-      }}>
-      {selectedEntry ? <div className="ccp-comment-current">
-        <div className="ccp-comment-caption">{commentRelation === 'current' ? label('comments.currentFinding') : label('comments.readingOnly')}</div>
-        {renderEntry(selectedEntry)}
-      </div> : <p style={S.muted}>{label('comments.choose')}</p>}
-      {sameParagraph.length && !engineGutter ? <details className="ccp-same-paragraph">
-        <summary>{label('comments.sameParagraph', { count: sameParagraph.length })}</summary>
-        <div style={{ display: 'grid', gap: 4 }}>{sameParagraph.map(renderEntry)}</div>
-      </details> : null}
-      {otherGroups.length && !engineGutter ? <details className="ccp-all-comments" open={selectedEntry ? undefined : true}>
-        <summary>{label(selectedEntry ? 'comments.others' : 'comments.open', { count: otherGroups.reduce((sum, group) => sum + group.length, 0) })}</summary>
-        <div style={{ display: 'grid', gap: 8 }}>{otherGroups.map(group => <div key={group[0]?.id} className="ccp-comment-group">
-          <div className="ccp-comment-caption">{group[0]?.anchor.paragraphIndex === undefined
-            ? label('comments.unlocated') : label('comments.paragraph', { index: group[0].anchor.paragraphIndex + 1 })}</div>
-          <div style={{ display: 'grid', gap: 4 }}>{sidebarCommentEntries(group, selectedCommentId).map(renderEntry)}</div>
-        </div>)}</div>
-      </details> : null}
-    </section>
-  }
+  const linkedFinding = reviewing ? active?.finding : finalFinding
+  const linkedClause = finalLinkedId && linkedFinding ? findingText(linkedFinding, 'clause') ?? finalLinkedId : undefined
+  const commentRail = showingComments ? <ReviewComments comments={comments}
+    current={selectedComment?.id} related={relatedNoteId} linked={linkedClause} reveal={commentFocusSeq}
+    reviewLabel={linkedClause ? label(delivered ? 'comments.viewReviewed' : 'comments.reviewLinked')
+      : commentSeenSeparately ? label('decision.returnToFinding') : operationsLabel}
+    pending={commentRelation === 'pending'} onSelect={openComment} onClose={closeComments}
+    onReview={() => {
+      if (commentSeenSeparately && active) pick(active.id)
+      else {
+        if (selectedComment && commentRelation !== 'current') {
+          setSelectedCommentId(undefined)
+          setEngineCommentIntent(false)
+          setCommentRelation('reading')
+          setCommentFocusSeq(0)
+        }
+        setCommentsOpen(false)
+        setNarrowPane('operations')
+      }
+      requestAnimationFrame(() => {
+        const pane = panelRef.current?.querySelector<HTMLElement>('#ccp-panel-operations')
+        const target = pane?.querySelector<HTMLElement>('.ccp-detail, [data-inspected=true] [data-locate-final]')
+        if (pane?.getClientRects().length) (target?.getClientRects().length ? target : pane).focus({ preventScroll: true })
+      })
+    }}
+    onRead={narrow ? () => {
+      setNarrowPane('document')
+      setLocateSeq(value => value + 1)
+      focusDocumentAfterChange.current = true
+    } : undefined} /> : undefined
 
   /** Render one workbench section by manifest id; shared by wide columns and narrow tabs. */
   const renderSection = (id: WorkbenchSectionId): React.JSX.Element | null => {
@@ -2455,9 +2520,10 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
       case 'tasks':
         return (
           <div key={id} className="ccp-record-list">
+            <div className="ccp-record-header">
             <div className="ccp-record-controls">
-              <input ref={recordsSearch} type="search" aria-label={label('list.search')} className="ccp-field" style={S.input} placeholder={label('list.search')} value={listQuery} onChange={event => setListQuery(event.target.value)} />
-              <div className="ccp-record-import">{filePicker(label('newReview.file'))}</div>
+              <input ref={recordsSearch} type="search" aria-label={label('list.search')} className="ccp-field" style={S.input} placeholder={label('list.matchHint')} value={listQuery} onChange={event => setListQuery(event.target.value)} />
+              <div className="ccp-record-import">{filePicker(label('list.begin'), !recordsOnly)}</div>
             </div>
             <div className="ccp-record-filters">
               <div className="ccp-segments" data-side={showDeleted ? 'second' : 'first'}>
@@ -2465,6 +2531,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
                 <button type="button" className="ccp-segment" aria-pressed={showDeleted} onClick={() => { listIntent.current++; setShowDeleted(true); setRecordMenu(undefined); setDeleteTarget(undefined) }}>{label('list.deleted')}</button>
               </div>
               <span style={{ ...S.muted, marginLeft: 'auto' }}>{label('list.count', { count: visibleRows.length })}</span>
+            </div>
             </div>
             {!showDeleted && sessions.length >= 30 ? <div style={{ ...S.muted, marginBottom: 8 }}>{label('list.capped')}</div> : null}
             {deleteTarget !== undefined ? <div role="alertdialog" aria-label={label('list.removePrompt', { name: deleteTarget.contractName })} style={S.card}>
@@ -2506,46 +2573,43 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
               </div>
             </div> : null}
             <div data-review-document-scroll="" style={{ ...S.paneColumn, padding: 0 }}>
-              {preflight && needsSetup ? <section style={S.card}>
-                <strong>{label('setup.firstRead')}</strong>
-                <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '9em', overflowY: 'auto' }}>{preflight.excerpt}</p>
-                {preflight.partyA || preflight.partyB ? <div>{label('setup.parties')}
-                  {preflight.partyA ? <div>{label('setup.partyA')} · {preflight.partyA}</div> : null}
-                  {preflight.partyB ? <div>{label('setup.partyB')} · {preflight.partyB}</div> : null}
-                </div> : null}
-                {narrow ? <button type="button" style={S.secondaryBtn} onClick={showOperationsPane}>{label('setup.next')}</button> : null}
-              </section> : null}
+              {needsSetup && narrow && <button type="button" className="ccp-btn ccp-setup-next" style={S.btn}
+                onClick={showOperationsPane}>{label('setup.next')} →</button>}
+              {preApprovalPreview && <div role="status" className="ccp-caution" data-preapproval-preview="">{label('doc.draftWarning')}</div>}
+              {anchorNotice?.key === anchorKey && (!reviewing || narrow) && <div role="status"
+                className="ccp-location-notice">{anchorNotice.message}</div>}
               {doc !== undefined && selected !== undefined ? (
                 <div className="ccp-reader-host"><DocumentReader
-                  label={label(expectedVariant === 'reviewed' ? 'doc.reviewed' : expectedVariant === 'draft' ? 'doc.draft' : 'doc.source')}
+                  label={label(preApprovalPreview ? 'doc.beforeApproval' : expectedVariant === 'reviewed' ? 'doc.reviewed' : expectedVariant === 'draft' ? 'doc.draft' : 'doc.source')}
                   controls={<div className="ccp-reader-actions">
-                    {active && !sourceView ? <button className="ccp-sub ccp-locate-current" type="button"
+                    {active && !sourceView && !commentSeenSeparately ? <button className="ccp-sub ccp-locate-current" type="button"
                       onClick={() => pick(active.id, 'document')}>{activeLocationLabel ?? focusLabel}</button> : null}
                     {readerAfter}
-                    <button className="ccp-sub" type="button" onClick={() => setFitDocumentWidth(value => !value)}>
-                      {label(fitDocumentWidth ? 'doc.showPaper' : 'doc.showFit')}
-                    </button>
                     <a className="ccp-sub" download href={client.downloadUrl(selected, expectedVariant === 'draft' ? 'draft-reviewed' : expectedVariant, doc.draftId, doc.documentSha256)}>{label('doc.downloadWord')}</a>
                   </div>}>
                   <WordEnginePane key={documentKey}
                   url={client.downloadUrl(selected, expectedVariant === 'draft' ? 'draft-reviewed' : expectedVariant, doc.draftId, doc.documentSha256)}
-                  fitWidth={fitDocumentWidth} visible={showDocument && !knowledgeOpen} location={engineLocation}
-                  comments={comments} findings={reviewing && expectedVariant === 'draft' ? detail?.findings : undefined}
-                  selectedCommentId={showingComments ? selectedCommentId : undefined}
+                  zoom={zoom} onZoom={setZoom} visible={showDocument && !knowledgeOpen} location={engineLocation}
+                  comments={comments} findings={reviewing && expectedVariant === 'draft' ? detail?.findings : finalFindings}
+                  selectedCommentId={selectedCommentId ?? relatedNoteId}
                   onLocateResult={(request, result) => {
                     if (engineLocation?.key !== request.key) return
+                    if (request.target.kind === 'change') {
+                      setRelatedNote(result.status === 'found' && result.linkedCommentId
+                        ? { key: request.key, id: result.linkedCommentId } : undefined)
+                    }
                     setAnchorNotice(result.status === 'found' ? undefined : { key: anchorKey, message: label(
                       result.status === 'documentLevel' ? 'desk.whole' : result.status === 'ambiguous' ? 'engine.ambiguous' : 'engine.missing') })
-                    if (request.target.kind === 'comment' && result.status === 'found') linkComment(result.linkedFinding)
+                    if (request.target.kind === 'comment') linkComment(result.status === 'found' ? result.linkedFinding : undefined)
                   }}
                   scrollRef={documentScroll} savedScrollTop={restoredReading?.key === readingPositionKey ? restoredReading.top
                     : lastDocumentPosition.current?.key === readingPositionKey ? lastDocumentPosition.current.top : undefined}
                   onScrollPosition={top => { if (doc && documentScroll.current?.clientHeight) lastDocumentPosition.current = { key: readingPositionKey, top } }}
                   onSelectComment={id => {
                     const comment = doc.comments.find(item => item.id === id)
-                    if (comment) { openComment(comment); setCommentFocusSeq(value => value + 1) }
+                    if (comment) openComment(comment)
                   }}
-                  onGutterChange={setEngineGutter}>
+                  onCommentOrder={ids => setNoteOrder({ key: documentKey, ids })}>
                 </WordEnginePane>
                 </DocumentReader></div>
               ) : documentError !== undefined ? <div role="alert" style={{ ...S.card, overflowWrap: 'anywhere' }}>
@@ -2581,27 +2645,29 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
         )
       case 'deliverables': {
         if (!session) return null
-        const pending = pendingDeliverables
+        const pending = pendingDeliverables ?? previousPreview
         if (!pending && !finalDeliverables) return null
         const files = <div className="ccp-delivery-files">
-          <FileLink href={client.downloadUrl(session.id, pending ? 'draft-reviewed' : 'reviewed', pending?.id)} primary={!pending}>
+          <FileLink href={client.downloadUrl(session.id, pending ? 'draft-reviewed' : 'reviewed', pending?.id,
+            pending ? undefined : session.outputs.hashes?.reviewed)} primary={!pending}>
             {label(pending ? 'draft.contract' : 'output.reviewedDocx')}
           </FileLink>
-          {pending || session.outputs.reportDocx ? <FileLink href={client.downloadUrl(session.id, pending ? 'draft-report' : 'report', pending?.id)}>
+          {pending || session.outputs.reportDocx ? <FileLink href={client.downloadUrl(session.id, pending ? 'draft-report' : 'report', pending?.id,
+            pending ? undefined : session.outputs.hashes?.report)}>
             {label(pending ? 'draft.report' : 'output.reportDocx')}
           </FileLink> : null}
         </div>
         const actions = <>
           {narrow || sourceView ? <button type="button" className="ccp-btn ccp-tool" style={S.linkBtn} onClick={showCurrentDocument}>{label('output.viewContract')}</button> : null}
-          {pending?.status === 'partial' ? <button type="button" className="ccp-btn" style={S.secondaryBtn} disabled={commandBlocked || busyAgent} onClick={() => { void retryDraft() }}>{label('guide.retryDraft')}</button> : null}
-          {pending?.status === 'partial' ? <button type="button" className="ccp-btn" style={S.linkBtn} disabled={commandBlocked || busyAgent} onClick={() => { void runAnalysis() }}>{label('guide.reanalyze')}</button> : null}
+          {!previousPreview && pending?.status === 'partial' ? <button type="button" className="ccp-btn" style={S.secondaryBtn} disabled={commandBlocked || busyAgent} onClick={() => { void retryDraft() }}>{label('guide.retryDraft')}</button> : null}
+          {!previousPreview && pending?.status === 'partial' ? <button type="button" className="ccp-btn ccp-tool" style={S.linkBtn} disabled={commandBlocked || busyAgent} onClick={() => { void runAnalysis() }}>{label('guide.reanalyze')}</button> : null}
         </>
         const draftStats = pending?.stats ? <p className="ccp-draft-stats" style={S.muted}>{label('status.stats', pending.stats)}</p> : null
         if (pending?.status === 'ready' && !pending.message) {
-          return <section key={`${id}:${pending.id}`} className="ccp-draft-strip" aria-label={label('output.pending')}>
+          return <section key={`${id}:${pending.id}`} className="ccp-draft-strip" aria-label={label(previousPreview ? 'doc.previewFiles' : 'output.pending')}>
             <div className="ccp-draft-strip-head">
-              <span className="ccp-stage-title">{label('output.pending')}</span>
-              <span className="ccp-tone" data-tone="warning">{label('decision.awaitingApproval')}</span>
+              <span className="ccp-stage-title">{label(previousPreview ? 'doc.previewFiles' : 'output.pending')}</span>
+              {!previousPreview && <span className="ccp-tone" data-tone="warning">{label('decision.awaitingApproval')}</span>}
             </div>
             <div className="ccp-draft-files">
               <FileLink href={client.downloadUrl(session.id, 'draft-reviewed', pending.id)}>{label('draft.revisedShort')}</FileLink>
@@ -2610,7 +2676,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
             {narrow || sourceView ? <div className="ccp-file-actions"><button type="button" className="ccp-btn ccp-tool" style={S.linkBtn} onClick={showCurrentDocument}>{label('output.viewContract')}</button></div> : null}
           </section>
         }
-        const title = label(pending ? 'output.pending' : 'output.deliverables')
+        const title = label(previousPreview ? 'doc.previewFiles' : pending ? 'output.pending' : 'output.deliverables')
         return <section key={id} className="ccp-stage-card" style={S.card} aria-label={title}>
           <div className="ccp-section-head">
             <strong className="ccp-stage-title">{title}</strong>
@@ -2660,7 +2726,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
           return <ReviewSetup key={setupKey} fields={setupFields} change={(field, value) => amendSetup(draft => ({ ...draft, fields: { ...draft.fields, [field]: value } }))}
             confirm={() => { void runAnalysis() }} busy={commandBlocked} sourceReady={doc?.variant === 'source'}
             context={reviewContext} contextChange={context => amendSetup(draft => ({ ...draft, context }))} contextValid={contextValid} setContextValid={setContextValid} openKnowledge={openKnowledge} rulesRevision={rulesRevision} client={client}
-            summary={narrow ? <div style={{ marginBottom: 12, padding: 8, border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 6 }}>
+            summary={<div className="ccp-setup-facts" style={{ marginBottom: 12, padding: 8, border: `1px solid ${token('--dsw-alias-border-l2', '#e5e3dd')}`, borderRadius: 6 }}>
               {preflight.partyA || preflight.partyB ? <div style={{ ...S.muted, marginBottom: 4, overflowWrap: 'anywhere' }}>
                 {preflight.partyA ? <div>{label('setup.partyA')} · {preflight.partyA}</div> : null}
                 {preflight.partyB ? <div>{label('setup.partyB')} · {preflight.partyB}</div> : null}
@@ -2669,7 +2735,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
                 <summary>{label('setup.firstRead')}</summary>
                 <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '7em', overflowY: 'auto', margin: 0 }}>{preflight.excerpt}</p>
               </details>
-            </div> : undefined} />
+            </div>} />
         }
         if (missing.length === 0) return null
         return (
@@ -2695,7 +2761,6 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
         const plan = detail.session.planReview
         const locate = (findingId: string, text: string): void => {
           setRestoredReading(undefined)
-          setNavigationRequest(undefined)
           setSelectedCommentId(undefined)
           setEngineCommentIntent(false)
           setCommentsOpen(false)
@@ -2731,34 +2796,33 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
             {reviewPicker}
             {reviewToolsButton}
           </div> : undefined}
-          commentPanel={showingComments && !engineGutter ? renderComments() : undefined} selectedCommentId={selectedCommentId}
-          commentText={showingComments && !engineGutter && commentRelation === 'current' ? selectedComment?.text : undefined}
-          paneVisible={!narrow || narrowPane === 'operations'}
-          commentFocusSeq={commentFocusSeq}
-          layoutKey={layout}
+
           reminder={<>{detail.roundSource || priorFinding ? renderSection('guide') : null}{draft?.status === 'partial' || draft?.message ? renderSection('deliverables') : null}</>}
           extra={<>{renderSection('guide')}{renderSection('deliverables')}{renderSection('intake')}{renderSection('history')}</>} />
         const decisions = <DecisionPanel client={client} detail={detail} drafts={decisionDrafts} setDrafts={setDecisionDrafts} onApprove={() => { void approveAndDeliver() }}
-            inspectedFindingId={sourceQuote?.findingId} onLocate={locate} {...followup}
+            inspectedFindingId={sourceQuote?.findingId} onLocate={locate} onLocateFinal={delivered && finalApproved ? locateFinal : undefined}
+            activeFinalId={delivered && (!selectedComment || commentRelation === 'current') ? finalId : undefined} {...followup}
             busy={commandBlocked || busyAgent} returnTarget={priorPlanMatches ? priorFinding : undefined} followups={followupDrafts.current} />
         if (!delivered) return <div key={id}>{decisions}</div>
         const clientProfile = review.reviewContext?.client
         const approvedPlanHash = plan.approvedPlanHash
-        const reviewRecordOpen = Boolean(priorPlanMatches || (planKey && openReviewRecordKey === planKey))
+        const mode = priorPlanMatches ? 'reviewed' : resultMode
         return <div key={id}>
-          {plan.status === 'approved' && approvedPlanHash && review.preflight && clientProfile && review.reviewContext && isClientPartyRole(review.intake?.partyRole)
-            ? <ReviewExperiencePanel key={JSON.stringify([review.id, approvedPlanHash, planGeneration(plan)])}
-              client={client} target={{ sessionId: review.id, approvedPlanHash }}
-              clientName={clientProfile.name} contractType={review.reviewContext.contractType}
-              partyRole={label(choiceLabels[review.intake.partyRole])} busy={commandBlocked || busyAgent} styles={S} /> : null}
-          <details className="ccp-disclosure" style={S.card} open={reviewRecordOpen}>
-            <summary onClick={event => {
-              event.preventDefault()
-              if (priorPlanMatches) setReturnTarget(undefined)
-              setOpenReviewRecordKey(reviewRecordOpen ? undefined : planKey)
-            }}>{label('decision.reviewRecord')}</summary>
-            {decisions}
-          </details>
+          <div hidden={mode !== 'experience'}>
+            {plan.status === 'approved' && approvedPlanHash && review.preflight && clientProfile && review.reviewContext && isClientPartyRole(review.intake?.partyRole)
+              ? <ReviewExperiencePanel key={JSON.stringify([review.id, approvedPlanHash, planGeneration(plan)])}
+                client={client} target={{ sessionId: review.id, approvedPlanHash }}
+                onPending={onExperienceCount} rulesRevision={rulesRevision}
+                onInspect={id => {
+                  if (!detail.findings.some((finding, index) => findingId(finding, index) === id)) return
+                  changeResultTab('reviewed')
+                  returnToReviewFinding(id)
+                }}
+                clientName={clientProfile.name} contractType={review.reviewContext.contractType}
+                partyRole={label(choiceLabels[review.intake.partyRole])} busy={commandBlocked || busyAgent} styles={S} />
+              : <p className="ccp-dim">{label('output.noClient')}</p>}
+          </div>
+          <div data-reviewed-record="" hidden={mode !== 'reviewed'}>{decisions}</div>
         </div>
       }
       case 'guide':
@@ -2826,7 +2890,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
               session?.reviewContext?.client?.name || session?.intake?.clientName,
               session?.intake?.partyRole, pendingLabel, displayedPlan ? label('desk.round') + ' ' + Math.max(1, planGeneration(displayedPlan)) : '',
             ].filter(Boolean).join('　·　')}</div>}</div>
-            {!reviewing && !knowledgeOpen && !recordsOnly && activeState ? <span className="ccp-head-state"><CaseStatus state={activeState} /></span> : null}
+            {!reviewing && !knowledgeOpen && !recordsOnly && activeState ? <span className="ccp-head-state"><CaseStatus state={activeState} stage={stage ?? selectedRow?.reviewStage} /></span> : null}
           </div>
           <div className="ccp-head-actions">
             {reviewing && !recordsOnly && !knowledgeOpen && <div className="ccp-count" role="status" title={changed ? label('decision.unsavedHint') : undefined}>
@@ -2836,7 +2900,7 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
             {!knowledgeOpen && selected !== undefined ? <button ref={recordsButton} type="button" className="ccp-btn ccp-tool"
               aria-expanded={showRecords} aria-controls="ccp-records" style={S.linkBtn}
               onClick={() => layout === 'dock' ? setRecordsCollapsed(value => !value) : setRecordsOpen(open => !open)}>
-              {label(recordsOnly ? 'list.backToContract' : recordsDocked && !recordsCollapsed ? 'list.hideRecords' : narrow ? 'list.recordsShort' : 'list.active')}
+              {label(recordsOnly ? 'list.backToContract' : drawerOpen || recordsDocked && !recordsCollapsed ? 'list.hideRecords' : narrow ? 'list.recordsShort' : 'list.active')}
             </button> : null}
             <button ref={knowledgeButton} type="button" className="ccp-btn ccp-tool" style={S.linkBtn} onClick={knowledgeOpen ? closeKnowledge : openKnowledge}>
               {knowledgeOpen ? contextCopy.backToReview : narrow ? label('knowledge.recordsShort') : contextCopy.knowledge}
@@ -2866,29 +2930,49 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
             id={`ccp-tab-${tab.id}`} aria-selected={narrowPane === tab.id}
             aria-controls={`ccp-panel-${tab.id}`} tabIndex={narrowPane === tab.id ? 0 : -1}
             onClick={() => setNarrowPane(tab.id)}>
-            {tab.id === 'document' ? label('pane.document') : operationsLabel}
+            {tab.id === 'document' ? label('pane.document') : showingComments ? label('engine.comment') : operationsLabel}
           </button>)}
         </div></div> : null}
         <div className="ccp-workbench-body" style={narrow ? S.bodyNarrow : S.body}>
-          <div id="ccp-records" aria-label={label('list.active')} role="region" hidden={!showRecords}
+          {drawerOpen && <button type="button" className="ccp-drawer-cover" aria-label={label('list.backToContract')}
+            onClick={() => { setRecordsOpen(false); recordsButton.current?.focus() }} />}
+          <div id="ccp-records" aria-label={label('list.active')} role="region" data-drawer={drawerOpen} hidden={!showRecords}
             style={{ ...S.list, flex: recordsDocked ? `0 0 ${visibleRecordWidth}px` : 1 }}>{showRecords ? renderSection('tasks') : null}</div>
           {recordsDocked && showRecords ? <Splitter width={visibleRecordWidth} onChange={setRecordWidth}
             min={RECORD_WIDTH_MIN} max={recordMax} initial={RECORD_WIDTH_DEFAULT} label={label('pane.resizeRecords')} /> : null}
-          <div ref={documentPanel} data-review-document="" data-review-engine-gutter={engineGutter} id="ccp-panel-document" tabIndex={-1}
+          <div ref={documentPanel} data-review-document="" id="ccp-panel-document" tabIndex={-1}
             role={narrow ? 'tabpanel' : 'region'} aria-labelledby={narrow && !recordsOnly ? 'ccp-tab-document' : undefined}
             aria-label={narrow ? undefined : label('pane.document')}
             style={showDocument ? S.doc : { display: 'none' }}>
             {renderSection('document')}
           </div>
           {!narrow && !recordsOnly ? <ReviewPaneSplitter width={visibleOperationsWidth} max={operationsMax} onChange={setOperationsWidth} /> : null}
-          <div id="ccp-panel-operations" role={narrow ? 'tabpanel' : 'region'} data-review-operations=""
-            aria-labelledby={narrow && !recordsOnly ? 'ccp-tab-operations' : undefined} aria-label={narrow ? undefined : operationsLabel}
+          <div id="ccp-panel-operations" tabIndex={-1} role={narrow ? 'tabpanel' : 'region'} data-review-operations=""
+            aria-labelledby={narrow && !recordsOnly ? 'ccp-tab-operations' : undefined} aria-label={narrow ? undefined : showingComments ? label('comments.side') : operationsLabel}
             style={showOperations ? { ...S.paneColumn, ...(narrow ? {} : S.side),
               flex: narrow ? 1 : `0 0 ${visibleOperationsWidth}px` } : { display: 'none' }}>
-            <div style={S.paneColumn}>
-              {reviewing ? renderSection('decisions') : <div key={selected} style={S.narrowPanel}>
-                {showingComments && !engineGutter ? renderComments() : null}
-                {(delivered ? DELIVERY_SECTIONS : OPERATIONS_SECTIONS).map(sectionId => renderSection(sectionId))}
+            {showingComments && commentRail}
+            <div hidden={showingComments} style={S.paneColumn}>
+              {delivered && finalApproved && <div className="ccp-result-nav" role="group" aria-label={label('pane.results')}>
+                {(['files', 'reviewed', 'experience'] as const).map(mode =>
+                  <button type="button" key={mode} data-result-tab={mode} aria-pressed={resultTab === mode}
+                    onClick={() => changeResultTab(mode)}>{mode === 'files' ? label('output.finished')
+                      : mode === 'experience' ? <>{label('output.lessons')}{pendingExperience
+                        ? <span className="ccp-pending-lessons" title={contextCopy.experiencePending}> {pendingExperience}</span> : null}</>
+                      : label('output.reviewed') + ' ' + detail?.findings.length}</button>)}
+              </div>}
+              {reviewing ? renderSection('decisions') : <div key={selected} ref={resultBody} style={S.narrowPanel} className="ccp-result-body">
+                {delivered && finalApproved ? <>
+                  <div hidden={resultTab !== 'files'}>
+                    {renderSection('guide')}
+                    {renderSection('deliverables')}
+                    {renderSection('status')}
+                    {renderSection('recheck')}
+                    {renderSection('intake')}
+                    {renderSection('history')}
+                  </div>
+                  {renderSection('decisions')}
+                </> : (delivered ? DELIVERY_SECTIONS : OPERATIONS_SECTIONS).map(sectionId => renderSection(sectionId))}
               </div>}
             </div>
           </div>
@@ -2901,10 +2985,10 @@ function Workbench({ client, onClose, presentation = 'dialog' }: { readonly clie
 }
 
 /** Time of day for today's records; month, day and time for older ones. */
-function recordTime(iso: string): string {
+function recordTime(iso: string, compact = false): string {
   const date = new Date(iso)
   const now = new Date()
-  const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: compact ? undefined : '2-digit' })
   if (date.toDateString() === now.toDateString()) return time
   const day = date.toLocaleDateString([], date.getFullYear() === now.getFullYear()
     ? { month: 'numeric', day: 'numeric' } : { year: 'numeric', month: 'numeric', day: 'numeric' })

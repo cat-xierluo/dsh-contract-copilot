@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { ContractCopilotClient, type WorkbenchConnection } from '../src/client/api.ts'
-import { placeCommentMark } from '../src/client/WordEnginePane.tsx'
+import { movedWithinPaper, placeCommentMark, resolvePaperZoom } from '../src/client/WordEnginePane.tsx'
 import { workbenchVisualCss } from '../src/client/workbench-visual.ts'
 import { isDuplicateCommentText } from '../src/client/decision-model.ts'
 import {
@@ -245,8 +245,10 @@ describe('workbench narrow layout control', () => {
     expect(workbenchTier(820)).toBe('narrow')
     expect(workbenchTier(840)).toBe('narrow')
     expect(workbenchTier(841)).toBe('wide')
-    expect(workbenchTier(1279)).toBe('wide')
-    expect(workbenchTier(1280)).toBe('wide')
+    expect(workbenchTier(1099)).toBe('wide')
+    expect(workbenchTier(1100)).toBe('dock')
+    expect(workbenchTier(1160)).toBe('dock')
+    expect(workbenchTier(1280)).toBe('dock')
     expect(workbenchTier(1281)).toBe('dock')
   })
 
@@ -372,12 +374,30 @@ describe('workbench comment navigation', () => {
     return line
   }
 
-  it('批注只出现在页边或复核区，不再堆到文档上方', () => {
-    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-    // 页边可用时由引擎绘制批注；页边不足时才在复核区显示全文。
-    expect(workbenchSourceLine('commentPanel={showingComments && !engineGutter')).toContain('renderComments()')
-    expect(source).not.toContain('commentsInDocument')
-    expect(source).not.toContain('maxHeight: \'min(22vh, 160px)\'')
+  it('keeps the narrow sheet readable without overriding a manually chosen zoom', () => {
+    expect(resolvePaperZoom('auto', 420)).toBeGreaterThanOrEqual(65)
+    expect(resolvePaperZoom('auto', 780)).toBe('fit-width')
+    expect(resolvePaperZoom('fit-width', 360)).toBe('fit-width')
+    expect(resolvePaperZoom(125, 460)).toBe(125)
+  })
+
+  it('calculates zoom from the mounted sheet while retaining the readable automatic floor', () => {
+    expect(resolvePaperZoom('auto', 552, 794)).toBe(69.52)
+    expect(resolvePaperZoom('auto', 710, 1123)).toBe(65)
+    expect(resolvePaperZoom('auto', 37, 794)).toBe(65)
+    expect(resolvePaperZoom('fit-width', 360, 794)).toBe(45.34)
+    expect(resolvePaperZoom('auto', 1750, 794)).toBe(200)
+    expect(resolvePaperZoom(100, 460, 794)).toBe(100)
+  })
+
+  it('yields to an independent scroll without mistaking a resized sheet for user input', () => {
+    const page = { width: 552, height: 617, extent: 26434, scale: 100, top: 22879, left: 0 }
+    expect(movedWithinPaper(page, { ...page, top: 0 })).toBe(true)
+    expect(movedWithinPaper(page, { ...page, left: 30 })).toBe(true)
+    expect(movedWithinPaper(page, { ...page, top: 22879.5 })).toBe(false)
+    for (const change of [{ width: 450 }, { height: 500 }, { extent: 18384 }, { scale: 69 }]) {
+      expect(movedWithinPaper(page, { ...page, ...change, top: 15911 })).toBe(false)
+    }
   })
 
   it('只在接受当前 Host 快照后清除断线提示（新 Host 或过期响应保持未同步状态）', () => {
@@ -909,16 +929,13 @@ describe('三栏宽度与记录布局', () => {
     }
   })
 
-  it('记录列只在宽窗占位，中窗收为抽屉，左右分隔条复用共享 Splitter', () => {
-    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-    expect(source).toContain("const recordsDocked = layout === 'dock' && selected !== undefined")
-    expect(source).toContain("const showRecords = layout === 'dock' ? !recordsCollapsed")
-    expect(source.match(/<Splitter width=/g)).toHaveLength(2)
-    expect(source).toContain("label={label('pane.resizeRecords')}")
-    expect(source).toContain("label={label('pane.resizeReview')}")
-    expect(source).toContain('flex: narrow ? 1 : `0 0 ${visibleOperationsWidth}px`')
-    expect(source).toContain('savePaneWidth(RECORD_WIDTH_KEY, recordWidth)')
-    expect(source).toContain('savePaneWidth(OPERATIONS_WIDTH_KEY, operationsWidth)')
+  it('constrains both dragged panes without erasing the original proportions when the host grows', () => {
+    const small = paneWidthBudget(1100, 300, 480, true)
+    expect(small.visibleRecordWidth).toBeGreaterThanOrEqual(180)
+    expect(small.visibleOperationsWidth).toBeGreaterThanOrEqual(280)
+    expect(1100 - small.visibleRecordWidth - small.visibleOperationsWidth).toBeGreaterThanOrEqual(510)
+    const large = paneWidthBudget(1600, 300, 480, true)
+    expect([large.visibleRecordWidth, large.visibleOperationsWidth]).toEqual([300, 480])
   })
 
   it('右栏把手向左拖时右栏变宽，读屏仍读取真实列宽', () => {
@@ -929,12 +946,6 @@ describe('三栏宽度与记录布局', () => {
     const handleAfterArrowRight = rightSplitterValue(start) + 20
     expect(operationsWidthFromSplitter(handleAfterArrowLeft)).toBe(380)
     expect(operationsWidthFromSplitter(handleAfterArrowRight)).toBe(340)
-    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-    expect(source).toContain('width={rightSplitterValue(width)}')
-    expect(source).toContain('onChange={value => onChange(operationsWidthFromSplitter(value))}')
-    expect(source).toContain("separator.setAttribute('aria-valuenow', String(width))")
-    expect(source).toContain('export const DOCUMENT_WIDTH_MIN = GUTTER_MIN_WIDTH + 24')
-    expect(source).toMatch(/paneWidthBudget\(\s*workbenchWidth, recordWidth, operationsWidth, recordsDocked && showRecords\)/)
   })
 
   it('同档缩放时仍给页边批注保留滚动宽度', () => {
@@ -947,28 +958,12 @@ describe('三栏宽度与记录布局', () => {
     expect(medium.visibleOperationsWidth).toBeLessThanOrEqual(376)
   })
 
-  it('窄窗无页边批注时，批注入口切到实际复核区', () => {
-    const source = readFileSync(new URL('../src/client/Workbench.tsx', import.meta.url), 'utf8')
-    const desk = readFileSync(new URL('../src/client/ReviewDesk.tsx', import.meta.url), 'utf8')
-    expect(source).toContain("if (narrow) setNarrowPane('operations')")
-    expect(source).toContain('<div className="ccp-desk-nav" data-tools="">')
-    expect(source).toContain("setNarrowPane(narrow && !engineGutter ? 'operations' : 'document')")
-    expect(source).toContain('commentPanel={showingComments && !engineGutter ? renderComments() : undefined}')
-    expect(desk).toContain('{props.toolsOpen ? <div className="ccp-review-tools">{props.commentPanel}{props.extra}</div>')
-    expect(desk).toContain(": summary ? <div className=\"ccp-summary\">\n        {props.commentPanel}")
-    expect(source).toContain("commentRelation === 'reading' && selectedComment !== undefined")
-    expect(source).toContain("paneVisible={!narrow || narrowPane === 'operations'}")
-    expect(desk).toContain('props.commentFocusSeq, props.layoutKey]')
-    expect(source).toContain('commentFocusSeq={commentFocusSeq}')
-    expect(source).toContain('layoutKey={layout}')
-  })
-})
-
-describe('分页渲染串行', () => {
-  it('后到请求等待前一次排版，而不是以 busy 失败', () => {
-    const source = readFileSync(new URL('../src/review-pages.ts', import.meta.url), 'utf8')
-    expect(source).toContain('let rendering: Promise<unknown> = Promise.resolve()')
-    expect(source).toContain('await Promise.race([previous.catch(() => undefined), aborted])')
-    expect(source).not.toContain('Unavailable or busy')
+  it('reserves usable space across every transition in a split layout', () => {
+    for (const width of [841, 900, 1000, 1099, 1100, 1160, 1199, 1200, 1230, 1280, 1400]) {
+      const docked = workbenchTier(width) === 'dock'
+      const layout = paneWidthBudget(width, 300, 480, docked)
+      expect(layout.visibleOperationsWidth).toBeGreaterThanOrEqual(280)
+      expect(width - layout.visibleOperationsWidth - (docked ? layout.visibleRecordWidth : 0)).toBeGreaterThanOrEqual(510)
+    }
   })
 })

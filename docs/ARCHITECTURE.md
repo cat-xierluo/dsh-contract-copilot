@@ -46,7 +46,9 @@ DSH 为插件提供四类可观察运行面，Contract Copilot 将其转换为�
 
 正文批注自动关联使用当前同版候审稿。客户端核对段落修订前后的文本、唯一批注正文及引文覆盖范围，候选必须同时符合三项才切换风险。无法确认时保留当前决定。同段批注按 Host 返回的 `anchor.paragraphIndex` 分组展示。工作台记录列表可附带客户名和代表立场，同名文件另显示稳定短标识，完整记录 ID 可在标题查看。
 
-默认且唯一的阅读器按 Host 提供的文档摘要获取同版 DOCX，在客户端内嵌引擎中保留可选取的正文、修订与分页，不调用本机 Office 生成预览。点批注使用同版引擎解析的唯一段落锚点定位。只有精确引文和风险依据同时匹配，才联动右侧决定对象。正文附近的自有编号按钮由工作台单独渲染，按已挂载的可见段落布置，避免改变引擎测得的行高和分页。文档净宽达到 600px 时在页边显示一套批注卡，右栏只承载当前判断；不足时批注全文移入右栏，窄窗仍可从复核页签访问。页图、连续阅读和文字版挂载点已移除，失败在原位重试。
+默认且唯一的阅读器按 Host 提供的文档摘要获取同版 DOCX，在客户端内嵌引擎中保留可选取的正文、修订与分页，不调用本机 Office 生成预览。点批注使用同版引擎解析的唯一段落锚点定位。只有精确引文和风险依据同时匹配，才联动右侧决定对象。正文附近的自有编号按钮由工作台单独渲染，按已挂载的可见段落布置，避免改变引擎测得的行高和分页。各宽度共用一个右栏。打开批注时只隐藏复核或交付界面，保留输入状态。正文区没有独立的批注列表，开合批注不会影响纸宽。页图、连续阅读和文字版挂载点已移除，失败在原位重试。
+
+阅读器以已挂载纸张中最大的未缩放宽度和稳定的可用区计算缩放比例。临时隐藏不采纳零宽度。自动模式保留可读字号，显式适宽或手动缩放以用户选择为准。连续改宽按同一起始位置换算。滚轮、按键、触摸、指针操作或版面未变时的独立滚动会取消旧位置的延迟校正。
 
 工作台按容器宽度组织为宽窗三栏、中窗记录抽屉和窄窗双页签。记录列与审查栏通过共享 `Splitter` 调整宽度，中间文档取得剩余空间；宽度以纯数字偏好保存在本机 `localStorage`，不可用时回默认值且不影响当前会话。拖动只改变布局，不触发文档重建或业务写入。
 
@@ -67,9 +69,7 @@ src/
 ├── workbench-protocol.ts    # 鉴权 RPC、事件和下载协议常量及 DTO
 ├── plan-review.ts           # 计划 hash、逐 finding 决定、获批计划投影与 apply 门禁
 ├── review-source.ts         # DOCX 流式导入、私有副本与初读
-├── review-pages.ts          # 旧客户端兼容路由；当前工作台不再调用本机 Office
 ├── review-draft.ts          # 候审/定稿运行目录、两份文件身份与候审状态
-├── review-source.ts         # DOCX 流式导入、私有副本与初读
 ├── review-context-types.ts  # 合同大类、材料、口径及容量上限的共享类型
 ├── review-context.ts        # 口径库读写、范围与版本校验、本轮输入冻结
 ├── review-followup.ts       # 逐项追问、确认答复与关联补充轮次
@@ -91,7 +91,11 @@ src/
 │   ├── ReviewContextForm.tsx # 本轮材料、口径管理与冻结后的回看
 │   ├── email-extract.ts      # .eml 的可读摘录：头部、正文与附件/编码处理
 │   ├── locale.ts            # 类型完整的中英文工作台词典与逐键参数 API
-│   ├── comment-navigation.ts # 批注选择器、滚动、聚焦和高亮的纯客户端控制器
+│   ├── WordEnginePane.tsx    # DOCX 分页、缩放、检索和已挂载页定位
+│   ├── ReviewComments.tsx    # 同版批注、原位展开与键盘导航
+│   ├── ReviewDesk.tsx        # 逐项决定与确认清单
+│   ├── ReviewExperiencePanel.tsx # 待提炼经验与对比确认
+│   ├── ReviewRuleSource.tsx  # 按口径版本只读回看原决定
 │   └── Workbench.tsx        # 队列、Word、逐项决策、Agent 控制、产物与历史
 └── tools/
     ├── intake.ts            # §3.2.1 前置澄清（必填 summary 合并来源：args > pendingAnswers > memory > profile）
@@ -138,7 +142,7 @@ tests/                       # Vitest 单元与真实 Python spawn 集成测试
 
 - Python CLI：`apply_review_plan.py`（v1.6.3），硬依赖 `defusedxml`
 - session 文件目录：`~/.dsh/contract-copilot/sessions/<id>.json`（插件可配）
-- DSH harness 0.1.7-rc.2（DSH Desktop 2.0.15 内嵌）：tools、llm、agent，以及 Web 侧 connection、ui-renderer、ui-sidebar；消息 source 使用本插件自有 kind `contract-copilot`（见 DECISIONS Q48），fetch 路由显式 `requestBody`
+- 官方 DeepSeek Harness Desktop 0.2.2-rc.5，Host 使用 tools、llm 和 agent，客户端声明 connection、ui-renderer、ui-layout 和 ui-sidebar。
 - Cordis：`@deepseek-ai/cordis`（peer）
 
 ## 7. 已知限制（运行时）
@@ -148,7 +152,7 @@ tests/                       # Vitest 单元与真实 Python spawn 集成测试
 - **out-of-tree HMR 不覆盖本插件**：重建 node/client 工件后必须重启 DSH Web
 - **逐 finding 实时进度不可用**：Python CLI 在结束前不输出阶段事件；当前最细粒度是 tool 状态跃迁
 
-## 8. DSH 0.1.2 工作台（DECISIONS.md Q35）
+## 8. DSH 工作台（Q35、Q62、Q63）
 
 双面插件：**host half**（Node）+ **client half**（浏览器）。
 
@@ -162,18 +166,18 @@ ContractCopilotClient
    └─ /api/contract-copilot.download ── authenticated Fetch/stream
 ```
 
-- 声明：`package.json` `dsh.client` 注入 connection、ui-renderer、ui-sidebar，并导出 `./client`
+- 声明：`package.json` `dsh.client` 注入 connection、ui-renderer、ui-layout、ui-sidebar，并导出 `./client`
 - 构建：`tsdown.client.config.ts` 复刻 closure-factory 工件契约（见 `docs/DSH-PLUGIN-REFERENCE.md` §4）
 - 生命周期：Host 用 `ctx.inject(['connection', 'webServer'], …)` 延迟注册，显式持有每条路由的返回 disposer；缺任一服务时不产生 Web 数据面，依赖撤回或插件卸载时释放路由。
-- RPC：使用 Connection 官方 `clientRequestSchema` 校验信封，在十二条命名空间内的精确 POST 路由保持 `rpcId` 与 `server-response` 协议；method 必须匹配路由，不据任意信封选择写入动作。0.1.7-rc.2 的 generic `rpc.handle` 在真实服务上触发 Cordis shadow 的 webServer 注入错误，取舍与版本重核条件见 Q49。
+- RPC：使用 Connection 官方 `clientRequestSchema` 校验信封，在协议清单内的精确 POST 路由保持 `rpcId` 与 `server-response` 协议；method 必须匹配路由，不据任意信封选择写入动作。0.1.7-rc.2 的 generic `rpc.handle` 在真实服务上触发 Cordis shadow 的 webServer 注入错误，取舍与版本重核条件见 Q49。
 - 安全：RPC、SSE、GET/HEAD 下载在处理前经过 Connection 的 Host/Origin fence 与签名 Cookie 认证
 - 记录生命周期：删除仅原子移动 session JSON 到 sessionsDir/.deleted，恢复移动回原位，不清理源 DOCX、产物目录或历史。删除绑定 id 与确认时 updatedAt，Coordinator 准入计数/active 与持久运行状态共同禁止执行期间删除；墓碑阻止迟到 save 复活。
 - 列表同步：Host 生命周期 id + 单生命周期 revision 隔离重启水位；SSE snapshot 包含完整墓碑 ID 与全部删除记录展示行。Client 拒绝旧快照，恢复仅对已采用结果激活；选中旧记录可由 detail 补入最近列表。
-- 文档读取：详情状态和 DOCX 分开请求；路径/更新时间改变或人工重读时刷新文档；Word 在离屏容器完成后再提交，迟到结果丢弃。ResizeObserver 测量实际文档容器，并按 OOXML 纸张宽度缩放，实际大小允许横向滚动。
-- 渲染安全：文档 HTML 由 host 侧 `renderDocumentHtml` 生成（文本已 escape），client 直接注入
-- 主题与响应式：工作台消费 DSH 官方主题变量；窄屏使用任务、文档、操作三栏切换，不隐藏业务区域
+- 文档按实例、记录、稿件和指纹读取。客户端在同源取得 DOCX 字节后直接使用只读引擎。Host 返回的 HTML 用于旧协议兼容，当前工作台不挂载 HTML 预览。
+- 左侧记录和右侧详情共用 `guideStage`。当前条款、滚动位置、缩放和未提交状态按同案同版恢复，收起记录或查知识库时保持阅览器挂载。
+- 右栏以可用尺寸选择风险目录或紧凑选择器。交付后在正式双件、已复核记录和经验间切换。设置、来源和历史按需展开。
 - 文案：`client/locale.ts` 是工作台产品文案的唯一来源，中文和英文键在类型层保持一致
-- 批注定位：Host 生成稳定锚点和确定性降级原因；Workbench 在 Word 视图按 OOXML 批注 id、在简版视图按内容派生的 anchor id 调用 `client/comment-navigation.ts`，完成侧栏与正文的双向选择、滚动、聚焦和瞬时高亮；会话切换会清理旧导航状态
+- 批注坐标来自引擎模型和已挂载段落。关联还需核对 Host 同版引文、批注正文和实际修订。正式稿按已批准决定过滤，排除和仅意见书不定位，不能唯一关联时只阅读。
 
 ## 9. 律师计划批准门（DECISIONS.md Q36–Q39）
 
@@ -194,4 +198,8 @@ Coordinator 用 `whenIdle()` 判断真实停止，再把运行状态投影为 `w
 ### 11I 复核与分页
 
 `ReviewDesk` 复用原审批接口。决定按方案隔离，追问在页面内按记录、分析代次、计划摘要和事项暂存。内嵌 Word 引擎用同版段落锚点校验条款。原件、候审稿、正式件按各自的身份取得。
-`contract-copilot.pages` 是旧客户端兼容路由，自 Q62 起没有工作台调用。它仍只接受已鉴权的 POST，并在记录版本、稿种、候审 ID 和文件摘要复核后处理；当前内嵌阅读器不会请求本机 Word、LibreOffice 或页图。
+`contract-copilot.pages` 保留旧地址，统一返回 HTTP 410，停用本机 Office 转图。当前工作台使用 `contract-copilot.engine/` 下清单绑定的本地模块和 WASM。页码表示视口中可见面积最大的页面，缩放仅改变文档画布。
+
+### 审查知识回看
+
+知识库与设置中的推荐仅在用户展开时请求 `review-rule-source`。调用方传入口径 ID 和版本。Host 按本机记录复核原案、批准计划、客户档案、代表立场、合同类型、决定时间与已记录的代次，只返回条款、风险、处理方式和来源标题时间。原始备注、案内材料与文档路径不进入此投影。读取失效时保留当前页面并提示重试。确认保存继续沿 Q54、Q56 的人工确认和写入复核。

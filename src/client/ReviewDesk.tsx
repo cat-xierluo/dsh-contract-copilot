@@ -84,20 +84,13 @@ type Props = IndexProps & {
   onToolsOpen: (open: boolean) => void
   picker?: React.ReactNode
   index?: React.ReactNode
-  commentPanel?: React.ReactNode
-  commentText?: string
-  selectedCommentId?: string
   readingComment?: boolean
   onReturnToFinding?: () => void
-  paneVisible?: boolean
-  commentFocusSeq?: number
-  layoutKey?: string
 }
 
 export function ReviewDesk(props: Props): React.JSX.Element {
   const { rows, active, drafts, setDrafts, detail, busy, pick, styles, pendingOnly, filter } = props
   const decisionBlocked = busy || props.readingComment
-  const commentText = props.commentText
   const { session, findings } = detail
   const [bulk, setBulk] = useState<Drafts>()
   const [checking, setChecking] = useState<Drafts>()
@@ -138,14 +131,11 @@ export function ReviewDesk(props: Props): React.JSX.Element {
   useEffect(() => {
     const node = panel.current
     if (!node) return
-    const comment = node.querySelector('[data-review-comments]')
-    if (comment) {
-      const top = comment.getBoundingClientRect().top - node.getBoundingClientRect().top + node.scrollTop - 8
-      node.scrollTop = Math.max(0, top)
-    } else node.scrollTop = 0
-    if (props.focusId || summary || props.toolsOpen) node.focus({ preventScroll: true })
-  }, [active?.id, summary, props.focusId, props.toolsOpen, props.selectedCommentId, props.paneVisible,
-    props.commentFocusSeq, props.layoutKey])
+    node.scrollTop = 0
+    if ((props.focusId || summary || props.toolsOpen) && !document.activeElement?.closest('[data-review-comments]')) {
+      node.focus({ preventScroll: true })
+    }
+  }, [active?.id, summary, props.focusId, props.toolsOpen])
   const id = active?.id ?? ''
   const draft = drafts[id]
   const plan = session.planReview!
@@ -160,16 +150,15 @@ export function ReviewDesk(props: Props): React.JSX.Element {
   const evidence = detail.findingEvidence && Object.hasOwn(detail.findingEvidence, id) ? detail.findingEvidence[id] : undefined
   const counts = decisionChangeCounts(findings, drafts)
   const excluded = omissions.map(r => clause(r) + ' · ' + title(r)).join(t('desk.separator'))
-  const recommendation = fix && fix !== reason ? fix : replacement && replacement !== reason ? replacement : ''
-  const proposedText = replacement && replacement !== recommendation ? replacement : ''
-  const duplicatesComment = (text: string | undefined): boolean => isDuplicateCommentText(text, commentText)
-  return <div className="ccp-desk" aria-label={t('decision.panelTitle')}>
-    {props.index}
+  const recommendation = fix && !isDuplicateCommentText(fix, reason) ? fix : replacement && !isDuplicateCommentText(replacement, reason) ? replacement : ''
+  const proposedText = replacement && !isDuplicateCommentText(replacement, recommendation) && !isDuplicateCommentText(replacement, reason) ? replacement : ''
+  return <div className="ccp-desk" data-compact={props.toolsOpen || summary} aria-label={t('decision.panelTitle')}>
+    {!props.toolsOpen && !summary && props.index}
     {props.picker}
     <div className="ccp-detail" tabIndex={-1} ref={panel} data-review-finding={!summary && !props.toolsOpen ? id : undefined}>
-      {props.toolsOpen ? <div className="ccp-review-tools">{props.commentPanel}{props.extra}</div>
+      {props.toolsOpen ? <div className="ccp-review-tools">{props.extra}</div>
       : summary ? <div className="ccp-summary">
-        {props.commentPanel}
+
         <h2>{t('desk.checkAll')}</h2>
         <p>{t('decision.lockHint')}</p>
         {rows.length === 0 && <p>{t('decision.emptyQueue')}</p>}
@@ -186,28 +175,28 @@ export function ReviewDesk(props: Props): React.JSX.Element {
           </div>
           <h2>{title(active)}</h2>
           {pendingOnly && active.decided && <p className="ccp-dim">{t('desk.reviewing')} · {disposition(active.disposition)}</p>}
-          {reason && reason !== title(active) && !duplicatesComment(reason) && <p>{reason}</p>}
-          {recommendation && !duplicatesComment(recommendation) && <div className="ccp-recommendation">{recommendation}</div>}
+          {reason && reason !== title(active) && <p>{reason}</p>}
+          {recommendation && <div className="ccp-recommendation">{recommendation}</div>}
           {proposedText && <details className="ccp-proposed-text">
             <summary>{t('decision.proposedText')}</summary>
             <div className="ccp-amend">{proposedText}</div>
           </details>}
           {session.reviewContext ? <FindingSources context={session.reviewContext} sources={evidence} legalBasis={basis} styles={styles}
-            duplicateTexts={[reason, recommendation, commentText].filter((text): text is string => text !== undefined)}
+            duplicateTexts={[reason, recommendation].filter((text): text is string => text !== undefined)}
             open={Boolean(evidence?.materialIds.length || evidence?.rules.length)} />
             : basis && <p>{t('decision.legalBasis', { text: basis })}</p>}
           {!session.reviewContext && !basis ? <p className="ccp-dim">{t('desk.noBasis')}</p> : null}
           {props.notice && <p role="status" className="ccp-caution">{props.notice}</p>}
           {quote && !evidence?.documentLevel && finding.action !== 'report-only' && <button type="button" className="ccp-sub ccp-clause-link"
             title={quote} onClick={() => props.onLocate(id, quote)}>{t('decision.locateSource')} ↗</button>}
-          {props.commentPanel}
+
           <details open={draft?.note ? true : undefined}><summary>{t('desk.details')}</summary>
             <div className="ccp-decision-fields">
-              <select aria-label={t('decision.severityAria', { findingId: id })} style={styles.input} value={draft?.severity ?? active.severity ?? ''} disabled={busy}
+              <select aria-label={t('decision.severityAria', { findingId: id })} style={styles.input} value={draft?.severity ?? active.severity ?? ''} disabled={decisionBlocked}
                 onChange={event => patch({ severity: event.target.value })}><option value="">{t('decision.keepSeverity')}</option>
                 {['P0','P1','P2'].map(value => <option key={value} value={value}>{value}</option>)}
               </select>
-              <textarea rows={2} aria-label={t('decision.noteAria', { findingId: id })} style={styles.input} value={draft?.note ?? ''} placeholder={t('decision.notePlaceholder')} disabled={busy}
+              <textarea rows={2} aria-label={t('decision.noteAria', { findingId: id })} style={styles.input} value={draft?.note ?? ''} placeholder={t('decision.notePlaceholder')} disabled={decisionBlocked}
                 onChange={event => patch({ note: event.target.value })} />
             </div>
           </details>
@@ -217,7 +206,7 @@ export function ReviewDesk(props: Props): React.JSX.Element {
             target={{ sessionId: session.id, sourcePlanHash: plan.sourcePlanHash, generation, findingId: id }}
             saved={detail.findingFollowups?.find(entry => entry.findingId === id)}
             suggestedQuestion={detail.suggestedQuestions && Object.hasOwn(detail.suggestedQuestions, id) ? detail.suggestedQuestions[id] : undefined}
-            busy={busy} styles={styles} onStart={props.onFollowupReview} />}
+            busy={Boolean(decisionBlocked)} styles={styles} onStart={props.onFollowupReview} />}
         </div>
       </> : null}
     </div>

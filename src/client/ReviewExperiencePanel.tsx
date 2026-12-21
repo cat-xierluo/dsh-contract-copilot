@@ -15,9 +15,10 @@ type Choice = Omit<Extract<Decision, { action: 'save' }>, keyof Target | 'candid
 
 type ComparisonRule = NonNullable<ReviewExperienceResult['rules']>[number]
 
-export function ExperienceRuleComparison({ rules, reviewed, onReview, styles }: {
+export function ExperienceRuleComparison({ rules, reviewed, onReview, styles, disabled }: {
   rules: readonly ComparisonRule[]
   reviewed: readonly string[]
+  disabled?: boolean
   onReview: (key: string, checked: boolean) => void
   styles: Styles
 }): React.JSX.Element {
@@ -26,7 +27,7 @@ export function ExperienceRuleComparison({ rules, reviewed, onReview, styles }: 
     <p style={styles.muted}>{copy.experienceCompareHelp}</p>
     <div style={{ maxHeight: '18em', overflowY: 'auto' }}>
       <ul>{rules.map(rule => <li key={rule.id}>
-        <label><input type="checkbox" checked={reviewed.includes(`${rule.id}:${rule.revision}`)}
+        <label><input type="checkbox" disabled={disabled} checked={reviewed.includes(`${rule.id}:${rule.revision}`)}
           onChange={event => onReview(`${rule.id}:${rule.revision}`, event.target.checked)} /> {rule.title} · v{rule.revision} · {copy.experienceReviewRule}</label>
         <p>{copy.experienceRule}：{rule.preferred}</p>
         <p>{copy.fallbackPosition}：{rule.fallback || '—'}</p>
@@ -36,19 +37,21 @@ export function ExperienceRuleComparison({ rules, reviewed, onReview, styles }: 
   </details>
 }
 
-export function ExperienceCard({ candidate, rules = [], rulesReviewed = true, rulesAvailable = false, styles, busy, onDecide }: {
+export function ExperienceCard({ candidate, rules = [], rulesReviewed = true, rulesAvailable = false, styles, busy, onDecide, onInspect, stale }: {
   candidate: ReviewExperienceCandidate
+  stale?: boolean
   rules?: readonly ComparisonRule[]
   rulesReviewed?: boolean
   rulesAvailable?: boolean
   styles: Styles
   busy: boolean
   onDecide: (choice: Choice) => void
+  onInspect?: (findingId: string) => void
 }): React.JSX.Element {
   const [draft, setDraft] = useState({ title: candidate.title, preferred: '', fallback: '', escalation: '' })
   const [confirmed, setConfirmed] = useState(false)
   const [compared, setCompared] = useState(false)
-  const comparisonKey = JSON.stringify([candidate.matches, rules.map(rule => [rule.id, rule.revision])])
+  const comparisonKey = JSON.stringify([stale, candidate.matches, rules.map(rule => [rule.id, rule.revision])])
   useEffect(() => { setCompared(false); setConfirmed(false) }, [comparisonKey])
   const ready = Boolean(draft.title.trim() && draft.preferred.trim())
   const needsComparison = candidate.matches === true
@@ -64,6 +67,7 @@ export function ExperienceCard({ candidate, rules = [], rulesReviewed = true, ru
       <strong>{copy.experienceNote}</strong>
       <div style={{ maxHeight: '7em', overflowY: 'auto' }}>{candidate.decisionNote}</div>
     </blockquote>
+    {onInspect && <button type="button" className="ccp-sub" onClick={() => onInspect(candidate.findingId)}>{copy.inspectDecision} ↗</button>}
     {candidate.savedRule ? <p style={styles.muted}>
       {candidate.savedRule.title} · v{candidate.savedRule.revision} · {candidate.savedRule.active ? copy.enabled : copy.disabled}
     </p> : null}
@@ -107,7 +111,7 @@ export function ExperienceCard({ candidate, rules = [], rulesReviewed = true, ru
   </details>
 }
 
-export function ReviewExperiencePanel({ client, target, clientName, partyRole, contractType, styles, busy }: {
+export function ReviewExperiencePanel({ client, target, clientName, partyRole, contractType, styles, busy, onPending, onInspect, rulesRevision }: {
   client: ContractCopilotClient
   target: Target
   clientName: string
@@ -115,6 +119,9 @@ export function ReviewExperiencePanel({ client, target, clientName, partyRole, c
   contractType: ContractType
   styles: Styles
   busy: boolean
+  rulesRevision?: number
+  onPending?: (count: number | undefined) => void
+  onInspect?: (findingId: string) => void
 }): React.JSX.Element {
   const headingId = useId()
   const { sessionId, approvedPlanHash } = target
@@ -125,15 +132,30 @@ export function ReviewExperiencePanel({ client, target, clientName, partyRole, c
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [reload, setReload] = useState(0)
+  const [refreshing, setRefreshing] = useState(false)
+  const [stale, setStale] = useState(false)
+  const lastRevision = useRef(rulesRevision)
   const request = useRef<AbortController>()
   const rulesVersionKey = JSON.stringify(rules.map(rule => [rule.id, rule.revision]))
   useEffect(() => { setReviewedRules([]) }, [rulesVersionKey])
   useEffect(() => {
+    if (saving || lastRevision.current === rulesRevision) return
+    lastRevision.current = rulesRevision
+    setReload(value => value + 1)
+  }, [saving, rulesRevision])
+  useEffect(() => {
     const load = new AbortController()
     setError('')
+    setRefreshing(true)
     void client.reviewExperience({ sessionId, approvedPlanHash }, load.signal)
-      .then(result => { if (!load.signal.aborted) { setCandidates(result.candidates); setSkipped(result.skipped ?? []); setRules(result.rules ?? []) } })
-      .catch(cause => { if (!load.signal.aborted) setError(String(cause)) })
+      .then(result => { if (!load.signal.aborted) { setCandidates(result.candidates); setSkipped(result.skipped ?? []); setRules(result.rules ?? []); setStale(false) } })
+      .catch(() => {
+        if (load.signal.aborted) return
+        setStale(true)
+        setReviewedRules([])
+        setError(copy.experienceStale)
+      })
+      .finally(() => { if (!load.signal.aborted) setRefreshing(false) })
     return () => {
       load.abort()
       request.current?.abort()
@@ -142,7 +164,7 @@ export function ReviewExperiencePanel({ client, target, clientName, partyRole, c
   }, [client, sessionId, approvedPlanHash, reload])
 
   const decide = async (candidateId: string, choice: Choice): Promise<void> => {
-    if (busy || request.current) return
+    if (busy || refreshing || stale || request.current) return
     const save = new AbortController()
     request.current = save
     setSaving(true)
@@ -159,7 +181,8 @@ export function ReviewExperiencePanel({ client, target, clientName, partyRole, c
       }
     }
   }
-  const pending = candidates?.filter(candidate => candidate.status === 'pending').length
+  const pending = stale ? undefined : candidates?.filter(candidate => candidate.status === 'pending').length
+  useEffect(() => { onPending?.(error || refreshing ? undefined : pending) }, [error, refreshing, pending, onPending])
   const allRulesReviewed = rules.every(rule => reviewedRules.includes(`${rule.id}:${rule.revision}`))
   return <section aria-labelledby={headingId} style={{ ...styles.card, margin: '0 0 12px', overflowWrap: 'anywhere' }}>
     <h3 id={headingId} style={{ margin: 0, fontSize: '1em' }}>{copy.experience}{pending ? ' · ' + pending + ' ' + copy.experiencePending : ''}</h3>
@@ -171,13 +194,13 @@ export function ReviewExperiencePanel({ client, target, clientName, partyRole, c
       <div>{error}</div>
       <button type="button" className="ccp-btn" style={styles.secondaryBtn} disabled={saving} onClick={() => setReload(value => value + 1)}>{copy.retry}</button>
     </div> : null}
-    {pending && rules.length ? <ExperienceRuleComparison rules={rules} styles={styles}
+    {pending && rules.length ? <ExperienceRuleComparison rules={rules} styles={styles} disabled={busy || saving || refreshing}
       reviewed={reviewedRules} onReview={(key, checked) => setReviewedRules(previous =>
         checked ? [...previous.filter(value => value !== key), key] : previous.filter(value => value !== key))} /> : null}
     <div style={{ display: 'grid', gap: 6 }}>
-      {candidates?.map(candidate => <ExperienceCard key={candidate.id} candidate={candidate} rules={rules}
+      {candidates?.map(candidate => <ExperienceCard key={candidate.id} candidate={candidate} rules={rules} stale={stale}
         rulesReviewed={allRulesReviewed} rulesAvailable={rules.length > 0} styles={styles}
-        busy={busy || saving} onDecide={choice => { void decide(candidate.id, choice) }} />)}
+        busy={busy || saving || refreshing || stale} onInspect={stale ? undefined : onInspect} onDecide={choice => { void decide(candidate.id, choice) }} />)}
     </div>
     {skipped?.length ? <details style={{ marginTop: 8 }}>
       <summary style={{ ...styles.muted, fontSize: '0.9em', cursor: 'pointer' }}>

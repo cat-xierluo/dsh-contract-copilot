@@ -1,6 +1,5 @@
 /** Authenticated Host data plane for the embedded Contract Copilot workbench. */
 
-import { renderPages, WordLayoutError } from './review-pages.ts'
 import { createHash } from 'node:crypto'
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -24,12 +23,13 @@ import { isClientPartyRole } from './review-context-types.ts'
 import { recognizeReviewContextImage, ReviewContextImageError } from './review-context-image.ts'
 import { assertDraftApproval, currentDraft, readReviewDocument, readReviewSourceBytes, removeReviewRun, ReviewDraftError } from './review-draft.ts'
 import { activeFindingFollowups, followupRoundId, prepareFollowupRound, saveFindingFollowup } from './review-followup.ts'
-import { decideReviewExperience, readReviewExperience, reviewExperienceBlockReason, withReviewExperienceLock } from './review-experience.ts'
+import { decideReviewExperience, readReviewExperience, readRuleDecision, reviewExperienceBlockReason, withReviewExperienceLock } from './review-experience.ts'
 import { readReviewSource, ReviewSourceError } from './review-source.ts'
 import type { ContractSession, DecisionAnswers, SessionStore } from './session.ts'
 import { SessionRecordError } from './session.ts'
 import { findContractMemory, readReviewerProfile, readReviewMemory } from './skill-config.ts'
 import {
+  guideStage,
   WORKBENCH_CONTEXT_IMAGE_PATH,
   WORKBENCH_DOWNLOAD_PATH,
   WORKBENCH_PAGES_PATH,
@@ -243,6 +243,8 @@ export async function handleWorkbenchRpc(
       }
       case 'review-rules':
         return success(listReviewRules(config.sessionsDir))
+      case 'review-rule-source':
+        return success(readRuleDecision(config.sessionsDir, input.id, input.revision))
       case 'review-experience':
         return success(readReviewExperience(config.sessionsDir, sessionIdFrom(input), input.approvedPlanHash))
       case 'decide-review-experience':
@@ -730,6 +732,7 @@ function workbenchState(store: SessionStore): WorkbenchState {
         state: current?.state ?? entry.state,
         updatedAt: current?.updatedAt ?? entry.updatedAt,
         automationStatus: current?.automation?.status,
+        reviewStage: current && guideStage(current),
         ...(current?.roundSource && { supplementalReview: true as const }),
         clientName: current?.reviewContext?.client?.name ?? current?.intake?.clientName,
         partyRole: current?.intake?.partyRole,
@@ -738,36 +741,11 @@ function workbenchState(store: SessionStore): WorkbenchState {
   }
 }
 
-/** Same authenticated transport as downloads. The client cannot choose a file path. */
-export async function workbenchPagesResponse(request: Request, store: SessionStore): Promise<Response> {
-  const headers = { 'cache-control': 'private, no-store' }
-  const error = (status: number): Response => Response.json({ ok: false }, { status, headers })
-  const params = new URL(request.url).searchParams
-  const engine = params.get('engine')
-  if (request.method !== 'POST' || request.headers.get('x-contract-preview') !== '1'
-    || (engine !== 'writer' && engine !== 'word')) return error(400)
-  if (params.has('expectedHostId') && params.get('expectedHostId') !== store.instanceId) return error(409)
-  const read = (): Buffer => {
-    const session = requireSession(store, sessionIdFrom({ sessionId: params.get('sessionId') }))
-    if (!session.preflight || session.updatedAt !== params.get('version')) throw new Error('Stale record')
-    const kind = params.get('kind')
-    if (kind === 'source') return readReviewSourceBytes(session)
-    if (kind === 'reviewed' && session.state === 'delivered') return readReviewDocument(visibleOutputs(session), 'reviewed', 'delivery')
-    const draft = currentDraft(session)
-    if (kind === 'draft-reviewed' && draft && draft.id === params.get('draftId')
-        && (draft.status === 'ready' || draft.status === 'partial')) return readReviewDocument(draft, 'reviewed', 'draft')
-    throw new Error('Stale preview')
-  }
-  let bytes: Buffer
-  try { bytes = read() } catch { return error(409) }
-  try {
-    const pages = await renderPages(bytes, engine, request.signal)
-    if (!bytes.equals(read())) return error(409)
-    return Response.json({ engine, pages }, { headers })
-  } catch (cause) {
-    if (cause instanceof WordLayoutError) return Response.json({ code: cause.message }, { status: 422, headers })
-    return error(422)
-  }
+/** Retired page-image endpoint. Older clients must not start local Office. */
+export async function workbenchPagesResponse(_request: Request, _store: SessionStore): Promise<Response> {
+  return Response.json({ code: 'contract-copilot/preview-retired' }, {
+    status: 410, headers: { 'cache-control': 'private, no-store' },
+  })
 }
 
 /** Stream one authenticated source or delivery DOCX response. */

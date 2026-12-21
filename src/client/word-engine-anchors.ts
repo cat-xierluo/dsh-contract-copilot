@@ -56,6 +56,7 @@ function readings(paragraph: Paragraph): Omit<EngineParagraph, 'blockId'> {
       continue
     }
     if (['ins', 'del', 'moveTo', 'moveFrom'].includes(local) && !stack.includes('pPr') && !stack.includes('rPr')) marked = true
+    if (local === 'commentReference' || local === 'commentRangeStart') marked = true
     if (local === 't' || local === 'delText') textTag = local
     if (local === 'tab') append('\t')
     if (local === 'br' || local === 'cr') append('\n')

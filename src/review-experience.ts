@@ -8,6 +8,7 @@ import type {
   ReviewExperienceCandidate,
   ReviewExperienceResult,
   ReviewExperienceSkipCode,
+  ReviewRuleDecision,
   SkippedExperienceEntry,
 } from './review-experience-types.ts'
 import { SessionStore } from './session.ts'
@@ -145,6 +146,32 @@ function approvedContext(session: ContractSession, expectedHash: unknown) {
   const plan = JSON.parse(assertApprovedPlan(session).toString('utf8')) as Record<string, unknown>
   const entries = planFindings(plan)
   return { review, client, intake: { ...intake, partyRole: intake.partyRole }, entries }
+}
+
+/** Resolve only the source stored by the Host, never a caller-selected case path or finding. */
+export function readRuleDecision(sessionsDir: string, id: unknown, revision: unknown): ReviewRuleDecision {
+  const stale = () => new ReviewContextError('EXPERIENCE_STALE', '原决定或口径已变化，无法核对。')
+  const rule = listReviewRules(sessionsDir).find(item => item.id === id && item.revision === revision)
+  const source = rule?.decisionSource
+  if (!source || !rule?.binding || rule.scope !== 'client') throw stale()
+  const session = new SessionStore(sessionsDir).readSnapshot(source.sessionId)
+  if (!session || session.id !== source.sessionId) throw stale()
+  const { review, client, intake, entries } = approvedContext(session, source.approvedPlanHash)
+  if (client.id !== rule.binding.clientId || intake.partyRole !== rule.binding.partyRole
+    || session.reviewContext?.contractType !== rule.contractType
+    || source.generation !== undefined && source.generation !== planGeneration(review)) throw stale()
+  const decision = review.decisions[source.findingId]
+  if (!Object.hasOwn(review.decisions, source.findingId) || decision.findingId !== source.findingId
+    || decision.disposition === 'omit' || decision.decidedAt !== source.decisionAt) throw stale()
+  const retained = review.sourceFindings.map(planFindingId).filter(key => review.decisions[key]?.disposition !== 'omit')
+  if (retained.length !== entries.length || new Set(retained).size !== retained.length) throw stale()
+  const entry = entries[retained.indexOf(source.findingId)]
+  if (!entry || (typeof entry.id === 'string' && entry.id.trim() !== source.findingId)) throw stale()
+  const brief = (value: unknown) => typeof value === 'string' ? value.trim().slice(0, MAX_SCOPE_NAME_CHARS) : undefined
+  return {
+    contractName: session.contractName, findingId: source.findingId, decidedAt: decision.decidedAt,
+    disposition: decision.disposition, clause: brief(entry.clause ?? entry.clause_position), risk: brief(entry.risk ?? entry.title),
+  }
 }
 
 export function reviewExperience(session: ContractSession, sessionsDir: string, expectedHash: unknown): ReviewExperienceResult {

@@ -5,6 +5,7 @@ import {
 } from '../review-context-types.ts'
 import type { ContractCopilotClient } from './api.ts'
 import { browserLocale, reviewContextCopy, reviewRuleOrigin } from './locale.ts'
+import { ReviewRuleSource } from './ReviewRuleSource.tsx'
 import type { S as WorkbenchStyles } from './Workbench.tsx'
 
 const copy = reviewContextCopy(browserLocale())
@@ -166,6 +167,7 @@ export function ReviewRuleLibrary({ client, styles: S }: {
       {rule.fallback ? <div>{copy.fallback} · {rule.fallback}</div> : null}
       {rule.escalation ? <div>{copy.escalation} · {rule.escalation}</div> : null}
       <div style={S.muted}>{copy.source} · {reviewRuleOrigin(rule)}</div>
+      {rule.decisionSource && <ReviewRuleSource key={rule.revision} client={client} rule={rule} />}
     </article>)}
     {library?.clients.length ? <details style={S.card}><summary>{copy.clientProfile}</summary>
       {library.clients.map(profile => <div key={profile.id} style={{ marginBlock: 8 }}><strong>{profile.name}</strong>

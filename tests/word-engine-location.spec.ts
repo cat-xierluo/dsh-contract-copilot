@@ -6,9 +6,33 @@ import { initWasm, parseDocxForViewer, resolveDocxCommentLinks } from '@extend-a
 import type { DocComment } from '../src/workbench-protocol.ts'
 import { extractDocxParts, parseCommentsXml, renderDocumentWithAnchors } from '../src/docx-view.ts'
 import { indexEngineParagraphs } from '../src/client/word-engine-anchors.ts'
-import { compactCommentMarks, resolveEngineLocation } from '../src/client/review-location.ts'
+import { compactCommentMarks, resolveEngineLocation, finalDocumentFindings } from '../src/client/review-location.ts'
 
 describe('engine comment location', () => {
+  it('does not claim a final change when the approved record suppressed the proposed replacement', () => {
+    const before = '签收后十日付款'
+    const note = '须先书面确认交付。'
+    const original = { id: 'R002', action: 'replace', target_text: before, replacement_text: '验收后十日付款', comment: note }
+    const approved = { findingId: 'R002', disposition: 'comment-only', decidedAt: '2026-12-21', decidedBy: 'workbench-user' } as const
+    const scope = finalDocumentFindings([original], { R002: approved })
+    expect(scope[0]).toMatchObject({ action: 'comment', replacement_text: undefined })
+    expect(original.replacement_text).toBe('验收后十日付款')
+    for (const disposition of ['omit', 'report-only'] as const) {
+      expect(finalDocumentFindings([original], { R002: { ...approved, disposition } })).toEqual([])
+    }
+    expect(finalDocumentFindings([original], { R002: { ...approved, findingId: 'R003' } })).toEqual([])
+    const paragraphs = [{ before, after: before, marked: true, blockId: 'p' }]
+    const links = [{ id: 1, targets: [{ blockId: 'p' }] }]
+    const comment: DocComment = { id: '1', author: '示例审查人', text: note, anchorId: 'cc-test',
+      anchor: { status: 'exact', paragraphIndex: 0, quote: before } }
+    const target = { kind: 'change', finding: scope[0], documentLevel: false, id: 'R002' } as const
+    const resolve = (comments: DocComment[]) => resolveEngineLocation(paragraphs, links, target, { comments, findings: scope })
+    expect(resolve([comment])).toHaveProperty('paragraph.blockId', 'p')
+    expect(resolve([])).toEqual({ status: 'missing' })
+    expect(resolve([{ ...comment, text: '其他人的意见' }])).toEqual({ status: 'missing' })
+    expect(resolve([comment, { ...comment, id: '2' }])).toEqual({ status: 'ambiguous' })
+  })
+
   it('uses the Word anchor when the Host could only mark a fallback range, and never guesses without one', async () => {
     const wasm = await readFile(join(dirname(createRequire(import.meta.url).resolve('@extend-ai/react-docx/vanilla')), 'docx_wasm_bg.wasm'))
     await initWasm(wasm)

@@ -118,6 +118,10 @@ export class ContractCopilotClient {
     return this.call('review-rules', {}, signal)
   }
 
+  reviewRuleSource(rule: WorkbenchRpcMap['review-rule-source']['input'], signal?: AbortSignal): Promise<WorkbenchRpcMap['review-rule-source']['output']> {
+    return this.call('review-rule-source', { id: rule.id, revision: rule.revision }, signal)
+  }
+
   saveReviewRule(input: SaveReviewRuleInput, signal?: AbortSignal): Promise<ReviewRule> {
     return this.call('save-review-rule', input, signal)
   }
@@ -237,7 +241,7 @@ export class ContractCopilotClient {
 }
 
 const READ_ONLY_ENDPOINTS = new Set<WorkbenchRpcEndpoint>([
-  'state', 'detail', 'document', 'review-clients', 'review-rules', 'review-experience',
+  'state', 'detail', 'document', 'review-clients', 'review-rules', 'review-experience', 'review-rule-source',
 ])
 
 function hostBase(): string {
